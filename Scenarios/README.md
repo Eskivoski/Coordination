@@ -14,6 +14,10 @@ Record the affected version, steps to reproduce, expected and actual behavior, a
 
 Record the goal, acceptance criteria, status, and links to related issues or pull requests.
 
+### Midway visual reference
+
+[Approved Midway Dec 27 v.08 palette](Midway-v08-palette.md)
+
 ### Midway Dec 27 v.07
 
 [Migration itinerary](../Scenarios/Midway-v07.md) · [Engineering audit](../Scenarios/Midway-v07-audit.md)
