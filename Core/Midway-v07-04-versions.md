@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #6](https://github.com/Eskivoski/Coordination/issues/6) |
+| Status | Complete · integrated and verified · [issue #6](https://github.com/Eskivoski/Coordination/issues/6) |
 | Work area | Core · A |
 | Scope | Core · server/{room-format,scenario-catalog,scenario-capabilities}.cjs and adapters/midway-1942/recovery.cjs |
 | Requires | [03](../Core/Midway-v07-03-protocol.md) |
@@ -30,7 +30,7 @@ Inventory 4/3 saves, the draft 5/4 catalog and any persisted candidate fixtures.
 
 The [board contract](Midway-v07-03-protocol.md) now checks the bound scenario, definition and format versions. Exercise those checks when recovering each supported room. Keep the 4/3 control and draft 5/4 fixtures distinct.
 
-[Core #186](https://github.com/Eskivoski/Core/pull/186) is ready for [combined review](../Scenarios/Midway-v07.md#review-and-handoff). The four checks below describe the task branch. Integration and issue closure remain with central review.
+[Core #186](https://github.com/Eskivoski/Core/pull/186) [merged as 34a3f65](https://github.com/Eskivoski/Core/commit/34a3f6555e73416948e18c1bb6e7484f599ab08c). [Coordination #40](https://github.com/Eskivoski/Coordination/pull/40) [merged as a973603](https://github.com/Eskivoski/Coordination/commit/a973603a2250337791d1119a852e49044dd03d86). Both main trees matched the versions tested in isolation. Central review closed [issue #6](https://github.com/Eskivoski/Coordination/issues/6) after reproducing the 276 checks below and passing 35 additional scenario comparison, draft creation and mixed-room access tests. The first Midway run passed 157/158 because Windows blocked a temporary test clock rename. Without code changes, the expiry case passed three isolated retries and the session suite passed all 35 tests. The chart comparison used Pilot and V1. The original three Core #136 checkpoints also passed. Draft 5/4 saves still require their matching historical packages.
 
 | Input or candidate | Revision |
 | --- | --- |

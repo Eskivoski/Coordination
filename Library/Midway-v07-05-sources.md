@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #7](https://github.com/Eskivoski/Coordination/issues/7) |
 | Work area | Library · B |
 | Scope | Library · scenarios/midway-1942 and units, Core · scripts/pilot-release.cjs |
 | Requires | [04](../Core/Midway-v07-04-versions.md) |
@@ -27,5 +27,7 @@ Enumerate scenario data, palette, symbols and derived assets with hashes and own
 - [ ] Run tests/v05-pilot-release.cjs with the actual candidate checkouts and no external script patch.
 
 ## Handoff
+
+Keep the [reviewed save identities](../Core/Midway-v07-04-versions.md) intact when classifying source files and runtime inputs. Preserve the [approved palette](../Scenarios/Midway-v08-palette.md) in the export.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
