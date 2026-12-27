@@ -14,6 +14,10 @@ Record the affected version, steps to reproduce, expected and actual behavior, a
 
 Record the goal, acceptance criteria, status, and links to related issues or pull requests.
 
+### Battle over Britan v.01
+
+[Scenario changes and verification](Battle-over-Britan-v01.md)
+
 ### Midway visual reference
 
 [Approved Midway Dec 27 v.08 palette](Midway-v08-palette.md)
