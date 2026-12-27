@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · ready for central review · [issue #10](https://github.com/Eskivoski/Coordination/issues/10) |
+| Status | Complete · integrated and verified · [issue #10](https://github.com/Eskivoski/Coordination/issues/10) |
 | Work area | Units · B |
 | Scope | Library · deployment/units.json and Core · historical names and organization adapters |
 | Requires | [06](../Scenarios/Midway-v07-06-map.md) · [07](../Units/Midway-v07-07-profiles.md) |
@@ -28,7 +28,7 @@ Change the two strike SBD groups on Enterprise and Hornet from 12 to 13 each and
 
 ## Handoff
 
-[Core #190](https://github.com/Eskivoski/Core/pull/190) and [Library #53](https://github.com/Eskivoski/Library/pull/53) implement [Eskivoski/Coordination#10](https://github.com/Eskivoski/Coordination/issues/10). Integrate M07-08 before M07-15 through the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
+[Core #190](https://github.com/Eskivoski/Core/pull/190) and [Library #53](https://github.com/Eskivoski/Library/pull/53) implement [Eskivoski/Coordination#10](https://github.com/Eskivoski/Coordination/issues/10). Central review integrated the roster before M07-15. Both parents and each tested tree matched [Core c200b80](https://github.com/Eskivoski/Core/commit/c200b8027cd5dfff43a1996a23e679de4609f5d0), [Library 114ba52](https://github.com/Eskivoski/Library/commit/114ba526d544d1b00c31736379f7c05f8d0231ae) and [Coordination #47 at 51a955a](https://github.com/Eskivoski/Coordination/commit/51a955ad86b866b7e1cbf2a52b6e6903432d555a). All 25 focused checks and seven packaging checks passed independently.
 
 | Repository | Integrated input | Tested head |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ V05 passed 7/7 without skips. Both raw Git source exports matched and both E01 r
 | Full source | 589 | `1dae985ade849018cd1778257a00c2345e0e2e9fb90d4bab681e0da2353be596` |
 | E01 runtime | 123 | `3b4a2415773cba2fb16b4bdaa91b1137f4378b3dc17b3f2156f9bfbc50b74700` |
 
-M07-15 also edits the Library content inventory. A three-way merge of the above heads with M07-15 Core `b38f87bb00a31d54d3c29bc79cb6bed28e672734` and Library `c2eb86a84dc1a1e65fac2f934163f7ff578d4d8e` produced Core tree `810c015ef0bb0cf3c1fc21ba1f6cb9e0eeb829e0` and Library tree `891f06d3148a34d0efcf7b25f6efb112dace0c8a` without conflicts. The merged Library archive matched all 107 inventory hashes. The 16 focused map, reference and roster tests passed on those trees with Chrome enabled. Review the final M07-15 heads and asset packaging in the central integration.
+M07-15 also edits the Library content inventory. A three-way merge of the above heads with M07-15 Core `b38f87bb00a31d54d3c29bc79cb6bed28e672734` and Library `c2eb86a84dc1a1e65fac2f934163f7ff578d4d8e` produced Core tree `810c015ef0bb0cf3c1fc21ba1f6cb9e0eeb829e0` and Library tree `891f06d3148a34d0efcf7b25f6efb112dace0c8a` without conflicts. The merged Library archive matched all 107 inventory hashes. The 16 focused map, reference and roster tests passed on those trees with Chrome enabled. That rehearsal used an earlier Core revision. The [final combined review](../Library/Midway-v07-15-assets.md#central-verification) used Core `d95c223` and retained all 89 roster inventory entries.
 
 ### Reproduce
 

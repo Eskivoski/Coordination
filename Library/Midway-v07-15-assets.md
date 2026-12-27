@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #17](https://github.com/Eskivoski/Coordination/issues/17) |
+| Status | Complete · integrated and verified · [issue #17](https://github.com/Eskivoski/Coordination/issues/17) |
 | Work area | Library · D |
 | Scope | Library · runtime assets and metadata, Core · asset routes and policy |
 | Requires | [05](../Library/Midway-v07-05-sources.md) · [07](../Units/Midway-v07-07-profiles.md) |
@@ -29,9 +29,9 @@ Inventory the 14 embedded JPEG portraits, shared scout mappings, silhouettes, fl
 
 ## Handoff
 
-Work alongside [M07-08](../Units/Midway-v07-08-roster.md). Verify asset provenance and package behavior before the board consumes the new manifest.
+The reference route is disabled by default. [M07-16](../Core/Midway-v07-16-shell.md) can use it in the local board fixture.
 
-[Coordination #17](https://github.com/Eskivoski/Coordination/issues/17) is ready for the [combined review](../Scenarios/Midway-v07.md#review-and-handoff) with the following inputs.
+[Coordination #17](https://github.com/Eskivoski/Coordination/issues/17) passed [combined review](../Scenarios/Midway-v07.md#review-and-handoff) with the following inputs.
 
 | Repository | Input | Tested head |
 | --- | --- | --- |
@@ -65,7 +65,13 @@ The manifest maps the 16 aircraft and ten surface or land symbols by stable Libr
 - Chrome decoded 14 portraits and both SVG flags, and read the expected WAV duration from the packaged service. A disposable browser exercised known and unknown missing-image fallbacks and verified cross-origin media was blocked. The loaded E01 page issued zero requests to the candidate route. HTTP checks covered the opt-in, scenario isolation, MIME, strong and weak validators, `304`, `HEAD`, incorrect digest and missing files. The manifest loader rejects a corrupted asset and an external URL. All three asset delivery tests passed.
 - All seven V05 package and compatibility checks passed. The two clean source and runtime exports reproduced their respective paths, bytes and manifests. The source export has 608 files and SHA-256 `67e2ac7f43bf0aa748a28c00eeb65e48ee5c2d6bac9e9ef2f974dd0a22b97125`. The runtime has 142 files and SHA-256 `92866cf2644b75eba79d443ef6cf6cd0e3119ba529ea4a68933c33ef43cbbafc`. It includes 18 additional Library files and the HTTP delivery module. All 89 previous inventory entries are unchanged. Prototype HTML and this provenance record stay outside the runtime.
 - All 23 profile, version, recovery and historical-air regressions passed, including Battle of Britain parity and archived 1/1 and 2/2 rooms. The packaged E01 definition remains 4/3, SHA-256 `e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279`. Active scenario data, counters, chart colors and interface files matched the preceding package byte for byte. Passive-seat E01 results at minute 420 were JP 28 / US 0 with the US seat and JP 0 / US 37 with the Japanese seat.
-- Use M07-08 first. Three-way checks with Core `2995960e3ef096921ef313d4379d27457a5c62ca` and Library `046267d75523a3432e94595b29df0eddb890a683` produced Core tree `110ca99f6516c55b088ebec5607d0a01467e9316` and Library tree `891f06d3148a34d0efcf7b25f6efb112dace0c8a` with no conflicts. Library's shared inventory retained the M07-08 candidate roster digest and the 18 assets, for 107 entries verified by the exporter. All eight combined roster and asset tests passed against locally packaged trees. The combined source has 609 files and the runtime has 142. Only the three M07-08 Core runtime files differ between the isolated and combined runtime file maps.
+- [M07-08](../Units/Midway-v07-08-roster.md) landed first. Three-way checks with Core `2995960e3ef096921ef313d4379d27457a5c62ca` and Library `046267d75523a3432e94595b29df0eddb890a683` produced Core tree `110ca99f6516c55b088ebec5607d0a01467e9316` and Library tree `891f06d3148a34d0efcf7b25f6efb112dace0c8a` with no conflicts. Library's shared inventory retained the M07-08 candidate roster digest and the 18 assets, for 107 entries verified by the exporter. All eight combined roster and asset tests passed against locally packaged trees. The combined source has 609 files and the runtime has 142. Only the three M07-08 Core runtime files differ between the isolated and combined runtime file maps.
+
+### Central verification
+
+Both parents and the combined trees matched [Core b1b544b](https://github.com/Eskivoski/Core/commit/b1b544b10bf88be08ff8a077128159f7b0d6fbe0), [Library 703a20c](https://github.com/Eskivoski/Library/commit/703a20c1b8e474d693e0a86c2919531f7015532c) and [Coordination #48 at 961acd6](https://github.com/Eskivoski/Coordination/commit/961acd66bb9885a24fabd9dfd026ad734cba97a3). The extractor reproduced the 17 media files and manifest against both Library revisions. All 107 inventory hashes matched.
+
+The combined runs passed 172/172 Midway tests, 36/36 reference and shared checks, 3/3 archive checks and 7/7 package checks without skips. The integrated commits reproduced every file hash from the tested combination. The 609-file source manifest has SHA-256 `85d5cb14a07b5b001517943246eb7e918524e9133339299bbd973856d66fc695` and the 142-file runtime manifest has SHA-256 `5967c8951b55f5605ec87c13901476820e70aec9b459a6573150aa9ea86bbf10`. The rebuilt package passed all eight roster and delivery checks. E01 remains active. No public activation or deployment took place.
 
 ### Reproduce
 

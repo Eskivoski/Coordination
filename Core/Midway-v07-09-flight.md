@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #11](https://github.com/Eskivoski/Coordination/issues/11) |
 | Work area | Core · C |
 | Scope | Core · engine/modules/aeronaval/{midway-engine,flight-operations}.js and simulation.cjs |
 | Requires | [07](../Units/Midway-v07-07-profiles.md) · [08](../Units/Midway-v07-08-roster.md) |
@@ -27,5 +27,7 @@ Use explicit cruise, maximum, 90% maximum while climbing at high power, level fa
 - [ ] Re-run E01 flight tests.
 
 ## Handoff
+
+Use the staged profiles and 566-aircraft roster for offline 6/5 forecasts. The parallel board work consumes read-only data.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).

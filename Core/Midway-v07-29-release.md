@@ -28,4 +28,6 @@ Rebuild from reviewed commits twice. Replace stale paired-package pins with veri
 
 ## Handoff
 
+The package includes the [M07-15 media and traced art](../Library/Midway-v07-15-assets.md#provenance-and-reuse) even when the asset route is disabled. Record confirmation of reuse rights before public distribution or public activation. Local verification can proceed.
+
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
