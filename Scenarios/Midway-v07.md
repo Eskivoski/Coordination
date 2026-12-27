@@ -23,7 +23,7 @@ Use v.07 for the entire in-game experience. Remove the former Midway interface a
 
 The letters group work by outcome. A task can start once all prerequisites in its row pass central review. The [milestone](https://github.com/Eskivoski/Coordination/milestone/1) tracks open work. Each task file records its status and integration evidence.
 
-The [baseline](Midway-v07-01-baseline.md), [cleanup](../Core/Midway-v07-02-cleanup.md) and [board and room contract](../Core/Midway-v07-03-protocol.md) are integrated. Work continues on [rule identities and save readers](../Core/Midway-v07-04-versions.md). The first parallel tasks are [06](Midway-v07-06-map.md) and [07](../Units/Midway-v07-07-profiles.md) once [05](../Library/Midway-v07-05-sources.md) is complete.
+Phase A is integrated through [rule identities and save readers](../Core/Midway-v07-04-versions.md). Work continues on [source and runtime inventories](../Library/Midway-v07-05-sources.md). Once that review passes, [06](Midway-v07-06-map.md) and [07](../Units/Midway-v07-07-profiles.md) can start in parallel.
 
 ### A · Protect current behaviour and clean up first
 
