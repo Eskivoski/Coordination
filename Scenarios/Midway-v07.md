@@ -1,6 +1,6 @@
 # Midway Dec 27 v.07 · Migration itinerary
 
-**Planned · 27 December 2026** · [Engineering audit and evidence](Midway-v07-audit.md) · [Reference HTML](../Midway%20Dec%2027%20v.07.html)
+**In progress** · [Migration tracker](https://github.com/Eskivoski/Coordination/issues/2) · [Engineering audit and evidence](Midway-v07-audit.md) · [Reference HTML](../Midway%20Dec%2027%20v.07.html) · [Approved color palette](Midway-v08-palette.md)
 
 ## Start here
 
@@ -21,7 +21,9 @@ Use v.07 for the entire in-game experience. Remove the former Midway interface a
 
 ## Execution order
 
-The letters group work by outcome. The prerequisites in each row determine when it can start. Status lives in each task file. Only task 01 is ready at publication.
+The letters group work by outcome. A task can start once all prerequisites in its row pass central review. The [milestone](https://github.com/Eskivoski/Coordination/milestone/1) tracks open work. Each task file records its status and integration evidence.
+
+The [baseline](Midway-v07-01-baseline.md) and [cleanup](../Core/Midway-v07-02-cleanup.md) are integrated. The [board and room contract](../Core/Midway-v07-03-protocol.md) follows. The first parallel tasks are [06](Midway-v07-06-map.md) and [07](../Units/Midway-v07-07-profiles.md) once [05](../Library/Midway-v07-05-sources.md) is complete.
 
 ### A · Protect current behaviour and clean up first
 
