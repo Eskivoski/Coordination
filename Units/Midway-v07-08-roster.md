@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #10](https://github.com/Eskivoski/Coordination/issues/10) |
 | Work area | Units · B |
 | Scope | Library · deployment/units.json and Core · historical names and organization adapters |
 | Requires | [06](../Scenarios/Midway-v07-06-map.md) · [07](../Units/Midway-v07-07-profiles.md) |
@@ -27,5 +27,7 @@ Change the two strike SBD groups on Enterprise and Hornet from 12 to 13 each and
 - [ ] Demo must use its explicit groups and counts.
 
 ## Handoff
+
+Use the integrated map and profile inputs. Keep the 566-aircraft candidate separate from E01 and the explicit demo roster.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).

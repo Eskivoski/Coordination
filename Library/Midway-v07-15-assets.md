@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #17](https://github.com/Eskivoski/Coordination/issues/17) |
 | Work area | Library · D |
 | Scope | Library · runtime assets and metadata, Core · asset routes and policy |
 | Requires | [05](../Library/Midway-v07-05-sources.md) · [07](../Units/Midway-v07-07-profiles.md) |
@@ -28,5 +28,7 @@ Inventory the 14 embedded JPEG portraits, shared scout mappings, silhouettes, fl
 - [ ] No duplicate data URIs, speculative substitute art or old textures are loaded.
 
 ## Handoff
+
+Work alongside [M07-08](../Units/Midway-v07-08-roster.md). Verify asset provenance and package behavior before the board consumes the new manifest.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
