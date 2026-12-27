@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Submitted · pending central review · [issue #5](https://github.com/Eskivoski/Coordination/issues/5) |
+| Status | Complete · integrated and verified · [issue #5](https://github.com/Eskivoski/Coordination/issues/5) |
 | Work area | Core · A |
 | Scope | Core · server/server.cjs, interface/web/game.js, engine/modules/aeronaval |
 | Requires | [02](../Core/Midway-v07-02-cleanup.md) |
@@ -30,7 +30,7 @@ Map every v.07 action to a local view change, a server command or an unavailable
 
 Start from the isolated transport in [Core 733db03](https://github.com/Eskivoski/Core/commit/733db032284e7753efb9f0ba5cbb7c9789fd3e9c). [M07-02](Midway-v07-02-cleanup.md) records the remaining E01 consumers and their owners. M07-16 also requires M07-15.
 
-[Core #185](https://github.com/Eskivoski/Core/pull/185) is submitted for [central review](../Scenarios/Midway-v07.md#review-and-handoff). Read the [contract](https://github.com/Eskivoski/Core/blob/55c2c0908f245f9010a017ccb9af6e21a8daeea5/docs/midway-board-protocol.md), [action map](https://github.com/Eskivoski/Core/blob/55c2c0908f245f9010a017ccb9af6e21a8daeea5/docs/midway-board-actions.md) and [test cases](https://github.com/Eskivoski/Core/blob/55c2c0908f245f9010a017ccb9af6e21a8daeea5/tests/midway-board-protocol.test.cjs) together. The central reviewer owns integration and closure of Eskivoski/Coordination#5.
+[Core #185](https://github.com/Eskivoski/Core/pull/185) [merged as f7e080f](https://github.com/Eskivoski/Core/commit/f7e080fe3d4e087732dc68cc47e8e14187e8a846). [Coordination #38](https://github.com/Eskivoski/Coordination/pull/38) [merged as 360e564](https://github.com/Eskivoski/Coordination/commit/360e564456056234adf1d1135f75d69d04bc9bb8). Both main trees matched the versions tested in isolation. Read the [contract](https://github.com/Eskivoski/Core/blob/55c2c0908f245f9010a017ccb9af6e21a8daeea5/docs/midway-board-protocol.md), [action map](https://github.com/Eskivoski/Core/blob/55c2c0908f245f9010a017ccb9af6e21a8daeea5/docs/midway-board-actions.md) and [test cases](https://github.com/Eskivoski/Core/blob/55c2c0908f245f9010a017ccb9af6e21a8daeea5/tests/midway-board-protocol.test.cjs) together. Central review closed [issue #5](https://github.com/Eskivoski/Coordination/issues/5) after independently passing 152 Midway, 50 shared, 10 historical and 2 inventory tests without skips. A separate transport check confirmed that modifying a board copy leaves the seat intact, replies from two retired epochs are ignored and a change of seat closes the view.
 
 | Input or candidate | Revision |
 | --- | --- |
@@ -71,4 +71,4 @@ Local results were **2/2 inventory**, **152/152 Midway** including **7/7 focused
 
 - No changes to room readers, saved identity, rule outcomes, session policy or palette. The loaded 4/3 definition remains `e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279`. No new rule version has been assigned.
 - Examined the private decision and target handling of [Core #165](https://github.com/Eskivoski/Core/pull/165) at `04cf6994238fb3012dec36eea563de354d84d618` and contact alarms and edition labels of [Core #171](https://github.com/Eskivoski/Core/pull/171) at `74f3006a649678f8ee14d94ffa13f7dff027a33b`. No draft code was imported. Scheduling and decision commands remain unavailable until M07-12 and M07-21.
-- M07-16 owns the actual replacement renderer. This is contract evidence only. No visual parity, physical-device acceptance, deployment or central approval is claimed.
+- M07-16 owns the actual replacement renderer. This is contract evidence only. Visual parity, physical-device acceptance and deployment remain separate.
