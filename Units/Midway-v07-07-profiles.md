@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #9](https://github.com/Eskivoski/Coordination/issues/9) |
 | Work area | Units · B |
 | Scope | Library · units/air, units and scenarios/midway-1942/deployment/balance.json |
 | Requires | [05](../Library/Midway-v07-05-sources.md) |
@@ -26,5 +26,7 @@ Crosswalk all TYPES entries to stable unit IDs, including kateScout and sbdScout
 - [ ] Load another scenario with no Midway override and compare it to baseline.
 
 ## Handoff
+
+Keep profile and deck data separate from the [map changes](../Scenarios/Midway-v07-06-map.md). Reconcile shared inventory entries after the map merges.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
