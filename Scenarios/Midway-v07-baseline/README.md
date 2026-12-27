@@ -121,7 +121,7 @@ The capture commands write only disposable output. The harness compares observat
 
 Zoom and reset preserve the opening scout projection while paused. Core's map representation tests also change the visual configuration and verify the same definition, saved bytes and replay after restart.
 
-The initial five-suite run passed 33 tests and skipped the two IC 004 checks. With the verified historical server enabled, the same suites ran all 35 tests. **34 passed and one failed**. The three capture checks are separate.
+The initial five-suite run passed 33 tests and skipped the two IC 004 checks. With the verified historical server enabled, **34 passed and one failed on the original E01 pin**. With the [corrected parity test](#historical-deployment-parity), **all 35 passed**. The three capture checks are separate.
 
 ## IC 004 recovery and parity
 
@@ -132,7 +132,7 @@ The two [pilot tests](https://github.com/Eskivoski/Core/blob/e7e5e30e2dc72372918
 | Binary save recovery | Passed. IC 004 generated fresh demo, AI and PvP saves. The active Library alone rejected them with HTTP 409 and preserved the bytes. With compatible Library `db385da`, verified accounts resumed their original seats, including both PvP seats. |
 | Final state equality | The pilot loads historical Library `db385da` for this comparison. The test stops at `Different final state in demo/us`. A separate seed-1642 check of all five cases found different final states for both sides in demo and AI. The PvP case matched. |
 
-The first differences appear at minute 0 in the computer fleet's positions and station lanes. IC 004 randomizes them. [Core 1249298](https://github.com/Eskivoski/Core/commit/1249298911fecdcd6bac2e49fd31098227b92e07) preserves the configured historical starts. With `db385da` as the active Library on both sides of that change, the two checks passed on [parent 20d7245](https://github.com/Eskivoski/Core/commit/20d72450ce4d47c73991ba5feab50bd4bec10bba) and parity failed on `1249298`. All three [deployment tests](https://github.com/Eskivoski/Core/blob/e7e5e30e2dc72372918aae9e3db6d53ca84ecc41/tests/midway-deployment.test.cjs) passed separately on the E01 pins. The original parity assertion remains unchanged.
+The first differences appear at minute 0 in the computer fleet's positions and station lanes. IC 004 randomizes them. [Core 1249298](https://github.com/Eskivoski/Core/commit/1249298911fecdcd6bac2e49fd31098227b92e07) preserves the configured historical starts. With `db385da` as the active Library on both sides of that change, the two checks passed on [parent 20d7245](https://github.com/Eskivoski/Core/commit/20d72450ce4d47c73991ba5feab50bd4bec10bba) and parity failed on `1249298`. All three [deployment tests](https://github.com/Eskivoski/Core/blob/e7e5e30e2dc72372918aae9e3db6d53ca84ecc41/tests/midway-deployment.test.cjs) passed separately on the E01 pins.
 
 To reproduce, use the same PowerShell environment and archives as above. Point `$zip` at the local historical ZIP if stored elsewhere. The focused command exits with status 1 on the pinned Core. Rerun the five-suite command above with `MIDWAY_LEGACY_SERVER` still set for the full count.
 
@@ -145,4 +145,27 @@ tar -xf $zip -C $env:M07_ROOT Midway-1942/Server
 if ($LASTEXITCODE) { throw "Cannot extract IC 004" }
 $env:MIDWAY_LEGACY_SERVER = (Resolve-Path "$env:M07_ROOT/Midway-1942/Server/server.cjs").Path
 node --test --test-name-pattern="IC 004" "$env:M07_ROOT/Core/tests/midway-pilot.test.cjs"
+```
+
+### Historical deployment parity
+
+[Core #183](https://github.com/Eskivoski/Core/pull/183) changes [one test file at 634f351](https://github.com/Eskivoski/Core/blob/634f3512103806a2ab6012b17b1a8e7afe1e2dcf/tests/midway-pilot.test.cjs#L546-L605). It checks the original setup states and the exact number of deployment draws. In demo and AI only, it gives the IC 004 reference fleet the configured historical positions and station lanes using IC 004 geometry, then restarts its random stream at seed 1642. The pilot and PvP run without adjustments.
+
+Both demo seats, both AI seats and PvP must match at minute zero and every tick through the final state. The test compares every state field except the RNG function and checks its draw count separately. This establishes parity from a shared historical start. The native starting policies still differ.
+
+The five suites passed **35/35** with zero skips on both the E01 pins with this test file and Core `634f351` with [Library 0ae80b8](https://github.com/Eskivoski/Library/commit/0ae80b8113df100ea99782e37b8d35a1bcfecb45). The three deployment tests passed separately on both. Seven deliberate errors in disposable test copies were detected, including a final-state change and a PvP position change.
+
+Keep the environment above, including `MIDWAY_LEGACY_SERVER`. The Core clone needs the commit from PR #183, available with `git -C (Join-Path $repos Core) fetch origin refs/pull/183/head`. Extract a fresh copy from the original E01 archive and replace only the test file. The original baseline stays intact.
+
+```powershell
+$check = Join-Path $env:M07_ROOT ("E01-parity-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $check | Out-Null
+tar -xf "$env:M07_ROOT/Core.tar" -C $check
+if ($LASTEXITCODE) { throw "Cannot extract E01" }
+$fix = '634f3512103806a2ab6012b17b1a8e7afe1e2dcf'
+git -C (Join-Path $repos Core) -c core.autocrlf=false archive --format=tar --output="$check.tar" $fix tests/midway-pilot.test.cjs
+if ($LASTEXITCODE) { throw "Cannot archive parity test" }
+tar -xf "$check.tar" -C $check
+if ($LASTEXITCODE) { throw "Cannot extract parity test" }
+node --test "$check/tests/midway-pilot.test.cjs" "$check/tests/midway-roster.test.cjs" "$check/tests/midway-edition.test.cjs" "$check/tests/midway-map-representation.test.cjs" "$check/tests/midway-contact-memory.test.cjs"
 ```
