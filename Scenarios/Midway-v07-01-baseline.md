@@ -31,4 +31,6 @@ Pin the four references from the audit. Capture setup, live, contact, order, inc
 
 ## Handoff
 
+[PR #34](https://github.com/Eskivoski/Coordination/pull/34) adds the [comparison harness and evidence](https://github.com/Eskivoski/Coordination/commit/34e816498f71b2a4b13308d3c5de8714af421142) on [#33's merged revision](https://github.com/Eskivoski/Coordination/commit/2222c07c43c7c47e287d2495a8b6124af862341a). All three capture checks passed. The pinned Core suites passed 33 tests and skipped two IC 004 cases.
+
 See [issue #3](https://github.com/Eskivoski/Coordination/issues/3), [pinned revisions](Midway-v07-baseline/README.md#pinned-inputs), [Windows reproduction](Midway-v07-baseline/README.md#reproduce-on-windows) and [test limits](Midway-v07-baseline/README.md#independent-checks). The central chat reviews the exact PR head under the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).

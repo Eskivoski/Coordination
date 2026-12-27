@@ -53,10 +53,12 @@ The original 0/2 images above show a synthetic layout. The [new checks](capture.
 
 | Run | Deadline | Actions and observed result |
 | --- | --- | --- |
-| [Enterprise and Hornet](v07-us-decision.jpg) | Minute 70 | Order at 50.5 against the live Chikuma contact. Waiting is disabled. Proceed releases Enterprise's SBDs against Chikuma. |
+| [Enterprise and Hornet](v07-us-decision.jpg) | Minute 70 | Order at 50.5 against the live Chikuma contact. The last fix is at 59. Waiting is disabled at the deadline, but Proceed still releases Enterprise's SBDs against Chikuma. |
 | [Akagi and Kaga](v07-jp-decision.jpg) | Minute 27 | Order at 0 against Midway. Wait extends the deadline to 32. The second pause again shows one group present. Proceed releases Akagi's Vals against Midway. |
 
-Each side also repeats the plan and clicks Cancel at the first deadline. The assembled aircraft receive a return order. Both terminal choices clear the plan. [Edition 1's command handler](https://github.com/Eskivoski/Core/blob/e7e5e30e2dc72372918aae9e3db6d53ca84ecc41/server/server.cjs#L593-L694) supports ordinary attack, escort and withdrawal. It has no matching multi-base schedule, assembly deadline, forced decision pause or proceed/wait/cancel prompt. These states belong to the standalone comparison. The Edition 2 draft remains outside this run.
+Each side also repeats the plan and clicks Cancel at the first deadline. The assembled aircraft receive a return order. Both terminal choices clear the plan. In the [pinned HTML](https://github.com/Eskivoski/Coordination/blob/c63b9840e00fbf03c002937f1b09999f8529b400/Midway%20Dec%2027%20v.07.html#L2947-L2987), waiting requires a positive recovery margin. For a ship, that estimate needs a live track. Proceed tests whether a present group can accept the attack order. The US case demonstrates the distinction.
+
+[Edition 1's command handler](https://github.com/Eskivoski/Core/blob/e7e5e30e2dc72372918aae9e3db6d53ca84ecc41/server/server.cjs#L593-L694) supports ordinary attack, escort and withdrawal. It has no matching multi-base schedule, assembly deadline, forced decision pause or proceed/wait/cancel prompt. These states belong to the standalone comparison. The Edition 2 draft remains outside this run.
 
 ## Complete Edition 1 two-seat session
 
@@ -115,6 +117,8 @@ Allow about five minutes for the captures including real-time replay playback. E
 
 ## Independent checks
 
-The capture commands write only disposable output. Replacing a JPEG cannot change the [original observations](traces.json), [seeded comparison](comparison.json) or [PvP trace](e01-match-trace.json). The harness compares standalone observations and seeded match outcomes with those separate inputs. Zoom and reset preserve the opening scout projection while paused. Core's map representation tests also change the visual configuration and verify the same definition, saved bytes and replay after restart.
+The capture commands write only disposable output. The harness compares observations with the [original traces](traces.json), [seeded comparison](comparison.json) and [PvP archive digest](e01-match-trace.json). In a disposable checkout, replacing the US replay screenshot with the Japanese image left the trace unchanged and the archive check passed. Replacing the expected digest with 64 zeros then failed the same check. Run it alone with `node --test --test-name-pattern="reviewed PvP archive" Scenarios/Midway-v07-baseline/capture-e01-match.cjs` after preparing the environment.
+
+Zoom and reset preserve the opening scout projection while paused. Core's map representation tests also change the visual configuration and verify the same definition, saved bytes and replay after restart.
 
 The five pinned Core suites passed 33 tests with Chrome and the historical Library available. Two IC 004 tests require a separate historical server and were skipped. The earlier missing Library failure is resolved. No IC 004 migration claim follows from this run.
