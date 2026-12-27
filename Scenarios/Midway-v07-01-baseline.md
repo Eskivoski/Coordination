@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Ready for baseline capture |
+| Status | Baseline captured · matched Edition 1 cases pending |
 | Work area | Scenarios · A |
 | Scope | Core tests and Library fixtures |
 | Requires | None |
@@ -21,9 +21,13 @@ Pin the four references from the audit. Capture setup, live, contact, order, inc
 
 ## Acceptance criteria
 
-- [ ] Rebuild the US opening with two active Catalina groups and a delayed Tone scout for Japan.
-- [ ] Record a 4/3 replay and a fresh room for each mode.
-- [ ] Demonstrate that replacing a visual reference cannot silently update a simulation expectation.
+- [x] Rebuild the US opening with two active Catalina groups and a delayed Tone scout for Japan.
+- [x] Record a 4/3 replay and a fresh room for each mode.
+- [x] Demonstrate that replacing a visual reference cannot silently update a simulation expectation.
+
+## Results
+
+See the [capture record, screenshots, traces, and replay](Midway-v07-baseline/README.md). The three acceptance checks were demonstrated in isolation. The remaining cross-version screen comparisons are listed in the capture record.
 
 ## Handoff
 

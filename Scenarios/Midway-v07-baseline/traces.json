@@ -1,0 +1,921 @@
+{
+  "sourceSha256": "b90825ee459c4700ff94dc88df5039971958e470b73d593941449aed515b9fb9",
+  "chrome": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "deviceScaleFactor": 1,
+  "cases": {
+    "v07-us": {
+      "setup": {
+        "side": "us",
+        "phase": "setup",
+        "time": 0,
+        "result": null,
+        "contacts": [],
+        "frames": 0,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "ready",
+            "elements": []
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "ready",
+            "elements": []
+          }
+        ]
+      },
+      "live": {
+        "side": "us",
+        "phase": "play",
+        "time": 0,
+        "result": null,
+        "contacts": [],
+        "frames": 1,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          }
+        ]
+      },
+      "contact": {
+        "side": "us",
+        "phase": "play",
+        "time": 34,
+        "result": null,
+        "contacts": [
+          "tone-e13a-1-1"
+        ],
+        "frames": 137,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "air",
+            "firstLaunchAt": 30,
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          }
+        ]
+      },
+      "end": {
+        "side": "us",
+        "phase": "end",
+        "time": 420,
+        "result": {
+          "jp": 33,
+          "us": 20,
+          "winner": "jp"
+        },
+        "contacts": [
+          "tone-e13a-1-1",
+          "soryu-d4y-1-1",
+          "kaga-val-1-1",
+          "kaga-val-2-1",
+          "akagi-zero-1-1",
+          "akagi-val-1-1",
+          "akagi-val-2-1",
+          "kaga-zero-1-1",
+          "kaga-katescout-1-1",
+          "hiryu-zero-1-1",
+          "hiryu-kate-1-1",
+          "soryu-kate-1-1",
+          "soryu-zero-1-1",
+          "tone-e13a-2-1",
+          "chikuma",
+          "tone",
+          "akagi",
+          "kaga",
+          "hiryu",
+          "akagi-zero-2-1",
+          "soryu",
+          "kaga-zero-2-1",
+          "hiryu-zero-2-1",
+          "akagi-katescout-1-1",
+          "akagi-val-1-2",
+          "akagi-val-2-2",
+          "kaga-val-1-2",
+          "kaga-val-2-2",
+          "kaga-zero-1-2",
+          "hiryu-kate-1-2",
+          "hiryu-zero-1-2",
+          "soryu-kate-1-2",
+          "soryu-zero-1-2",
+          "akagi-kate-1-1",
+          "akagi-zero-1-2",
+          "chikuma-e13a-1-1",
+          "soryu-d4y-1-2",
+          "akagi-katescout-1-2",
+          "kaga-katescout-1-2",
+          "kaga-kate-1-1",
+          "kaga-kate-2-1",
+          "hiryu-val-1-1",
+          "hiryu-val-2-1",
+          "soryu-val-1-1",
+          "soryu-val-2-1",
+          "akagi-zero-2-2",
+          "kaga-zero-2-2",
+          "akagi-val-1-3",
+          "akagi-val-2-3",
+          "hiryu-zero-2-2",
+          "kaga-zero-1-3",
+          "kaga-val-1-3",
+          "kaga-val-2-3",
+          "soryu-zero-2-2",
+          "hiryu-zero-1-3",
+          "hiryu-kate-1-3",
+          "soryu-zero-1-3",
+          "soryu-kate-1-3",
+          "tone-e13a-1-2",
+          "chikuma-e13a-1-2",
+          "tone-e13a-2-2"
+        ],
+        "frames": 1681,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "air",
+            "firstLaunchAt": 30,
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "service",
+            "elements": []
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "service",
+            "elements": []
+          }
+        ]
+      },
+      "replay": {
+        "side": "us",
+        "phase": "end",
+        "time": 420,
+        "result": {
+          "jp": 33,
+          "us": 20,
+          "winner": "jp"
+        },
+        "contacts": [
+          "tone-e13a-1-1",
+          "soryu-d4y-1-1",
+          "kaga-val-1-1",
+          "kaga-val-2-1",
+          "akagi-zero-1-1",
+          "akagi-val-1-1",
+          "akagi-val-2-1",
+          "kaga-zero-1-1",
+          "kaga-katescout-1-1",
+          "hiryu-zero-1-1",
+          "hiryu-kate-1-1",
+          "soryu-kate-1-1",
+          "soryu-zero-1-1",
+          "tone-e13a-2-1",
+          "chikuma",
+          "tone",
+          "akagi",
+          "kaga",
+          "hiryu",
+          "akagi-zero-2-1",
+          "soryu",
+          "kaga-zero-2-1",
+          "hiryu-zero-2-1",
+          "akagi-katescout-1-1",
+          "akagi-val-1-2",
+          "akagi-val-2-2",
+          "kaga-val-1-2",
+          "kaga-val-2-2",
+          "kaga-zero-1-2",
+          "hiryu-kate-1-2",
+          "hiryu-zero-1-2",
+          "soryu-kate-1-2",
+          "soryu-zero-1-2",
+          "akagi-kate-1-1",
+          "akagi-zero-1-2",
+          "chikuma-e13a-1-1",
+          "soryu-d4y-1-2",
+          "akagi-katescout-1-2",
+          "kaga-katescout-1-2",
+          "kaga-kate-1-1",
+          "kaga-kate-2-1",
+          "hiryu-val-1-1",
+          "hiryu-val-2-1",
+          "soryu-val-1-1",
+          "soryu-val-2-1",
+          "akagi-zero-2-2",
+          "kaga-zero-2-2",
+          "akagi-val-1-3",
+          "akagi-val-2-3",
+          "hiryu-zero-2-2",
+          "kaga-zero-1-3",
+          "kaga-val-1-3",
+          "kaga-val-2-3",
+          "soryu-zero-2-2",
+          "hiryu-zero-1-3",
+          "hiryu-kate-1-3",
+          "soryu-zero-1-3",
+          "soryu-kate-1-3",
+          "tone-e13a-1-2",
+          "chikuma-e13a-1-2",
+          "tone-e13a-2-2"
+        ],
+        "frames": 1681,
+        "replayIndex": 0,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "air",
+            "firstLaunchAt": 30,
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "service",
+            "elements": []
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "service",
+            "elements": []
+          }
+        ]
+      },
+      "order": {
+        "side": "us",
+        "phase": "play",
+        "time": 0,
+        "result": null,
+        "contacts": [],
+        "frames": 1,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "selection": [
+            "enterprise"
+          ],
+          "mode": "route",
+          "draft": [
+            {
+              "x": 317.90114185909425,
+              "y": 70.50769089277881
+            }
+          ]
+        }
+      },
+      "incomplete": {
+        "side": "us",
+        "phase": "play",
+        "time": 0,
+        "result": null,
+        "contacts": [],
+        "frames": 1,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "ids": [
+            "enterprise-sbd-1",
+            "enterprise-sbd-2"
+          ],
+          "target": "akagi",
+          "point": {
+            "x": 305.90114185909425,
+            "y": 70.50769089277881
+          },
+          "present": 0
+        }
+      }
+    },
+    "v07-jp": {
+      "setup": {
+        "side": "jp",
+        "phase": "setup",
+        "time": 0,
+        "result": null,
+        "contacts": [],
+        "frames": 0,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "ready",
+            "elements": []
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "ready",
+            "elements": []
+          }
+        ]
+      },
+      "live": {
+        "side": "jp",
+        "phase": "play",
+        "time": 0,
+        "result": null,
+        "contacts": [],
+        "frames": 1,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          }
+        ]
+      },
+      "contact": {
+        "side": "jp",
+        "phase": "play",
+        "time": 63,
+        "result": null,
+        "contacts": [
+          "midway-pby-1-1-0"
+        ],
+        "frames": 253,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "air",
+            "firstLaunchAt": 30,
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "follow"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          }
+        ]
+      },
+      "end": {
+        "side": "jp",
+        "phase": "end",
+        "time": 420,
+        "result": {
+          "jp": 0,
+          "us": 51,
+          "winner": "us"
+        },
+        "contacts": [
+          "midway-pby-1-1-0",
+          "midway-pby-3-1-1",
+          "yorktown-sbdscout-1-1-1",
+          "midway-fortress-1-1",
+          "midway-fortress-2-1",
+          "midway-sbd-1-1",
+          "midway-vindicator-1-1",
+          "midway-avenger-1-1",
+          "midway-marauder-1-1",
+          "midway-wildcat-1-1",
+          "yorktown",
+          "midway-pby-3-1-0",
+          "midway-pby-3-1-2",
+          "yorktown-wildcat-1-1",
+          "yorktown-sbd-1-1",
+          "yorktown-sbd-2-1",
+          "enterprise-sbd-1-1",
+          "enterprise-sbd-2-1",
+          "midway-fortress-1-2",
+          "midway-fortress-2-2",
+          "midway-pby-1-1-1",
+          "midway-sbd-1-2",
+          "midway-marauder-1-2",
+          "midway-avenger-1-2",
+          "hornet-sbd-1-2",
+          "hornet-sbd-2-2",
+          "midway-vindicator-1-2"
+        ],
+        "frames": 1681,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "ready",
+            "elements": []
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "ready",
+            "elements": []
+          }
+        ]
+      },
+      "replay": {
+        "side": "jp",
+        "phase": "end",
+        "time": 420,
+        "result": {
+          "jp": 0,
+          "us": 51,
+          "winner": "us"
+        },
+        "contacts": [
+          "midway-pby-1-1-0",
+          "midway-pby-3-1-1",
+          "yorktown-sbdscout-1-1-1",
+          "midway-fortress-1-1",
+          "midway-fortress-2-1",
+          "midway-sbd-1-1",
+          "midway-vindicator-1-1",
+          "midway-avenger-1-1",
+          "midway-marauder-1-1",
+          "midway-wildcat-1-1",
+          "yorktown",
+          "midway-pby-3-1-0",
+          "midway-pby-3-1-2",
+          "yorktown-wildcat-1-1",
+          "yorktown-sbd-1-1",
+          "yorktown-sbd-2-1",
+          "enterprise-sbd-1-1",
+          "enterprise-sbd-2-1",
+          "midway-fortress-1-2",
+          "midway-fortress-2-2",
+          "midway-pby-1-1-1",
+          "midway-sbd-1-2",
+          "midway-marauder-1-2",
+          "midway-avenger-1-2",
+          "hornet-sbd-1-2",
+          "hornet-sbd-2-2",
+          "midway-vindicator-1-2"
+        ],
+        "frames": 1681,
+        "replayIndex": 0,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "ready",
+            "elements": []
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "ready",
+            "elements": []
+          }
+        ]
+      },
+      "order": {
+        "side": "jp",
+        "phase": "play",
+        "time": 0,
+        "result": null,
+        "contacts": [],
+        "frames": 1,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "selection": [
+            "akagi"
+          ],
+          "mode": "route",
+          "draft": [
+            {
+              "x": 80.67244157837101,
+              "y": 99.76598733238187
+            }
+          ]
+        }
+      },
+      "incomplete": {
+        "side": "jp",
+        "phase": "play",
+        "time": 0,
+        "result": null,
+        "contacts": [],
+        "frames": 1,
+        "replayIndex": null,
+        "scouts": [
+          {
+            "id": "tone-e13a-2",
+            "state": "ready",
+            "firstLaunchAt": 30,
+            "elements": []
+          },
+          {
+            "id": "midway-pby-1",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          },
+          {
+            "id": "midway-pby-2",
+            "state": "air",
+            "elements": [
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              },
+              {
+                "status": "air",
+                "kind": "search"
+              }
+            ]
+          }
+        ],
+        "input": {
+          "ids": [
+            "akagi-val-1",
+            "akagi-val-2"
+          ],
+          "target": "midway",
+          "point": {
+            "x": 68.67244157837101,
+            "y": 99.76598733238187
+          },
+          "present": 0
+        }
+      }
+    },
+    "e01-demo": {
+      "created": true,
+      "scenario": {
+        "id": "midway-1942",
+        "version": 4,
+        "ruleset": "aeronaval.midway",
+        "rulesVersion": 3
+      },
+      "definition": {
+        "schemaVersion": 1,
+        "sha256": "e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279"
+      },
+      "board": "Midway 1942 · Edition 1"
+    },
+    "e01-ai": {
+      "created": true,
+      "scenario": {
+        "id": "midway-1942",
+        "version": 4,
+        "ruleset": "aeronaval.midway",
+        "rulesVersion": 3
+      },
+      "definition": {
+        "schemaVersion": 1,
+        "sha256": "e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279"
+      },
+      "board": "Midway 1942 · Edition 1",
+      "replay": {
+        "frames": 2,
+        "times": [
+          0,
+          420
+        ],
+        "fixtureEdit": "Set saved simulation clock to 419.75 before restart."
+      }
+    },
+    "e01-pvp": {
+      "created": true,
+      "scenario": {
+        "id": "midway-1942",
+        "version": 4,
+        "ruleset": "aeronaval.midway",
+        "rulesVersion": 3
+      },
+      "definition": {
+        "schemaVersion": 1,
+        "sha256": "e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279"
+      },
+      "board": "Midway 1942 · Edition 1"
+    }
+  },
+  "visualIsolation": "Zoom in and reset preserved the pinned opening scout projection while paused.",
+  "standalonePageErrors": []
+}
