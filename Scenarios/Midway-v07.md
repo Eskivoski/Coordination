@@ -23,7 +23,7 @@ Use v.07 for the entire in-game experience. Remove the former Midway interface a
 
 The letters group work by outcome. A task can start once all prerequisites in its row pass central review. The [milestone](https://github.com/Eskivoski/Coordination/milestone/1) tracks open work. Each task file records its status and integration evidence.
 
-Tasks 01–07 are integrated. The [map](Midway-v07-06-map.md) and [aircraft profiles and deck limits](../Units/Midway-v07-07-profiles.md#central-verification) passed combined review. The [roster](../Units/Midway-v07-08-roster.md) and [reference assets](../Library/Midway-v07-15-assets.md) are in progress in parallel. Recheck the shared inventory and packaging when combining their changes. E01 remains active.
+Tasks 01–08 and 15 are integrated. The [roster](../Units/Midway-v07-08-roster.md) and [assets](../Library/Midway-v07-15-assets.md#central-verification) passed combined review. [Flight forecasts](../Core/Midway-v07-09-flight.md) and the [board](../Core/Midway-v07-16-shell.md) are in progress in parallel. E01 remains active. [Media reuse rights](../Library/Midway-v07-15-assets.md#provenance-and-reuse) remain unconfirmed for public distribution.
 
 ### A · Protect current behaviour and clean up first
 
