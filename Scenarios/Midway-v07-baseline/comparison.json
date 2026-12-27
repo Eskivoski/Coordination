@@ -1,0 +1,313 @@
+{
+  "sourceSha256": "b90825ee459c4700ff94dc88df5039971958e470b73d593941449aed515b9fb9",
+  "chrome": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "deviceScaleFactor": 1,
+  "language": "en",
+  "camera": "default",
+  "seed": 1642,
+  "decisions": {
+    "us": {
+      "input": {
+        "ids": [
+          "enterprise-sbd-1",
+          "hornet-sbd-1"
+        ],
+        "target": "chikuma",
+        "time": 50.5
+      },
+      "cancelBeforeLaunch": "hornet-sbd-1",
+      "plan": {
+        "ids": [
+          "enterprise-sbd-1",
+          "hornet-sbd-1"
+        ],
+        "route": [],
+        "point": {
+          "x": 317.90114185909425,
+          "y": 70.50769089277881
+        },
+        "target": "chikuma",
+        "launches": {},
+        "first": 65,
+        "meetAt": 65,
+        "deadline": 70,
+        "rows": [
+          {
+            "id": "enterprise-sbd-1",
+            "launchAt": 58.5,
+            "arrival": 64.8716814159292,
+            "margin": 69.28975439179158,
+            "reason": null
+          },
+          {
+            "id": "hornet-sbd-1",
+            "launchAt": 57.25,
+            "arrival": 64.94032221929004,
+            "margin": 66.70017105845824,
+            "reason": null
+          }
+        ],
+        "valid": true
+      },
+      "first": {
+        "time": 70,
+        "paused": true,
+        "awaiting": true,
+        "present": [
+          "enterprise-sbd-1"
+        ],
+        "event": [
+          1,
+          1
+        ]
+      },
+      "waitEnabled": false,
+      "proceed": {
+        "time": 70,
+        "remaining": 0,
+        "order": "attack",
+        "target": "chikuma",
+        "wave": "us-1",
+        "returning": false,
+        "event": "evCoordProceed"
+      },
+      "cancel": {
+        "time": 70,
+        "remaining": 0,
+        "order": "return",
+        "returning": true,
+        "event": "evCoordCancel"
+      }
+    },
+    "jp": {
+      "input": {
+        "ids": [
+          "akagi-val-1",
+          "kaga-val-1"
+        ],
+        "target": "midway",
+        "time": 0
+      },
+      "cancelBeforeLaunch": "kaga-val-1",
+      "plan": {
+        "ids": [
+          "akagi-val-1",
+          "kaga-val-1"
+        ],
+        "route": [],
+        "point": {
+          "x": 80.67244157837101,
+          "y": 99.76598733238187
+        },
+        "target": "midway",
+        "launches": {},
+        "first": 22,
+        "meetAt": 22,
+        "deadline": 27,
+        "rows": [
+          {
+            "id": "akagi-val-1",
+            "launchAt": 15.5,
+            "arrival": 21.871681415929203,
+            "margin": 93.6277937223682,
+            "reason": null
+          },
+          {
+            "id": "kaga-val-1",
+            "launchAt": 6.75,
+            "arrival": 21.82952084914112,
+            "margin": 75.50071038903484,
+            "reason": null
+          }
+        ],
+        "valid": true
+      },
+      "first": {
+        "time": 27,
+        "paused": true,
+        "awaiting": true,
+        "present": [
+          "akagi-val-1"
+        ],
+        "event": [
+          1,
+          1
+        ]
+      },
+      "waitEnabled": true,
+      "wait": {
+        "time": 27,
+        "remaining": 1,
+        "deadline": 32,
+        "awaiting": false,
+        "order": "attack",
+        "target": "midway",
+        "returning": false
+      },
+      "second": {
+        "time": 32,
+        "paused": true,
+        "awaiting": true,
+        "present": [
+          "akagi-val-1"
+        ],
+        "event": [
+          1,
+          1
+        ]
+      },
+      "proceed": {
+        "time": 32,
+        "remaining": 0,
+        "order": "attack",
+        "target": "midway",
+        "wave": "jp-1",
+        "returning": false,
+        "event": "evCoordProceed"
+      },
+      "cancel": {
+        "time": 27,
+        "remaining": 0,
+        "order": "return",
+        "returning": true,
+        "event": "evCoordCancel"
+      }
+    }
+  },
+  "matches": {
+    "us": {
+      "scenario": {
+        "id": "midway-1942",
+        "version": 4,
+        "ruleset": "aeronaval.midway",
+        "rulesVersion": 3
+      },
+      "definition": {
+        "schemaVersion": 1,
+        "sha256": "e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279"
+      },
+      "mode": "ai",
+      "speed": 4,
+      "actions": [
+        "ready"
+      ],
+      "opening": [
+        {
+          "id": "midway-pby-1",
+          "state": "air",
+          "searches": 3
+        },
+        {
+          "id": "midway-pby-2",
+          "state": "air",
+          "searches": 3
+        }
+      ],
+      "contact": [
+        {
+          "seen": 25,
+          "kind": "air",
+          "source": "visual",
+          "unitType": "e13a",
+          "live": true
+        }
+      ],
+      "end": {
+        "time": 420,
+        "results": {
+          "jp": 28,
+          "us": 0,
+          "winner": "jp"
+        },
+        "intervals": 21000
+      },
+      "replay": {
+        "frames": 421,
+        "toneLaunch": 30,
+        "sha256": "b6a69a559c2485134bc0339cab4a74d711c46c2088d89b20936a3be2972e96f5",
+        "finalClock": "11:30:00"
+      },
+      "orderRoom": {
+        "carrier": "enterprise",
+        "origin": {
+          "x": 218.50081561363876,
+          "y": 50.36263635198486
+        },
+        "draft": [
+          {
+            "x": 230.50081561363876,
+            "y": 50.36263635198486
+          }
+        ],
+        "accepted": true
+      }
+    },
+    "jp": {
+      "scenario": {
+        "id": "midway-1942",
+        "version": 4,
+        "ruleset": "aeronaval.midway",
+        "rulesVersion": 3
+      },
+      "definition": {
+        "schemaVersion": 1,
+        "sha256": "e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279"
+      },
+      "mode": "ai",
+      "speed": 4,
+      "actions": [
+        "ready"
+      ],
+      "opening": [
+        {
+          "id": "tone-e13a-2",
+          "state": "ready",
+          "searches": 0,
+          "firstLaunchAt": 30
+        }
+      ],
+      "contact": [
+        {
+          "seen": 52,
+          "kind": "air",
+          "source": "visual",
+          "unitType": "pby",
+          "live": true
+        }
+      ],
+      "end": {
+        "time": 420,
+        "results": {
+          "jp": 0,
+          "us": 37,
+          "winner": "us"
+        },
+        "intervals": 21000
+      },
+      "replay": {
+        "frames": 421,
+        "toneLaunch": 30,
+        "sha256": "3961f4745e4a9dd37d3b3554ba26a836f8f9e83c1cc7bea29786f5588c61c305",
+        "finalClock": "11:30:00"
+      },
+      "orderRoom": {
+        "carrier": "akagi",
+        "origin": {
+          "x": 49.05174398455071,
+          "y": 71.2614195231299
+        },
+        "draft": [
+          {
+            "x": 61.05174398455071,
+            "y": 71.2614195231299
+          }
+        ],
+        "accepted": true
+      }
+    }
+  }
+}

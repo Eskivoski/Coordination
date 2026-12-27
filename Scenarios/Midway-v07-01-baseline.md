@@ -27,8 +27,8 @@ Pin the four references from the audit. Capture setup, live, contact, order, inc
 
 ## Results
 
-See the [capture record, screenshots, traces, and replay](Midway-v07-baseline/README.md). The three acceptance checks were demonstrated in isolation. The [complete Edition 1 two-seat session](Midway-v07-baseline/README.md#complete-edition-1-two-seat-session) adds both contact and order views and all 421 replay frames without a simulation-clock jump.
+[Initial captures](https://github.com/Eskivoski/Coordination/pull/32) and the [two-seat session](https://github.com/Eskivoski/Coordination/pull/33) establish the three checks. The [matched cases](Midway-v07-baseline/README.md#matched-edition-1-cases) add two seed-1642 AI matches with 421 contiguous replay frames each, plus separate course confirmations for Enterprise and Akagi. The [standalone decisions](Midway-v07-baseline/README.md#coordinated-strike-decisions) cover proceed, wait and cancel. Edition 1 lacks the multi-base deadline and decision prompt.
 
 ## Handoff
 
-Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
+See [issue #3](https://github.com/Eskivoski/Coordination/issues/3), [pinned revisions](Midway-v07-baseline/README.md#pinned-inputs), [Windows reproduction](Midway-v07-baseline/README.md#reproduce-on-windows) and [test limits](Midway-v07-baseline/README.md#independent-checks). The central chat reviews the exact PR head under the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
