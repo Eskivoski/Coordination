@@ -1,6 +1,6 @@
 # Midway Dec 27 v.08 color reference
 
-Use the approved v.08 palette for the Midway board and unit counters. The reference is `Midway Dec 27 v.08.html` with SHA-256 `3ab23c416c06ddef50d2730bdec5c7f4b072e4b1b340c65e37244b05de4e3597`.
+Use the approved v.08 palette for the Midway board and unit counters. The reference is [Midway Dec 27 v.08.html](Midway%20Dec%2027%20v.08.html) with SHA-256 `3ab23c416c06ddef50d2730bdec5c7f4b072e4b1b340c65e37244b05de4e3597`.
 
 | Component | Background or fill | Ink or border |
 | --- | --- | --- |
