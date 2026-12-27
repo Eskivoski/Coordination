@@ -22,3 +22,9 @@ Record the goal, acceptance criteria, status, and links to related issues or pul
 - [M07-06 · Move the scenario to 385 × 280 NM](Midway-v07-06-map.md)
 - [M07-26 · Measure outcomes before promotion](Midway-v07-26-balance.md)
 - [M07-28 · Review the combined candidate with two seats](Midway-v07-28-acceptance.md)
+
+### Midway — Catalina group silhouette
+- Affected version: Midway Dec 27 v.07.
+- Bug: the general Catalina unit silhouette used the heading of the first free pair, so it could point opposite to the group's overall movement after a route change.
+- Correction: v.08 derives the general silhouette heading from the count-weighted headings of the airborne pairs; individual pairs retain their own route headings.
+- Status: implemented in Midway Dec 27 v.08; manual browser verification pending.

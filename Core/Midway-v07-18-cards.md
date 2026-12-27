@@ -21,6 +21,8 @@ Use shipCardSize 36 in canvas space, silhouette orientation and scaling, histori
 
 ## Acceptance criteria
 
+- [ ] Reproduce the [Catalina silhouette report](https://github.com/Eskivoski/Coordination/commit/ade8b0aa6e94cdd5bb2ceb6fd502aaff2743ce06) in live play and replay. Compare a count-weighted group heading with individual pair headings after a turn, including unequal counts and directions across north. Changing the symbol must leave every pair's route intact. Track browser verification separately from the task 11 route fix.
+
 - [ ] Compare each silhouette and both sides in setup and live play.
 - [ ] Check a delayed scout, diverted section, rearming timer, closed deck and damaged runway.
 - [ ] Zoom and selection do not change simulation position or historical identity.

@@ -53,6 +53,10 @@ In v.07 create a US game, start it and place the third PBY group airborne as one
 
 At lines 2497–2501 the centre track omits the synthetic origin. At 2526–2535 a cosine below 0.15 replaces the first point with a 3 NM fan at up to ±0.32 rad. For the middle track that point is the destination. Preserve the real waypoint and insert the lead-in. Recompute heading for newly split and existing elements. Keep the opening dispersed patrol exception. The synthetic fixture isolates order logic. It does not imply every normal launch loses a waypoint.
 
+### P2 · Catalina group silhouette · separate follow-up
+
+The [later v.08 note](https://github.com/Eskivoski/Coordination/commit/ade8b0aa6e94cdd5bb2ceb6fd502aaff2743ce06) reports a count-weighted heading fix awaiting manual browser verification. In v.07 lines 6566–6592 the combined symbol uses the first free pair's heading. The replay snapshot also takes a first airborne heading at line 5241. Check both views in task 18. The note contains no executable v.08 file and provides no evidence that the route loss in task 11 is fixed. Keep v.07 as the requested baseline.
+
 ### P1 · AA changes losses and the random stream · verified in isolation
 
 The shared roll uses aircraft × 0.12 for a ship or × 0.09 for Midway, plus 0.20, plus 0.32 per other surviving friendly cruiser within 8 NM of a ship. Allocate proportionally without replacement. Keep the separately triggered 4 NM cruiser defence at lines 4053–4062. A package arriving over several ticks can draw several rolls. The HTML collects targets when the first attacker resolves and stores entries in `midwayAAResolved`. Test iteration order and bound that cache by tick.
