@@ -6,10 +6,12 @@ Write all coordination in English, including documentation, issues, and comments
 
 ## Work areas
 
-- [Core](Core.md)
-- [Library](Library.md)
-- [Scenarios](Scenarios.md)
-- [Units](Units.md)
+Add new Markdown documents to the folder for the relevant work area.
+
+- [Core](Core/)
+- [Library](Library/)
+- [Scenarios](Scenarios/)
+- [Units](Units/)
 
 ## Project repositories
 
