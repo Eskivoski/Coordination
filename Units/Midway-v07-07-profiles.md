@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #9](https://github.com/Eskivoski/Coordination/issues/9) |
+| Status | Complete · integrated and verified · [issue #9](https://github.com/Eskivoski/Coordination/issues/9) |
 | Work area | Units · B |
 | Scope | Library · units/air, units and scenarios/midway-1942/deployment/balance.json |
 | Requires | [05](../Library/Midway-v07-05-sources.md) |
@@ -27,9 +27,9 @@ Crosswalk all TYPES entries to stable unit IDs, including kateScout and sbdScout
 
 ## Handoff
 
-Keep profile and deck data separate from the [map changes](../Scenarios/Midway-v07-06-map.md). Reconcile shared inventory entries after the map merges.
+Profile and deck data remain separate from the [map changes](../Scenarios/Midway-v07-06-map.md). The shared inventory includes both sets of inputs.
 
-[Library #51](https://github.com/Eskivoski/Library/pull/51) and [Core #188](https://github.com/Eskivoski/Core/pull/188) are ready for [combined review](../Scenarios/Midway-v07.md#review-and-handoff) after M07-06. Task [Eskivoski/Coordination#9](https://github.com/Eskivoski/Coordination/issues/9) remains under central review.
+[Library #51](https://github.com/Eskivoski/Library/pull/51) and [Core #188](https://github.com/Eskivoski/Core/pull/188) passed [combined review](../Scenarios/Midway-v07.md#review-and-handoff) after M07-06. [Coordination #44](https://github.com/Eskivoski/Coordination/pull/44) records the task evidence.
 
 | Repository | Input | Tested head |
 | --- | --- | --- |
@@ -52,7 +52,15 @@ Deck limits count aircraft. By carrier instance ID, the limits are `akagi` 72, `
 - The focused tests, archived-room matrix, version checks and historical-air regressions passed **23/23** with no skips. The matrix checked the next 80 ticks, final results, replay and private board binding through catalog reversal, including the supported 1/1 and 2/2 formats. Original-package 5/4 continued only on its pinned readers.
 - V05 export and asset tests passed **7/7** with no skips. Both clean source exports matched at 583 files and manifest SHA-256 `7b6eed870c7da298a247d367b3e0fb3c21f83d78e558c9003343218620d4ef43`. Both 4/3 runtime exports matched at 123 files and manifest SHA-256 `97d37e19a3f1210c0bf2ae4686eac93303e661b83b29e0e66616d67f4c1e3556`. The complete source retains the candidate as `source-only` with raw Git SHA-256 `67a7d4af687b3b4936aee10bb2e798aa8d9f37e3cf0a2c6f28b7cfac49ac62e8`. All 85 entries from M07-05 were preserved.
 - The only shared file with M07-06 is `scenarios/midway-1942/content-inventory.json`. A three-way merge of Library M07-06 `f20f318175b59a12ae0c70b2045ae1ecc51d54b8` and Library M07-07 `d1cd7a80eee87f7f522cc44fb226344b561b55eb` produced tree `663f82883aeb70d20127d3a58fc95a16d13a03fe` without conflicts. All 89 scoped paths and raw Git hashes matched, including M07-06's three candidate files. The four focused tests passed on that Library tree with Core M07-07.
-- Combining Core M07-06 `b1ad527ac088a84bf956dfa44b242880048d7a73` with Core M07-07 yielded tree `4ffac3cfa5380a3f3adc6ae0ad1bd332ebf4afe4` without conflicts. With the combined Library tree, the profile, map, reference and active reader tests passed **19/19** with no skips, including Chrome automation for canvas controls. Central review should recheck the final heads before integration.
+- Combining Core M07-06 `b1ad527ac088a84bf956dfa44b242880048d7a73` with Core M07-07 yielded tree `4ffac3cfa5380a3f3adc6ae0ad1bd332ebf4afe4` without conflicts. With the combined Library tree, the profile, map, reference and active reader tests passed **19/19** with no skips, including Chrome automation for canvas controls.
+
+### Central verification
+
+The reviewed heads and both merge parents were verified for [Core 9bd6811](https://github.com/Eskivoski/Core/commit/9bd681197d7141d035cf021396fe260bf4919460), [Library 5303ba2](https://github.com/Eskivoski/Library/commit/5303ba2ec3460c6fa00933f8dca45444d98dcc57) and [Coordination aae10b3](https://github.com/Eskivoski/Coordination/commit/aae10b36cc8bcf90942fa2584245a3d976aa5265). Each tree matched its isolated combination. All 89 inventory hashes matched, including the 85 original entries.
+
+The central runs passed with no skips. Results by suite were 14/14 for map and profile comparisons, 164/164 for Midway, 50/50 for shared regressions, 3/3 for historical readers and 7/7 for packaging. Some suites overlap.
+
+The local rebuild from the integrated commits produced 588 source files (manifest SHA-256 `dedefa05d56653057c9becfbe9444ace78652e26aa1d9f8a934deb355e75cd57`) and 123 runtime files (`3a28cfc8897f3a5bf4cde055aefd43155d55d8ff338a95f55da490c59dc22200`). The four new Library inputs remain source-only. The runtime package retains E01 4/3. No deployment took place.
 
 ### Reproduce
 

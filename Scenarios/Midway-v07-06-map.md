@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #8](https://github.com/Eskivoski/Coordination/issues/8) |
+| Status | Complete · integrated and verified · [issue #8](https://github.com/Eskivoski/Coordination/issues/8) |
 | Work area | Scenarios · B |
 | Scope | Library · scenarios/midway-1942/{map.json,deployment/units.json}, Core · scenario loader and deployment |
 | Requires | [05](../Library/Midway-v07-05-sources.md) |
@@ -28,7 +28,7 @@ Use anchor (192.5, 140), sector radii 91–161, original side axes and ±45° op
 
 ## Handoff
 
-[Core #189](https://github.com/Eskivoski/Core/pull/189) and [Library #52](https://github.com/Eskivoski/Library/pull/52) carry the implementation for [Eskivoski/Coordination#8](https://github.com/Eskivoski/Coordination/issues/8). [Central review](Midway-v07.md#review-and-handoff) owns integration and closure. The active E01 package excludes both candidate data sets.
+[Core #189](https://github.com/Eskivoski/Core/pull/189) and [Library #52](https://github.com/Eskivoski/Library/pull/52) carry the implementation for [Eskivoski/Coordination#8](https://github.com/Eskivoski/Coordination/issues/8). [Central review](Midway-v07.md#review-and-handoff) verified the evidence in [Coordination #45](https://github.com/Eskivoski/Coordination/pull/45) at [630a4dc](https://github.com/Eskivoski/Coordination/commit/630a4dc9b3106065d96b924d7f2ec879fc3a403b). The active E01 package excludes both candidate data sets.
 
 | Repository | Integrated input | Tested output |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ The 85 existing [M07-05](../Library/Midway-v07-05-sources.md) entries and hashes
 | Source | 585 | `09ef4e3964f764719fd7b3d9afaacb6de3634ae1bb93973b0958c7ecfc175cdf` |
 | Runtime | 123 | `e06d14c3d4e41b41204388055e6a85f9da1eb1698e7cb6ab6e28ecfb94e7d064` |
 
-The only shared path with [M07-07](../Units/Midway-v07-07-profiles.md) is Library's `content-inventory.json`. A temporary combination with [Core #188](https://github.com/Eskivoski/Core/pull/188) at `1c0b9ee160eedcf43de90b19dded9d9c862c1cd2` and [Library #51](https://github.com/Eskivoski/Library/pull/51) at `d1cd7a80eee87f7f522cc44fb226344b561b55eb` produced clean Core tree `4ffac3cfa5380a3f3adc6ae0ad1bd332ebf4afe4` and Library tree `663f82883aeb70d20127d3a58fc95a16d13a03fe`. All 89 paths and raw hashes matched, including the independent profiles file. The 14 combined checks passed, including Battle of Britain and E01 controls. Recheck the combined inventory if either head changes.
+The only shared path with [M07-07](../Units/Midway-v07-07-profiles.md) is Library's `content-inventory.json`. A temporary combination with [Core #188](https://github.com/Eskivoski/Core/pull/188) at `1c0b9ee160eedcf43de90b19dded9d9c862c1cd2` and [Library #51](https://github.com/Eskivoski/Library/pull/51) at `d1cd7a80eee87f7f522cc44fb226344b561b55eb` produced clean Core tree `4ffac3cfa5380a3f3adc6ae0ad1bd332ebf4afe4` and Library tree `663f82883aeb70d20127d3a58fc95a16d13a03fe`. All 89 paths and raw hashes matched, including the independent profiles file. The 14 combined checks passed, including Battle of Britain and E01 controls. The [combined review](../Units/Midway-v07-07-profiles.md#central-verification) confirmed these trees and all 89 inventory entries after both merges.
 
 ### Test results
 
