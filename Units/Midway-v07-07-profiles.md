@@ -51,7 +51,8 @@ Deck limits count aircraft. By carrier instance ID, the limits are `akagi` 72, `
 - Battle of Britain loaded through its own adapter without a Midway override. The resolved inputs, metadata, actions, views and final state matched the M07-05 Library export through a complete game.
 - The focused tests, archived-room matrix, version checks and historical-air regressions passed **23/23** with no skips. The matrix checked the next 80 ticks, final results, replay and private board binding through catalog reversal, including the supported 1/1 and 2/2 formats. Original-package 5/4 continued only on its pinned readers.
 - V05 export and asset tests passed **7/7** with no skips. Both clean source exports matched at 583 files and manifest SHA-256 `7b6eed870c7da298a247d367b3e0fb3c21f83d78e558c9003343218620d4ef43`. Both 4/3 runtime exports matched at 123 files and manifest SHA-256 `97d37e19a3f1210c0bf2ae4686eac93303e661b83b29e0e66616d67f4c1e3556`. The complete source retains the candidate as `source-only` with raw Git SHA-256 `67a7d4af687b3b4936aee10bb2e798aa8d9f37e3cf0a2c6f28b7cfac49ac62e8`. All 85 entries from M07-05 were preserved.
-- The only shared file with M07-06 is `scenarios/midway-1942/content-inventory.json`. A three-way merge of Library M07-06 `f20f318175b59a12ae0c70b2045ae1ecc51d54b8` and Library M07-07 `d1cd7a80eee87f7f522cc44fb226344b561b55eb` produced tree `663f82883aeb70d20127d3a58fc95a16d13a03fe` without conflicts. All 89 scoped paths and raw Git hashes matched, including M07-06's three candidate files. The four focused tests passed on that Library tree with Core M07-07. The final paired Core changes from M07-06 remain for central review.
+- The only shared file with M07-06 is `scenarios/midway-1942/content-inventory.json`. A three-way merge of Library M07-06 `f20f318175b59a12ae0c70b2045ae1ecc51d54b8` and Library M07-07 `d1cd7a80eee87f7f522cc44fb226344b561b55eb` produced tree `663f82883aeb70d20127d3a58fc95a16d13a03fe` without conflicts. All 89 scoped paths and raw Git hashes matched, including M07-06's three candidate files. The four focused tests passed on that Library tree with Core M07-07.
+- Combining Core M07-06 `b1ad527ac088a84bf956dfa44b242880048d7a73` with Core M07-07 yielded tree `4ffac3cfa5380a3f3adc6ae0ad1bd332ebf4afe4` without conflicts. With the combined Library tree, the profile, map, reference and active reader tests passed **19/19** with no skips, including Chrome automation for canvas controls. Central review should recheck the final heads before integration.
 
 ### Reproduce
 
@@ -83,6 +84,10 @@ $env:V05_CHECK_CANDIDATE = '1'
 node --test --test-concurrency=1 tests/v05-pilot-release.cjs tests/v05-library-assets.cjs
 ```
 
-To repeat the combined Library check, run `git merge-tree --write-tree` on the two Library heads, archive the resulting tree into a fresh directory, set `LIBRARY_DIR` to it and rerun the four focused tests. Use raw Git blob bytes when comparing inventory hashes.
+To repeat the combined check, run `git merge-tree --write-tree` on each pair of heads above and archive the resulting trees into fresh directories. Use raw Git blob bytes when comparing inventory hashes. From the combined Core directory, keep the baseline and archive variables above, set `LIBRARY_DIR` to the combined Library export and point both `COORDINATION_DIR` and `M07_COORDINATION_DIR` to the pinned Coordination checkout. Set `NODE_PATH` to a Node directory containing Playwright and `CHROME_BIN` to the Chrome executable.
+
+```powershell
+node --test --test-concurrency=2 tests/midway-v07-profiles.cjs tests/midway-v07-map.test.cjs tests/midway-v07-reference.cjs tests/midway-versions.test.cjs
+```
 
 Flight consumption, deck queues and rules activation remain assigned to later tasks. This handoff used local fixtures and synthetic rooms.
