@@ -1,0 +1,32 @@
+# M07-14 · Reconcile opening raids, reserve and combat interactions
+
+[Itinerary](../Scenarios/Midway-v07.md) · [Audit](../Scenarios/Midway-v07-audit.md) · [v.07](../Midway%20Dec%2027%20v.07.html)
+
+| Field | Assignment |
+| --- | --- |
+| Status | Planned · waiting for prerequisites |
+| Work area | Core · C |
+| Scope | Core · adapters/midway-1942/computer.cjs, midway-engine.js and Library balance.json |
+| Requires | [13](../Core/Midway-v07-13-antiaircraft.md) |
+| Unlocks | [22](../Core/Midway-v07-22-reports.md) · [26](../Scenarios/Midway-v07-26-balance.md) |
+| Related work | [Core #167](https://github.com/Eskivoski/Core/pull/167) · [Library #42](https://github.com/Eskivoski/Library/pull/42) · [Core #169](https://github.com/Eskivoski/Core/pull/169) |
+
+## Goal
+
+Apply the prototype's Japanese assignments and audit interactions with search, interception and damage.
+
+## Implementation
+
+Use origin for Akagi/Kaga Vals and Soryu/Hiryu Kates. Keep complementary strike groups in anti-carrier reserve, exclude scouts, inspect the first eight minutes, six-group ceiling and 16-minute report window. Trace US responses, contact expiry, escort choice, ammo, altitude, anti-scout modifiers, payload and target switching. Separate existing combat design proposals from this port.
+
+## Acceptance criteria
+
+- [ ] Run fixed seeds for each opening plan, a lost carrier report, damaged base and a diversion.
+- [ ] Show actual assignments and launch times.
+- [ ] Permute escort order and log any dependency with a minimized case.
+- [ ] Check same-level interception, Zero versus Catalina and torpedo restrictions.
+- [ ] No new penetration formula or unrelated balance change.
+
+## Handoff
+
+Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
