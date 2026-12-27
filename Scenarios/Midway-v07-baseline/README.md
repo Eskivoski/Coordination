@@ -121,4 +121,28 @@ The capture commands write only disposable output. The harness compares observat
 
 Zoom and reset preserve the opening scout projection while paused. Core's map representation tests also change the visual configuration and verify the same definition, saved bytes and replay after restart.
 
-The five pinned Core suites passed 33 tests with Chrome and the historical Library available. Two IC 004 tests require a separate historical server and were skipped. The earlier missing Library failure is resolved. No IC 004 migration claim follows from this run.
+The initial five-suite run passed 33 tests and skipped the two IC 004 checks. With the verified historical server enabled, the same suites ran all 35 tests. **34 passed and one failed**. The three capture checks are separate.
+
+## IC 004 recovery and parity
+
+The two [pilot tests](https://github.com/Eskivoski/Core/blob/e7e5e30e2dc72372918aae9e3db6d53ca84ecc41/tests/midway-pilot.test.cjs#L474-L570) compare different properties. The server comes from `midway-1942/Midway-1942.zip` at Scenarios commit `af72f4a953b284ba62aefb8256557878aa8bd0e6`, Git blob `aa1a956351deba8402f16a26b7a04c93562f17b2`.
+
+| Check | Result with Core e7e5e30 |
+| --- | --- |
+| Binary save recovery | Passed. IC 004 generated fresh demo, AI and PvP saves. The active Library alone rejected them with HTTP 409 and preserved the bytes. With compatible Library `db385da`, verified accounts resumed their original seats, including both PvP seats. |
+| Final state equality | The pilot loads historical Library `db385da` for this comparison. The test stops at `Different final state in demo/us`. A separate seed-1642 check of all five cases found different final states for both sides in demo and AI. The PvP case matched. |
+
+The first differences appear at minute 0 in the computer fleet's positions and station lanes. IC 004 randomizes them. [Core 1249298](https://github.com/Eskivoski/Core/commit/1249298911fecdcd6bac2e49fd31098227b92e07) preserves the configured historical starts. With `db385da` as the active Library on both sides of that change, the two checks passed on [parent 20d7245](https://github.com/Eskivoski/Core/commit/20d72450ce4d47c73991ba5feab50bd4bec10bba) and parity failed on `1249298`. All three [deployment tests](https://github.com/Eskivoski/Core/blob/e7e5e30e2dc72372918aae9e3db6d53ca84ecc41/tests/midway-deployment.test.cjs) passed separately on the E01 pins. The original parity assertion remains unchanged.
+
+To reproduce, use the same PowerShell environment and archives as above. Point `$zip` at the local historical ZIP if stored elsewhere. The focused command exits with status 1 on the pinned Core. Rerun the five-suite command above with `MIDWAY_LEGACY_SERVER` still set for the full count.
+
+```powershell
+$zip = (Resolve-Path ../../../tmp/cierre-library-93a0511/Archive/midway-1942/Midway-1942.zip).Path
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '4987e4deab53bec606ddd96a7945ca7a576b6242b7f794be016ec257853fa5ad') {
+  throw "Unexpected IC 004 ZIP"
+}
+tar -xf $zip -C $env:M07_ROOT Midway-1942/Server
+if ($LASTEXITCODE) { throw "Cannot extract IC 004" }
+$env:MIDWAY_LEGACY_SERVER = (Resolve-Path "$env:M07_ROOT/Midway-1942/Server/server.cjs").Path
+node --test --test-name-pattern="IC 004" "$env:M07_ROOT/Core/tests/midway-pilot.test.cjs"
+```
