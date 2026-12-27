@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #7](https://github.com/Eskivoski/Coordination/issues/7) |
+| Status | Complete · integrated and verified · [issue #7](https://github.com/Eskivoski/Coordination/issues/7) |
 | Work area | Library · B |
 | Scope | Library · scenarios/midway-1942 and units, Core · scripts/pilot-release.cjs |
 | Requires | [04](../Core/Midway-v07-04-versions.md) |
@@ -30,7 +30,7 @@ Enumerate scenario data, palette, symbols and derived assets with hashes and own
 
 Keep the [reviewed save identities](../Core/Midway-v07-04-versions.md) intact when classifying source files and runtime inputs. Preserve the [approved palette](../Scenarios/Midway-v08-palette.md) in the export.
 
-[Core #187](https://github.com/Eskivoski/Core/pull/187) and [Library #50](https://github.com/Eskivoski/Library/pull/50) are ready for [combined review](../Scenarios/Midway-v07.md#review-and-handoff). The task tests passed on the following heads.
+[Core #187](https://github.com/Eskivoski/Core/pull/187), [Library #50](https://github.com/Eskivoski/Library/pull/50) and [Coordination #42](https://github.com/Eskivoski/Coordination/pull/42) passed [combined review](../Scenarios/Midway-v07.md#review-and-handoff). The task tests passed on the following heads.
 
 | Repository | Input | Tested head |
 | --- | --- | --- |
@@ -80,4 +80,8 @@ The V05 suite passed 5/5 from those checkouts using the checked-in exporter. A t
 
 The [L03 regression](https://github.com/Eskivoski/Core/blob/3d26c15693360e3a75ee372a026176020a39c93a/docs/l03-midway-release.md#isolated-regression) passed 10/10 with the audited wave 13 export and the historical Draft v17 V05 source (`d84f09ab1abb37cc99df5ee845c5cc5105620e44ee66304aa55cf4da64ec9efc`). The [M07-04 reader regression](../Core/Midway-v07-04-versions.md#reproduce) passed 8/8 using the candidate Library as `LIBRARY_DIR` and the same archived fixtures. `tests/scenario-colors.test.cjs` and `tests/t05d-catalog.test.cjs` passed 10/10 with the candidate Library, Chrome, Playwright and the pinned IC 004 fixtures. The package checks used local Git inputs, and the recovery checks used disposable rooms.
 
-The central review owns integration and closure. Map, unit profiles, v.07 art extraction, presentation, new rules and activation remain assigned to their itinerary tasks.
+### Integration
+
+Central review verified the trees of [Core d087362](https://github.com/Eskivoski/Core/commit/d08736205f5ccefd249636d31e03ff9e9eb0481d), [Library 702993b](https://github.com/Eskivoski/Library/commit/702993b3eedf8ecd177de1eaebfd1761b26f9143) and [Coordination 36e1100](https://github.com/Eskivoski/Coordination/commit/36e1100c5a48846cf07109413875ea92d7a8213a) against the reviewed heads. All 35 tests passed without skips. A separate raw Git check verified every path and digest in the 85-file Library inventory.
+
+The export from the merge commits preserved all 580 source and 123 runtime file hashes. The new Git identities changed the source manifest digest to `1d24d427886d20fc9d76a93b09688ec2a534400e73725e22701e1aaeb1121148`. The runtime manifest references that source and verified as `589ab2c948c36e768a9a342c37134fc3f1434b61428f4954f9614f43b227de84`. These local checks did not activate a release.

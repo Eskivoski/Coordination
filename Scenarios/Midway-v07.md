@@ -23,7 +23,7 @@ Use v.07 for the entire in-game experience. Remove the former Midway interface a
 
 The letters group work by outcome. A task can start once all prerequisites in its row pass central review. The [milestone](https://github.com/Eskivoski/Coordination/milestone/1) tracks open work. Each task file records its status and integration evidence.
 
-Phase A is integrated through [rule identities and save readers](../Core/Midway-v07-04-versions.md). Work continues on [source and runtime inventories](../Library/Midway-v07-05-sources.md). Once that review passes, [06](Midway-v07-06-map.md) and [07](../Units/Midway-v07-07-profiles.md) can start in parallel.
+Phase A and the [source and runtime inventories](../Library/Midway-v07-05-sources.md) are integrated. The [map](Midway-v07-06-map.md) and [aircraft profiles and deck limits](../Units/Midway-v07-07-profiles.md) are in progress in parallel. Integrate the map first and check the combined inventory before starting the [roster](../Units/Midway-v07-08-roster.md).
 
 ### A · Protect current behaviour and clean up first
 

@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #8](https://github.com/Eskivoski/Coordination/issues/8) |
 | Work area | Scenarios · B |
 | Scope | Library · scenarios/midway-1942/{map.json,deployment/units.json}, Core · scenario loader and deployment |
 | Requires | [05](../Library/Midway-v07-05-sources.md) |
@@ -27,5 +27,7 @@ Use anchor (192.5, 140), sector radii 91–161, original side axes and ±45° op
 - [ ] A saved point never moves on reload.
 
 ## Handoff
+
+Coordinate the candidate geometry and identity with [M07-07](../Units/Midway-v07-07-profiles.md). Integrate the map first and preserve the original 4/3 reader.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
