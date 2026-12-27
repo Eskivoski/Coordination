@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Baseline captured · matched Edition 1 cases pending |
+| Status | Complete · baseline evidence recorded |
 | Work area | Scenarios · A |
 | Scope | Core tests and Library fixtures |
 | Requires | None |
@@ -27,7 +27,7 @@ Pin the four references from the audit. Capture setup, live, contact, order, inc
 
 ## Results
 
-See the [capture record, screenshots, traces, and replay](Midway-v07-baseline/README.md). The three acceptance checks were demonstrated in isolation. The remaining cross-version screen comparisons are listed in the capture record.
+See the [capture record, screenshots, traces, and replay](Midway-v07-baseline/README.md). The three acceptance checks were demonstrated in isolation. The [complete Edition 1 two-seat session](Midway-v07-baseline/README.md#complete-edition-1-two-seat-session) adds both contact and order views and all 421 replay frames without a simulation-clock jump.
 
 ## Handoff
 

@@ -1,0 +1,81 @@
+{
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "locale": "en",
+  "camera": "default",
+  "mode": "pvp",
+  "speed": 4,
+  "scheduling": "Pinned l05 clock preload and ordinary server ticks. No simulation clock writes.",
+  "seats": {
+    "us": {
+      "scenario": {
+        "id": "midway-1942",
+        "version": 4,
+        "ruleset": "aeronaval.midway",
+        "rulesVersion": 3
+      },
+      "definition": {
+        "schemaVersion": 1,
+        "sha256": "e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279"
+      },
+      "opening": [
+        {
+          "id": "midway-pby-1",
+          "state": "air"
+        },
+        {
+          "id": "midway-pby-2",
+          "state": "air"
+        }
+      ],
+      "order": {
+        "ship": "yorktown",
+        "time": 6,
+        "waypoint": {
+          "x": 137.06776276147482,
+          "y": 93.26641216405508
+        }
+      },
+      "contact": {
+        "label": "Carrier\nVisual · 100%",
+        "clock": "05:10",
+        "detail": "Carrier · 100% freshness\n\nUnidentified"
+      }
+    },
+    "jp": {
+      "scenario": {
+        "id": "midway-1942",
+        "version": 4,
+        "ruleset": "aeronaval.midway",
+        "rulesVersion": 3
+      },
+      "definition": {
+        "schemaVersion": 1,
+        "sha256": "e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279"
+      },
+      "order": {
+        "ship": "akagi",
+        "time": 8.5,
+        "waypoint": {
+          "x": 137.06776276147482,
+          "y": 106.24682245021397
+        }
+      },
+      "contact": {
+        "label": "PBY Catalina No. 1\nVisual · 100%",
+        "clock": "05:25",
+        "detail": "PBY Catalina No. 1 · 71% freshness\n\nApproximate observed losses: none · Report at 05:17"
+      }
+    }
+  },
+  "replay": {
+    "count": 421,
+    "first": 0,
+    "last": 420,
+    "identicalForBothSeats": true,
+    "sha256": "80605f115260552c8a3073082f4921290248a682786ff91eb50aa88988ff46dc"
+  }
+}

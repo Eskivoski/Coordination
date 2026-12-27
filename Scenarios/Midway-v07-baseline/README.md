@@ -41,6 +41,19 @@ The separate pilot, roster, and edition run passed 14 tests, skipped two IC 004 
 
 Place the pinned E01 checkouts in sibling `Core`, `Library`, and `Website` directories, and install Playwright in their parent. With Node and Chrome available, run `node --test Scenarios/Midway-v07-baseline/capture.cjs <parent-directory>` from Coordination. The harness launches a loopback service and writes only the captures and traces beside itself plus a temporary instrumented HTML in the fixture directory.
 
-## Remaining comparisons
+## Complete Edition 1 two-seat session
 
-The standalone set covers both sides and all seven moments. Edition 1 evidence covers three fresh host views and the AI end/replay fixture. Matched Edition 1 contact and order captures with both seats, a full match replay, and a real incomplete-strike interaction remain unverified. Keep these limits visible in the comparison. The synthetic strike decision is a visual reference for v.07.
+The follow-up used the same pinned Edition 1 Core and Library with a fresh PvP room and two authenticated seats. Both browsers used English, the default camera, and a 1440 × 900 viewport at device scale factor 1. The server selected its normal game seed. Neither seat received injected contacts, commands, or a modified save.
+
+| Seat | Course order | Contact inspected | Replay |
+| --- | --- | --- | --- |
+| United States | [Yorktown course draft](e01-match-us-order.jpg), accepted at simulation minute 6 | [Unidentified carrier](e01-match-us-contact.jpg), visual contact at displayed time 05:10 | [US replay view](e01-match-us-replay.jpg) |
+| Japan | [Akagi course draft](e01-match-jp-order.jpg), accepted at simulation minute 8.5 | [PBY Catalina No. 1](e01-match-jp-contact.jpg), visual contact inspected at displayed time 05:25 | [Japanese replay view](e01-match-jp-replay.jpg) |
+
+Both players issued their course through the board. The server acknowledged each with one waypoint. The United States opening had both Midway Catalina groups airborne. See the [sanitized trace](e01-match-trace.json) for the acknowledged coordinates, contact details, and replay checks.
+
+The server ran at the supported 4× game setting with the pinned [L05 scheduling helper](https://github.com/Eskivoski/Core/blob/e7e5e30e2dc72372918aae9e3db6d53ca84ecc41/tests/fixtures/l05/clock.cjs). The helper accelerates wall-clock scheduling while the server executes its usual simulation steps. The run did not assign the simulation time or restore a near-end save.
+
+Both seats retrieved identical replay content under scenario 4 and rules 3. All **421 frames** were present, one for each minute from **0 through 420**. The [complete replay archive](e01-match-replay.json.gz) contains the scenario metadata, definition, frames, reports, and audit. The uncompressed JSON SHA-256 is `80605f115260552c8a3073082f4921290248a682786ff91eb50aa88988ff46dc`.
+
+Run `node --test Scenarios/Midway-v07-baseline/capture-e01-match.cjs <parent-directory>` with the pinned checkouts and Playwright installed as above. The original two-frame AI replay remains a separate recovery fixture. The v.07 incomplete-strike screenshots remain synthetic UI references.
