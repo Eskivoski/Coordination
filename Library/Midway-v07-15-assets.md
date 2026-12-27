@@ -17,6 +17,8 @@ Provide the actual v.07 visual and audio resources without importing its monolit
 
 ## Implementation
 
+Use the [approved Midway Dec 27 v.08 palette](../Scenarios/Midway-v08-palette.md) for all colors in the migrated board.
+
 Inventory the 14 embedded JPEG portraits, shared scout mappings, silhouettes, flags, atoll paths, palette tokens and radar PCM. Record origin, digest, dimensions and reuse rights. Extract each unique resource once. Expose a same-origin manifest, retain provenance outside the runtime and map the 26 existing symbols to the new renderer.
 
 ## Acceptance criteria
