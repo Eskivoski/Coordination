@@ -13,6 +13,10 @@ Add new Markdown documents to the folder for the relevant work area.
 - [Scenarios](Scenarios/)
 - [Units](Units/)
 
+## Midway Dec 27 v.07
+
+Read the [engineering audit](Scenarios/Midway-v07-audit.md) and follow the [migration itinerary](Scenarios/Midway-v07.md) across the four work areas. The [standalone HTML](Midway%20Dec%2027%20v.07.html) is the interface reference.
+
 ## Project repositories
 
 - [Core](https://github.com/Eskivoski/Core) covers the shared game engine, simulation rules, and in-game interface.
