@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Submitted · pending central review |
+| Status | Complete · integrated and verified |
 | Work area | Core · A |
 | Scope | Core · interface/web/{index.html,game.js,interface.js,text.js}, tests |
 | Requires | [01](../Scenarios/Midway-v07-01-baseline.md) |
@@ -28,7 +28,9 @@ Trace CSS selectors, DOM reads, dynamic strings, listeners, timers, sprites, gen
 
 ## Handoff
 
-[Core #184](https://github.com/Eskivoski/Core/pull/184) is ready for central review under [issue #4](https://github.com/Eskivoski/Coordination/issues/4). The [combined review process](../Scenarios/Midway-v07.md#review-and-handoff) owns integration and closure.
+Central review closed [issue #4](https://github.com/Eskivoski/Coordination/issues/4). [Core #184](https://github.com/Eskivoski/Core/pull/184) merged [after #183](https://github.com/Eskivoski/Core/commit/f1b6a4ec0c9e018f319cc7174e27a13da5788a27). The [integrated commit](https://github.com/Eskivoski/Core/commit/733db032284e7753efb9f0ba5cbb7c9789fd3e9c) matches the isolated tree `9e3c11d749545ab4124e5536070b3bc1ab9b1404`. [Coordination #36](https://github.com/Eskivoski/Coordination/pull/36) recorded this inventory in [22211b0](https://github.com/Eskivoski/Coordination/commit/22211b080b100712eb97413c968fb2bcc11aed5b).
+
+The combined run passed 148/148 Midway checks with Chrome and IC 004 enabled, 50/50 shared checks and 10/10 historical checks, with zero skips. The first two suites used the current Library and Website inputs below. Historical checks used Library `e908087` and M04 `93a0511` for the original colors. The remaining E01 views stay behind the existing entry point until their replacements pass review.
 
 | Input | Commit |
 | --- | --- |

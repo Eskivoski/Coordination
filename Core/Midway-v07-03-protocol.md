@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #5](https://github.com/Eskivoski/Coordination/issues/5) |
 | Work area | Core · A |
 | Scope | Core · server/server.cjs, interface/web/game.js, engine/modules/aeronaval |
 | Requires | [02](../Core/Midway-v07-02-cleanup.md) |
@@ -27,5 +27,7 @@ Map every v.07 action to a local view change, a server command or an unavailable
 - [ ] Include an explicit disposition for every E01-only action.
 
 ## Handoff
+
+Start from the isolated transport in [Core 733db03](https://github.com/Eskivoski/Core/commit/733db032284e7753efb9f0ba5cbb7c9789fd3e9c). [M07-02](Midway-v07-02-cleanup.md) records the remaining E01 consumers and their owners. M07-16 also requires M07-15.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
