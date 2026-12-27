@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #6](https://github.com/Eskivoski/Coordination/issues/6) |
 | Work area | Core · A |
 | Scope | Core · server/{room-format,scenario-catalog,scenario-capabilities}.cjs and adapters/midway-1942/recovery.cjs |
 | Requires | [03](../Core/Midway-v07-03-protocol.md) |
@@ -27,5 +27,7 @@ Inventory 4/3 saves, the draft 5/4 catalog and any persisted candidate fixtures.
 - [ ] Document which draft fixtures are supported and how unsupported ones remain recoverable with their original package.
 
 ## Handoff
+
+The [board contract](Midway-v07-03-protocol.md) now checks the bound scenario, definition and format versions. Exercise those checks when recovering each supported room. Keep the 4/3 control and draft 5/4 fixtures distinct.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
