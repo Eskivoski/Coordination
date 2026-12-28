@@ -23,7 +23,7 @@ Use v.07 for the entire in-game experience. Remove the former Midway interface a
 
 The letters group work by outcome. A task can start once all prerequisites in its row pass central review. The [milestone](https://github.com/Eskivoski/Coordination/milestone/1) tracks open work. Each task file records its status and integration evidence.
 
-Tasks 01–12, 15–18 and 23 are integrated. [Coordinated strikes](../Core/Midway-v07-12-coordination.md#central-verification) and [counters](../Core/Midway-v07-18-cards.md#central-verification) passed combined review. [Antiaircraft fire](../Core/Midway-v07-13-antiaircraft.md) and [stack selection](../Core/Midway-v07-19-stacks.md) are in progress. E01 remains active. [Media reuse rights](../Library/Midway-v07-15-assets.md#provenance-and-reuse) remain unconfirmed for public distribution.
+Tasks 01–13, 15–19 and 23 are integrated. [Target fire](../Core/Midway-v07-13-antiaircraft.md#central-verification) matched 1,500 controlled rolls. [Stack selection](../Core/Midway-v07-19-stacks.md#central-verification) passed combined review. [Opening raids and reserves](../Core/Midway-v07-14-ai.md) and [ordinary orders](../Core/Midway-v07-20-orders.md) are in progress. E01 remains active. [Media reuse rights](../Library/Midway-v07-15-assets.md#provenance-and-reuse) remain unconfirmed for public distribution.
 
 ### A · Protect current behaviour and clean up first
 
