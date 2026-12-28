@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #23](https://github.com/Eskivoski/Coordination/issues/23) |
 | Work area | Core · E |
 | Scope | Core · board planning, status and urgent decisions |
 | Requires | [12](../Core/Midway-v07-12-coordination.md) · [20](../Core/Midway-v07-20-orders.md) |
@@ -18,6 +18,8 @@ Expose the new rule through the reference interaction from multi-selection to re
 ## Implementation
 
 Implement coordPoint, coordTarget and coordPlan, route editing, individual time inputs in 15-second steps, common meeting, deadline, margin, per-row reasons, confirmation and location. Render the private status and proceed, wait and cancel decisions. Provide the PvP fallback through this flow. Discard the draft E02 planner markup.
+
+Use the [integrated order panel](Midway-v07-20-orders.md#central-verification) and keep the exact contact and revision through confirmation. Share the selection and room port with ordinary orders. Coordinate common board entry points with [M07-22](Midway-v07-22-reports.md).
 
 ## Acceptance criteria
 
