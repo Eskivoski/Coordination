@@ -14,6 +14,10 @@ Record the affected version, steps to reproduce, expected and actual behavior, a
 
 Record the goal, acceptance criteria, status, and links to related issues or pull requests.
 
+### Battle over Britain four-player mode
+
+[Proposal for assignments, joint attacks, and pauses](Battle-over-Britain-four-player-proposal.md)
+
 ### Battle over Britain Dec 28 v.02
 
 [Scenario changes and browser verification](Battle-over-Britain-Dec-28-v02.md)
