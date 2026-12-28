@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #22](https://github.com/Eskivoski/Coordination/issues/22) |
+| Status | Complete · integrated and verified · [issue #22](https://github.com/Eskivoski/Coordination/issues/22) |
 | Work area | Core · E |
 | Scope | Core · board actions, route editor, order transport and organization |
 | Requires | [10](../Core/Midway-v07-10-decks.md) · [11](../Core/Midway-v07-11-search.md) · [19](../Core/Midway-v07-19-stacks.md) |
@@ -29,9 +29,9 @@ Map select, Shift/multi, partial acceptance, undo, confirm, routes, search, patr
 
 ## Handoff
 
-Implementation and task checks are ready for [central review](../Scenarios/Midway-v07.md#review-and-handoff).
+See the [integration results](#central-verification).
 
-### Candidate for central review
+### Reviewed candidate
 
 [Core PR #204](https://github.com/Eskivoski/Core/pull/204) · Eskivoski/Coordination#22 · [Order checks](https://github.com/Eskivoski/Core/blob/a2da229c297932c8cb4ccf3357130a16a14486b2/tests/midway-v07-orders.cjs) · [Action map](https://github.com/Eskivoski/Core/blob/a2da229c297932c8cb4ccf3357130a16a14486b2/docs/midway-board-actions.md)
 
@@ -136,3 +136,7 @@ $env:MIDWAY_LEGACY_SERVER = "$env:M07_ARCHIVES/Midway-1942/Server/server.cjs"
 node --test --test-concurrency=2 tests/midway-pilot.test.cjs tests/midway-v07-assets.test.cjs
 if ($LASTEXITCODE) { throw "Pilot or asset failure" }
 ```
+
+### Central verification
+
+[Core #204](https://github.com/Eskivoski/Core/pull/204) at [`0b517185`](https://github.com/Eskivoski/Core/commit/0b517185405ee28fa002d45fa8bf5836d842a20c) and [Coordination #68](https://github.com/Eskivoski/Coordination/pull/68) at [`71584832`](https://github.com/Eskivoski/Coordination/commit/715848325aae854b7701b60ca3f7ad3bbf85f614) are on main. All 12 installed HTTPS checks, 21 browser checks and seven packaging checks passed. Both seats recovered their original routes and accepted each retried intent once. The general run passed 247 of 249 checks. Two protocol checks hit exclusive writes to existing fixture files. All four protocol cases passed in a fresh run, including those two. The merged tree reproduced all 652 source files and 143 runtime files. The extra online target confirmation is deliberate. Mobile layout used emulation. No deployment or human acceptance.

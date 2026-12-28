@@ -64,6 +64,24 @@ With Japan passive, seed 7 changes from 48 to 70 when Enterprise attacks Akagi o
 
 To isolate the first difference, compare `randomState` after every tick and trace calls to the seeded generator. The HTML draws in `observeShip` at 57.25 on seed 1642 with Japan passive, 54.25 on 7 and 56 on 28 with the US passive. Both Core revisions omit these draws. On 1642 at 248.25 the Midway Vindicator group has ten aircraft and a live Chikuma fix in Core, versus six aircraft and a stale fix in the HTML. Rerun after [M07-22](../Core/Midway-v07-22-reports.md#naval-contact-identification) before attributing remaining differences to AI, AA or balance. Keep the [escort ordering case](../Core/Midway-v07-14-ai.md#minimal-escort-case-and-combat-limits) separate.
 
+## Identification control
+
+[Core #205](https://github.com/Eskivoski/Core/pull/205) at [`a81d0f75`](https://github.com/Eskivoski/Core/commit/a81d0f752616a47d1928687d69866db0e2fd13d6) restores the missing classification draws and aligns scout tracking. Repeat the [42-game comparison](#opening-raid-control) with [the pinned harness](https://github.com/Eskivoski/Core/blob/7c8a86bd21e949c83adcd273d90dbea237c88d56/tests/midway-v07-identification.cjs). With Japan passive all seven final scores match the reference. On seed 371 the first differing random state is at 139.75. Enterprise entered close visual observation at 135.75 in Core and 136 in the HTML.
+
+With the US passive, the scores below use JP / US. The final column compares #205 with the HTML at each quarter minute through 420.
+
+| Seed | #203 | #205 | HTML | First different random state |
+| --- | ---: | ---: | ---: | ---: |
+| 1642 | 33 / 20 | 33 / 20 | 33 / 20 | 340.75 |
+| 7 | 20 / 0 | 17 / 3 | 0 / 20 | 241.75 |
+| 28 | 22 / 0 | 0 / 20 | 0 / 20 | 346 |
+| 13 | 57 / 0 | 57 / 0 | 57 / 0 | 75 |
+| 42 | 24 / 0 | 24 / 0 | 0 / 20 | 340.5 |
+| 371 | 16 / 4 | 21 / 0 | 21 / 0 | None |
+| 1942 | 21 / 0 | 20 / 0 | 21 / 0 | 331.75 |
+
+Two winners still differ, on 7 and 42. On seed 1942 the winner matches but the Japanese score differs by one. At the first diverging tick the generators were called during strikes on Midway on 7 and 1942 and during air combat on 42. These locations do not establish the root cause. Compare wave membership, strike resolution order and earlier interceptions before any tuning.
+
 ## Handoff
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).

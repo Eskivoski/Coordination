@@ -25,6 +25,12 @@ The [paired games](../Scenarios/Midway-v07-26-balance.md#opening-raid-control) e
 
 Reconcile these stages in the isolated 6/5 simulation and its filtered reports. Keep provisional class, confirmed class and name distinct across broken observation, reacquisition and recovery. Verify what each seat can see and when the computer may act. Never send the hidden truth, the draw or the remaining confusion allowance to a seat. Keep E01 and earlier readers unchanged. Rerun the paired controls and record changed expectations for [M07-24](Midway-v07-24-persistence.md) and [M07-26](../Scenarios/Midway-v07-26-balance.md).
 
+### Integrated server model
+
+[Core #205](https://github.com/Eskivoski/Core/pull/205) at [`a81d0f75`](https://github.com/Eskivoski/Core/commit/a81d0f752616a47d1928687d69866db0e2fd13d6) supplies the first part of [issue #24](https://github.com/Eskivoski/Coordination/issues/24). The isolated model passed 42 identification, AI and target-fire checks. At age 29.75 both kinds of fix remained visible and at 30 they expired. Only confirmed classes qualified the Japanese reserve. Reload retained the private allowance and next draw.
+
+Combined with [M07-20](Midway-v07-20-orders.md#central-verification), tree `b8f194a318eb498b82bf130f12937baaee022972` passed 254 Midway tests, 46 compatibility checks and seven packaging checks. The eight installed order cases passed. A [session assertion](Midway-v07-23-sessions.md#my-games-follow-up) required a separate rerun. E01 matched the preceding tree across 18,720 generator steps and 468 state comparisons. See the [paired results](../Scenarios/Midway-v07-26-balance.md#identification-control). The board, alarm, chat and end-to-end privacy checks remain open.
+
 ## Acceptance criteria
 
 - [ ] Check visibility at 29.75 and 30 minutes for air and sea, radar versus identified targets, sink and lost contact.
