@@ -14,6 +14,10 @@ Record the affected version, steps to reproduce, expected and actual behavior, a
 
 Record the goal, acceptance criteria, status, and links to related issues or pull requests.
 
+### Battle over Britain Dec 28 v.02
+
+[Scenario changes and browser verification](Battle-over-Britain-Dec-28-v02.md)
+
 ### Battle over Britan v.01
 
 [Scenario changes and verification](Battle-over-Britan-v01.md)
