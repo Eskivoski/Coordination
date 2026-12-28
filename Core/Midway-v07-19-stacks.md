@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #21](https://github.com/Eskivoski/Coordination/issues/21) |
+| Status | Complete · integrated and verified · [issue #21](https://github.com/Eskivoski/Coordination/issues/21) |
 | Work area | Core · D |
 | Scope | Core · board unitStacks, stack list, markers and hit regions |
 | Requires | [18](../Core/Midway-v07-18-cards.md) |
@@ -28,7 +28,7 @@ Implement same-side and same-domain connected components, distinct unit IDs, nav
 
 ## Handoff
 
-[Core #200](https://github.com/Eskivoski/Core/pull/200) implements [Eskivoski/Coordination#21](https://github.com/Eskivoski/Coordination/issues/21). [Task 18](Midway-v07-18-cards.md#central-verification) is integrated. [Coordination #61](https://github.com/Eskivoski/Coordination/pull/61) marked this task in progress. [Coordination #62](https://github.com/Eskivoski/Coordination/pull/62) records these results for central review.
+[Core #200](https://github.com/Eskivoski/Core/pull/200) implements [Eskivoski/Coordination#21](https://github.com/Eskivoski/Coordination/issues/21). [Task 18](Midway-v07-18-cards.md#central-verification) is integrated. [Coordination #61](https://github.com/Eskivoski/Coordination/pull/61) marked this task in progress. [Coordination #62](https://github.com/Eskivoski/Coordination/pull/62) records the task results.
 
 | Input | Tested revision |
 | --- | --- |
@@ -155,3 +155,9 @@ foreach ($rev in '56578cff58130f64eb809f1e5a9f5894f2930d0f', '67e73e2ff59045acdc
 ### Limits
 
 The badge is 26 × 24 CSS px. The list is clamped inside the chart and opens away from the anchor when space allows. These layout adjustments keep edge rows reachable at narrow widths. If no label position clears all badges and the open list, the chart omits the floating label. The list still names each member. A combined setup face only starts a deployment drag after a member has been selected. The board consumes projected samples for replay. Older frames without display positions or opponent links retain their recorded locations. Timeline controls belong to [M07-24](Midway-v07-24-persistence.md). The mobile checks used Chrome emulation. No physical device or human multiplayer acceptance, public media clearance or deployment. Screenshots, fixtures and reference media remain private.
+
+### Central verification
+
+[Core #200](https://github.com/Eskivoski/Core/pull/200) at [`b2e9b585`](https://github.com/Eskivoski/Core/commit/b2e9b585d41053aceebb8d5957cbda30da6d6507) and [Coordination #62](https://github.com/Eskivoski/Coordination/pull/62) at [`64aabeee`](https://github.com/Eskivoski/Coordination/commit/64aabeee0b943bb1a317151d7b8ce18606ade7a0) are on main. The new epoch left the list closed on both seats. Kaga and Hornet were legible beside their badges at 390 px. Three standalone runs passed all 10 stack cases each. Both full local HTTPS runs passed 4/4 with the positive control for the ready request. The earlier reconnect timeout did not recur.
+
+The combined tree `06e25f92846e8364d03007aa8a590775becf534a` passed 238 Midway tests, 21 browser checks, 21 antiaircraft checks, 4 protocol tests, 2 inventory checks and 7 packaging tests. Suites overlap. With Library `703a20c` the integrated build reproduced all 645 source files (manifest SHA-256 `e6515f27356736317b2bae6c11c67f1aab79f550a3f1e6c9295acc6c7cf5e78d`) and 143 runtime files (manifest SHA-256 `2fba3298a37db6265b14f7fa9ce84cf390a64fcae0537fb424e1babc2921b3f9`). The source path introduced in Library `9594230` failed the same export on the preceding Core baseline. Track its review separately from these results.

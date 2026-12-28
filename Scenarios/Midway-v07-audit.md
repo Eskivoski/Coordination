@@ -63,6 +63,8 @@ The [later v.08 note](https://github.com/Eskivoski/Coordination/commit/ade8b0aa6
 
 ### P1 · AA changes losses and the random stream · verified in isolation
 
+**Verified in Core.** [M07-13](../Core/Midway-v07-13-antiaircraft.md#central-verification) reproduced the isolated totals below and checked complete ticks, reloading and reversed iteration. The [paired game results](Midway-v07-26-balance.md#target-fire-control) separate this change from the earlier deck correction.
+
 The shared roll uses aircraft × 0.12 for a ship or × 0.09 for Midway, plus 0.20, plus 0.32 per other surviving friendly cruiser within 8 NM of a ship. Allocate proportionally without replacement. Keep the separately triggered 4 NM cruiser defence at lines 4053–4062. A package arriving over several ticks can draw several rolls. The HTML collects targets when the first attacker resolves and stores entries in `midwayAAResolved`. Test iteration order and bound that cache by tick.
 
 Repeated the [v.06 control](https://github.com/Eskivoski/Core/blob/51f5187a591054711ff19889350192a40a9e0276/docs/master/HISTORY.md#standalone-midway-prototype) directly against v.07's internal `waveAA` in a temporary in-memory test. Two armed Enterprise SBD groups of 13, one package, both at Akagi. Reset RNG seeds 1–500 for each position pair, reset losses and cache, call once per element. Each pair drew one roll. Group and element counts matched.

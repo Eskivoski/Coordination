@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #15](https://github.com/Eskivoski/Coordination/issues/15) · ready for central review |
+| Status | Complete · integrated and verified · [issue #15](https://github.com/Eskivoski/Coordination/issues/15) |
 | Work area | Core · C |
 | Scope | Core · midway-engine.js waveAA, airstrike, cruiserDefense, recovery and replay |
 | Requires | [12](../Core/Midway-v07-12-coordination.md) |
@@ -27,7 +27,7 @@ Collect eligible attackers against the same target at the same tick before mutat
 
 ## Handoff
 
-[Core #201](https://github.com/Eskivoski/Core/pull/201) is ready for [central review](../Scenarios/Midway-v07.md#review-and-handoff). Related to Eskivoski/Coordination#15. The implementation and tests are confined to Core. All results below are local.
+[Core #201](https://github.com/Eskivoski/Core/pull/201) implements Eskivoski/Coordination#15. The implementation and tests are confined to Core. All results below are local.
 
 | Input or output | Revision |
 | --- | --- |
@@ -81,7 +81,7 @@ The first isolated tree `a79872ab1cc2834cbe338d7e2f61cc8948411914` combines Core
 
 The same failure reproduced on both seats in three runs of #200 alone. Click a badge, press Tab and replace the room epoch while leaving the mouse over the badge. A local event trace showed a new hidden list and map focus immediately after reset. A mouse `pointerenter` on the replacement badge opened the list again within two animation frames. The immediate assertion can race that event. The [M07-19 correction](https://github.com/Eskivoski/Core/commit/c72e4acc85cd7c9fe22c0cd17f80965d410e1ccc) switches the hover trigger to mouse movement. This task changes no stack code.
 
-**Retest.** The new tree `70260e1ca8faf2b34f79f13b2cc6067cf6b801e6` combines Core #201 first with `c72e4acc85cd7c9fe22c0cd17f80965d410e1ccc`. Protocol, coordination and AA passed 39/39. Cards, chart and stacks passed 20/20, including both 390 px cases with a stationary mouse through six frames and repeated seat updates. The four HTTPS session tests also passed. No failure remains in this combination.
+**Retest.** The new tree `70260e1ca8faf2b34f79f13b2cc6067cf6b801e6` combines Core #201 first with `c72e4acc85cd7c9fe22c0cd17f80965d410e1ccc`. Protocol, coordination and AA passed 39/39. Cards, chart and stacks passed 20/20, including both 390 px cases with a stationary mouse through six frames and repeated seat updates. The four HTTPS session tests also passed. The list reset passed on both seats. A subsequent central review identified a separate label overlap and an incomplete order observer in the stack tests.
 
 ### Reproduce
 
@@ -109,3 +109,9 @@ To reproduce the earlier failure independently, extract `2102aa980aabd1c30d603fc
 ### Limits
 
 6/5 remains an offline preview. E01 4/3 stays active. Earlier readers, private media and the v.08 palette are unchanged. E02 5/4 was used only as an archived reference. Live promotion, user-facing replay controls, physical device testing, human acceptance and deployment remain separate.
+
+### Central verification
+
+[Core #201](https://github.com/Eskivoski/Core/pull/201) at [`67e73e2f`](https://github.com/Eskivoski/Core/commit/67e73e2ff59045acdcdcbb50d4ab652b098c81ee) and [Coordination #63](https://github.com/Eskivoski/Coordination/pull/63) at [`24167aa0`](https://github.com/Eskivoski/Coordination/commit/24167aa02722ae4a1813cc517332e1942829ebc2) are on main. The 1,500 HTML comparisons matched loss allocation, later hit draws and the random stream. The isolated head passed 21 target fire, 25 coordination, 44 focused and 20 compatibility checks. For E01, central review compared the integrated M07-12 and M07-18 baseline with this change across both seats, full and demo, with seeds 1642, 11 and 400. The random state matched after all 18,720 steps. All 468 ten-minute state comparisons matched. Rebuilding the merged revision reproduced all 643 source and 143 runtime files.
+
+For the offline 6/5 score comparison, see [M07-26](../Scenarios/Midway-v07-26-balance.md#target-fire-control). The separate list reset and badge display checks belong to [M07-19](Midway-v07-19-stacks.md).

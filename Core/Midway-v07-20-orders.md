@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #22](https://github.com/Eskivoski/Coordination/issues/22) |
 | Work area | Core · E |
 | Scope | Core · board actions, route editor, order transport and organization |
 | Requires | [10](../Core/Midway-v07-10-decks.md) · [11](../Core/Midway-v07-11-search.md) · [19](../Core/Midway-v07-19-stacks.md) |

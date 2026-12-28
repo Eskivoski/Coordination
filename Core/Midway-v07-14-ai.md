@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #16](https://github.com/Eskivoski/Coordination/issues/16) |
 | Work area | Core · C |
 | Scope | Core · adapters/midway-1942/computer.cjs, midway-engine.js and Library balance.json |
 | Requires | [13](../Core/Midway-v07-13-antiaircraft.md) |
@@ -30,6 +30,8 @@ Use origin for Akagi/Kaga Vals and Soryu/Hiryu Kates. Keep complementary strike 
 ## Regression case from deck integration
 
 Repeat the full offline game with seed 1642 and a passive Japanese seat. The [deck comparison](../Core/Midway-v07-10-decks.md) changed the US score from 35 to 48. At minute 56.25 two Yorktown SBD groups attacked Tone. The first group had −71.766 equivalent NM at home and +17.636 with Midway available. Compare target choice, recovery options and launch timing before adjusting AI policy.
+
+After [target fire](Midway-v07-13-antiaircraft.md#central-verification), seed 1642 scores 45 instead of 48 for the US. Seed 42 scores 35 instead of 48. Compare opening assignments and the first changed draw against the [paired runs](../Scenarios/Midway-v07-26-balance.md#target-fire-control) before attributing later differences to AI policy.
 
 ## Handoff
 
