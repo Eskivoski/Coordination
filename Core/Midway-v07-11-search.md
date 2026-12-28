@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #13](https://github.com/Eskivoski/Coordination/issues/13) |
 | Work area | Core · C |
 | Scope | Core · midway-engine.js searchPlan, searchPreview, scouting and route estimates |
 | Requires | [09](../Core/Midway-v07-09-flight.md) |
@@ -27,5 +27,7 @@ Reproduce the six-aircraft reversal in the audit first. Compute executable track
 - [ ] Compare before and after reload.
 
 ## Handoff
+
+Reproduce the six-aircraft reversal first. Keep track generation separate from deck logic and integrate shared engine changes after M07-10.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).

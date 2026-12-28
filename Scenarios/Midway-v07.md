@@ -23,7 +23,7 @@ Use v.07 for the entire in-game experience. Remove the former Midway interface a
 
 The letters group work by outcome. A task can start once all prerequisites in its row pass central review. The [milestone](https://github.com/Eskivoski/Coordination/milestone/1) tracks open work. Each task file records its status and integration evidence.
 
-Tasks 01–08 and 15 are integrated. The [roster](../Units/Midway-v07-08-roster.md) and [assets](../Library/Midway-v07-15-assets.md#central-verification) passed combined review. [Flight forecasts](../Core/Midway-v07-09-flight.md) and the [board](../Core/Midway-v07-16-shell.md) are in progress in parallel. E01 remains active. [Media reuse rights](../Library/Midway-v07-15-assets.md#provenance-and-reuse) remain unconfirmed for public distribution.
+Tasks 01–09, 15 and 16 are integrated. The [flight model](../Core/Midway-v07-09-flight.md#central-verification) and [read-only board](../Core/Midway-v07-16-shell.md) passed combined review. Four tasks are in progress. Integrate [decks](../Core/Midway-v07-10-decks.md) before [search](../Core/Midway-v07-11-search.md) on shared engine paths. Integrate [sessions](../Core/Midway-v07-23-sessions.md) after decks on shared server paths and after the [chart](../Core/Midway-v07-17-chart.md) on the shared board entry. E01 remains active. [Media reuse rights](../Library/Midway-v07-15-assets.md#provenance-and-reuse) remain unconfirmed for public distribution.
 
 ### A · Protect current behaviour and clean up first
 

@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · ready for central review · [issue #11](https://github.com/Eskivoski/Coordination/issues/11) |
+| Status | Complete · integrated and verified · [issue #11](https://github.com/Eskivoski/Coordination/issues/11) |
 | Work area | Core · C |
 | Scope | Core · engine/modules/aeronaval/{midway-engine,flight-operations}.js and simulation.cjs |
 | Requires | [07](../Units/Midway-v07-07-profiles.md) · [08](../Units/Midway-v07-08-roster.md) |
@@ -30,7 +30,7 @@ Use explicit cruise, maximum, 90% maximum while climbing at high power, level fa
 
 Use the staged profiles and 566-aircraft roster for offline 6/5 forecasts. The parallel board work consumes read-only data.
 
-[Core #193](https://github.com/Eskivoski/Core/pull/193) implements [Eskivoski/Coordination#11](https://github.com/Eskivoski/Coordination/issues/11). The [central review](../Scenarios/Midway-v07.md#review-and-handoff) owns integration and closure.
+[Core #193](https://github.com/Eskivoski/Core/pull/193) implements [Eskivoski/Coordination#11](https://github.com/Eskivoski/Coordination/issues/11). [Central review](../Scenarios/Midway-v07.md#review-and-handoff) verified the combined trees and both parents of [Core 713de0f](https://github.com/Eskivoski/Core/commit/713de0f88ecb4d62453a30ad956ed1eff14d8e87) and [Coordination #51 at ddd1510](https://github.com/Eskivoski/Coordination/commit/ddd1510464d893de64856ec59e138de7ab2cb10d).
 
 | Input | Integrated revision | Tested output |
 | --- | --- | --- |
@@ -76,6 +76,12 @@ Additional checks cover a faster receding radar contact, pursuit over 16 steps w
 - With seed 1642 and a passive US then Japanese seat, E01 ended at minute 420 with JP 28 / US 0 and JP 0 / US 37 respectively. Offline 6/5 reached minute 420 after 1,680 steps with JP 28 / US 0 and JP 0 / US 35. Both 6/5 demos reached minute 360 after 1,440 steps with JP 0 / US 20. The four candidate runs checked finite positions and bounded fuel throughout. These runs exercise flight under the current AI. Search, deck policy, coordinated orders, AA and AI still have separate migration tasks.
 - V05 passed 7/7. Clean exports reproduced the 612-file source manifest `a0ac5f3537e8f8accf986355b47e69561a2143a35969f3167c0cf3e0ed6db420` and 142-file runtime manifest `607d9e281a19d678af57521b741b3f12c43dd2078d75b06b1cbdb8daf0a092b4`. All 107 inventory hashes and runtime inclusion decisions matched. The packaged catalog loaded E01. Candidate data stayed source-only.
 - No paths overlap with [Core #192](https://github.com/Eskivoski/Core/pull/192) at `812b3d2329d8b228fc6dbc58a6a327dccea6fd21`. The isolated combination produced tree `115f615565614934c3ca676106981834d3b3d8d0`. Protocol and flight checks passed 37/37, followed by 1/1 board comparison with 65 language and viewport combinations using detached 4/3 seat models. No board edits, 6/5 room reader or writer, public activation or deployment.
+
+### Central verification
+
+The combination with [M07-16](Midway-v07-16-shell.md) passed 178/178 Midway tests, 73/73 focused checks, 18/18 archive, historical air and transport checks, and 7/7 packaging checks. The suites overlap. Twelve additional offline games across both seats, full and demo modes, and seeds 1642, 1 and 77 reached the end. Airborne positions and fuel stayed finite. Sampling active orders every eight ticks yielded 20,393 estimates without NaN values in ETA, fuel cost or return margin.
+
+The integrated source and runtime exports reproduced every tested file hash. Source had 618 files with manifest SHA-256 `1a4d2a2b736952014f9187f7a4fc943d9864a0b0b9555f3c043ed258a167334a`. Runtime had 142 files with manifest SHA-256 `4d9ec11730bbe5599355271a5c85c5f4e3bc8a65bc0f63bc0a4087c1ac46c28a`. The final flight and asset checks passed 36/36. E01 remains active. No deployment took place.
 
 ### Reproduce
 

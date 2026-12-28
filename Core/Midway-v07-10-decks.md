@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #12](https://github.com/Eskivoski/Coordination/issues/12) |
 | Work area | Core · C |
 | Scope | Core · midway-engine.js, server/server.cjs deckOccupancy, organization and recovery adapters |
 | Requires | [09](../Core/Midway-v07-09-flight.md) |
@@ -26,5 +26,7 @@ Reconcile aboard, hasLandingSpace, landed portions of airborne groups, departure
 - [ ] Verify delayed Midway slots against actual launches.
 
 ## Handoff
+
+Own deck capacity, queues and occupancy projections. Integrate first on engine paths shared with M07-11 and server paths shared with M07-23.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).

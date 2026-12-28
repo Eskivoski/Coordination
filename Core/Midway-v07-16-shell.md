@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #18](https://github.com/Eskivoski/Coordination/issues/18) |
+| Status | Complete · integrated and verified · [issue #18](https://github.com/Eskivoski/Coordination/issues/18) |
 | Work area | Core · D |
 | Scope | Core · interface/web/index.html, board stylesheet and startup |
 | Requires | [03](../Core/Midway-v07-03-protocol.md) · [15](../Library/Midway-v07-15-assets.md) |
@@ -30,7 +30,7 @@ Extract the final computed design from v.07 lines 8–572. Consolidate its repea
 
 Use the M07-03 read-only fixtures and the [M07-15 local route](../Library/Midway-v07-15-assets.md#delivery-contract). Keep the candidate independent of the simulation work in M07-09.
 
-[Core #192](https://github.com/Eskivoski/Core/pull/192) is ready for central review under Eskivoski/Coordination#18. The [candidate tree](https://github.com/Eskivoski/Core/tree/812b3d2329d8b228fc6dbc58a6a327dccea6fd21/interface/web/v07) is based on the integrated [room boundary](Midway-v07-03-protocol.md) and [reference assets](../Library/Midway-v07-15-assets.md). This record includes the In progress update in [#49](https://github.com/Eskivoski/Coordination/pull/49).
+[Core #192](https://github.com/Eskivoski/Core/pull/192) passed central review for Eskivoski/Coordination#18. Both parents and each tested tree matched [Core 72fcd92](https://github.com/Eskivoski/Core/commit/72fcd92dd87fff5293b8fae95992cd2cfcd8790b) and [Coordination #50 at 8499e3e](https://github.com/Eskivoski/Coordination/commit/8499e3eb81f81b8f3619d7cf5cf64b52e579ab42). The [candidate tree](https://github.com/Eskivoski/Core/tree/812b3d2329d8b228fc6dbc58a6a327dccea6fd21/interface/web/v07) is based on the integrated [room boundary](Midway-v07-03-protocol.md) and [reference assets](../Library/Midway-v07-15-assets.md). This record includes the In progress update in [#49](https://github.com/Eskivoski/Coordination/pull/49).
 
 | Input | Commit |
 | --- | --- |
@@ -65,7 +65,7 @@ Node 24.22.3, Playwright 1.62.1 and Chrome 159.0.8154.113 on Windows. All 42 tes
 | Chrome | 1 matrix test. The candidate uses only its own HTML, stylesheet, three modules, the M07-15 manifest and two flags. Draws use manifest paths and projected seat data. The test rejects unexpected requests, disables random draws, checks chat escaping, private view disposal and same-seat epoch changes. |
 | Layout | 13 sizes × 5 languages. Header, canvas, lateral guide and bottom chat rectangles matched at rounded CSS pixels in all 65 cases. Report, key, orders and roster columns matched. No page overflow on the horizontal axis. |
 | Reachability | Visible controls received focus inside their scrollports. Tab reached Load game from Pause. Arrows, dialogs, filters, guide, notes, selection, zoom, chat and tabs were exercised in German, Brazilian Portuguese and Spanish at 320 × 568, 850 × 420 and 1120 × 510. Room actions remain unavailable. |
-| Regression | 28 tests for room versions, archived readers, transport, roster and historical air. No simulation edits or shared files with the observed M07-09 changes. Combined flight review remains separate. |
+| Regression | 28 tests for room versions, archived readers, transport, roster and historical air. No simulation edits or shared files with the observed M07-09 changes. The [combined flight review](Midway-v07-09-flight.md#central-verification) repeated the 65 layout comparisons, four protocol checks and two inventory checks successfully. |
 | V05 | 7 tests, including two matching exports and all 107 inventory entries. Source manifest `c2e202a3e9b9170ad21fb86bfbbcacdc65d55255ae8580a6f3a63839afba69e0` (615 files), runtime `a1df1b1d2668add4761f6a55e416b05557a920294c2c5d36ef1a284b7568ed13` (142 files). Runtime keeps E01 4/3 and definition `e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279`. |
 
 Spanish US setup, in CSS pixels. The two columns of pages show the document extent. The canvas size is common to both.
@@ -116,4 +116,4 @@ node --test --test-concurrency=2 tests/midway-versions.test.cjs tests/midway-arc
 
 ### Remaining work
 
-The preview chart and counters can overlap at close positions. M07-17 through M07-19 own camera, deployment, full chart detail, counters and stacks. M07-20 through M07-24 own orders, live reports and alarm, chat delivery, sessions, saves and replay. The report vocabulary here covers the fixtures. M07-25 and M07-28 retain device and live acceptance. Keep the existing renderer until M07-27. The candidate has no public route, production activation or default asset enablement. Public media rights remain pending.
+Central review confirmed overlapping carrier labels and counters on the preview chart at 390 × 844 and 1440 × 900. M07-17 through M07-19 own camera, deployment, full chart detail, counters and stacks. M07-20 through M07-24 own orders, live reports and alarm, chat delivery, sessions, saves and replay. The report vocabulary here covers the fixtures. M07-25 and M07-28 retain device and live acceptance. Keep the existing renderer until M07-27. The candidate has no public route, production activation or default asset enablement. Public media rights remain pending.
