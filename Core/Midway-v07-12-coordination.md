@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #14](https://github.com/Eskivoski/Coordination/issues/14) · ready for central review |
+| Status | Complete · integrated and verified · [issue #14](https://github.com/Eskivoski/Coordination/issues/14) |
 | Work area | Core · C |
 | Scope | Core · midway-engine.js, server/server.cjs, adapters/midway-1942/{simulation,recovery}.cjs |
 | Requires | [10](../Core/Midway-v07-10-decks.md) · [11](../Core/Midway-v07-11-search.md) |
@@ -28,7 +28,7 @@ Port the two-base eligibility check, rendezvous point, onward route, live target
 
 ## Handoff
 
-[Core #199](https://github.com/Eskivoski/Core/pull/199) is ready for [central review](../Scenarios/Midway-v07.md#review-and-handoff). Related to Eskivoski/Coordination#14. The [command contract](https://github.com/Eskivoski/Core/blob/d624cfe4e83c07a3f9e01ec53311b321ab99a72d/docs/midway-board-actions.md) describes the interface for [M07-21](Midway-v07-21-planner.md).
+[Core #199](https://github.com/Eskivoski/Core/pull/199) implements Eskivoski/Coordination#14. The [command contract](https://github.com/Eskivoski/Core/blob/d624cfe4e83c07a3f9e01ec53311b321ab99a72d/docs/midway-board-actions.md) describes the interface for [M07-21](Midway-v07-21-planner.md).
 
 | Revision | Commit |
 | --- | --- |
@@ -130,3 +130,9 @@ node --test --test-concurrency=1 tests/midway-v07-cards.cjs tests/midway-v07-cha
 ### Limits
 
 The 6/5 room fixture is injected only in disposable tests. E01 4/3 remains active, older readers retain their original definitions, and the v.08 palette and private media are unchanged. The planner UI, AA and end-to-end save and replay work remain with M07-21, M07-13 and M07-24 respectively. These checks cover local test seats. Human acceptance, central integration, activation and deployment remain separate.
+
+### Central verification
+
+[Core #199](https://github.com/Eskivoski/Core/pull/199) at [`04c3ab49`](https://github.com/Eskivoski/Core/commit/04c3ab490277c0a0deb52b7248f0d17f62069768) and [Coordination #60](https://github.com/Eskivoski/Coordination/pull/60) at [`74ea6f82`](https://github.com/Eskivoski/Coordination/commit/74ea6f822206d2eda1ea41c1bb1631048090e7c4) are on main. The isolated revision passed 25 coordination and 44 focused checks. The combined tree with [M07-18](Midway-v07-18-cards.md) passed 221 Midway tests, 25 coordination checks and 7 packaging checks. The suites overlap. An extra 16 runs varied selection order, Kaga closure and solo or PvP mode. All 2,768 sampled checkpoints passed recovery and each run produced one terminal decision.
+
+Rebuilding the merged commits reproduced the 641 source files (manifest SHA-256 `f7ae69f31526d42e50adcddada23258e4a2217ca4233ffe29abb9d5a196f0650`) and 143 runtime files (manifest SHA-256 `ee4c3e0bec90c3d9a0798ef02032bd8f84720b6d3f75722c045426562c104d05`). E01 remains active. The 6/5 editor still requires [M07-20](Midway-v07-20-orders.md).

@@ -49,13 +49,15 @@ The HTML saves state, engagements, history, notes, chat, speed and list order un
 
 ### P1 · Lost central search destination · reproduced, open
 
-**Resolution in the offline 6/5 candidate.** [M07-11](../Core/Midway-v07-11-search.md#central-verification) preserves the destination after the lead-in. The original HTML still reproduces the failure below. The separate [silhouette check](../Core/Midway-v07-18-cards.md) remains open.
+**Resolution in the offline 6/5 candidate.** [M07-11](../Core/Midway-v07-11-search.md#central-verification) preserves the destination after the lead-in. The original HTML still reproduces the failure below. The separate [silhouette check](../Core/Midway-v07-18-cards.md#catalina-verification) passed in live play and replay.
 
 In v.07 create a US game, start it and place the third PBY group airborne as one six-aircraft element at (100,100), heading 0 radians, full fuel. Call `searchPreview` and then `order` for a single search waypoint at (50,100). The engine accepts the order. The preview's middle track ends at (50,100). Its executable route contains only (103,100). The outer tracks end at (50,110) and (50,90).
 
 At lines 2497–2501 the centre track omits the synthetic origin. At 2526–2535 a cosine below 0.15 replaces the first point with a 3 NM fan at up to ±0.32 rad. For the middle track that point is the destination. Preserve the real waypoint and insert the lead-in. Recompute heading for newly split and existing elements. Keep the opening dispersed patrol exception. The synthetic fixture isolates order logic. It does not imply every normal launch loses a waypoint.
 
 ### P2 · Catalina group silhouette · separate follow-up
+
+**Verified on the replacement board.** [M07-18](../Core/Midway-v07-18-cards.md#central-verification) weights the heading by aircraft count. Selecting the group reveals the original pairs. The historical samples and flight paths are unchanged.
 
 The [later v.08 note](https://github.com/Eskivoski/Coordination/commit/ade8b0aa6e94cdd5bb2ceb6fd502aaff2743ce06) reports a count-weighted heading fix awaiting manual browser verification. In v.07 lines 6566–6592 the combined symbol uses the first free pair's heading. The replay snapshot also takes a first airborne heading at line 5241. Check both views in task 18. The note contains no executable v.08 file and provides no evidence that the route loss in task 11 is fixed. Keep v.07 as the requested baseline.
 
