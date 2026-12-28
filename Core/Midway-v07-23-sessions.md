@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #25](https://github.com/Eskivoski/Coordination/issues/25) |
+| Status | Complete · integrated and verified · [issue #25](https://github.com/Eskivoski/Coordination/issues/25) |
 | Work area | Core · E |
 | Scope | Core · server/server.cjs and session client, Website · pilot-access.js and tests/scenario-routes.test.mjs |
 | Requires | [04](../Core/Midway-v07-04-versions.md) · [16](../Core/Midway-v07-16-shell.md) |
@@ -28,9 +28,9 @@ Bind start to server readiness, side to the assigned seat, clock and speeds to a
 
 ## Handoff
 
-Use isolated local accounts. Integrate shared board changes after M07-17 and shared server changes after M07-10. Preserve the active E01 service and the M07-04 reader boundary.
+Central review used isolated accounts after the M07-17 board and M07-10 server changes landed. The active E01 service and M07-04 reader boundary remain unchanged.
 
-[Core #197](https://github.com/Eskivoski/Core/pull/197) and [Website #45](https://github.com/Eskivoski/Website/pull/45) are ready for central review under Eskivoski/Coordination#25. This branch includes [#52](https://github.com/Eskivoski/Coordination/pull/52). Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
+[Core #197](https://github.com/Eskivoski/Core/pull/197) and [Website #45](https://github.com/Eskivoski/Website/pull/45) implement Eskivoski/Coordination#25. The original evidence includes [#52](https://github.com/Eskivoski/Coordination/pull/52). Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
 
 | Component | Input | Output for review |
 | --- | --- | --- |
@@ -161,3 +161,9 @@ $env:CORE_DIR = $env:MIDWAY_CORE_DIR = $env:V05_CORE_GIT
 ### Limits
 
 The test host requires both `MIDWAY_V07_LOCAL_BOARD=1` and `MIDWAY_V07_REFERENCE_ASSETS=1` with a loopback listener and loopback origin. Keep media and screenshots local pending rights clearance. E01 4/3 stays active. No 5/4 activation, 6/5 reader, production data, provider traffic, deployment or physical-device acceptance. Mission editors, chat delivery and persistence/replay UI remain with M07-20 through M07-24 as assigned.
+
+### Central verification
+
+[Core #197](https://github.com/Eskivoski/Core/pull/197) at [`c4fb25f0`](https://github.com/Eskivoski/Core/commit/c4fb25f046c36b2d070c0e3fb3fee90f572e3618) and [Coordination #56](https://github.com/Eskivoski/Coordination/pull/56) at [`1fca3726`](https://github.com/Eskivoski/Coordination/commit/1fca3726f2e62aeb0611b267774afae16bc456ec) are on main. [Website #45](https://github.com/Eskivoski/Website/pull/45) at [`cdb67e4d`](https://github.com/Eskivoski/Website/commit/cdb67e4d90c20491d0d97bba1c306a83522e0d06) supplies the saved edition labels. All 25 Website checks passed against the preceding Core baseline. The isolated Core head passed 4 session cases and 43 transport, protocol and renewal checks. The latter suite needed one rerun after the separate Windows access.json replacement error described above.
+
+The combined tree passed all 203 Midway tests with the original IC 004 service and packaged media checks enabled, 7 packaging tests and 5 local HTTPS cases. The additional browser case dragged Akagi to (40,116) before readiness, then verified that dragging after readiness sent no order. The clock correction changed one test file and no runtime file. Rebuilding the merged revisions reproduced all 636 source files (manifest SHA-256 `ab3ba26921fdffabfca26e736ce533003fa7fbf861dac9c699a234b274157ff1`) and 143 runtime files (manifest SHA-256 `45c82217c6213d781adb6448c20f7783465f5cea01993b2cea8781d6d740dda5`). [Persistence](Midway-v07-24-persistence.md) still requires tasks 13, 21 and 22.
