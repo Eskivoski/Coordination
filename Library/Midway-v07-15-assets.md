@@ -97,3 +97,14 @@ node --test --test-concurrency=1 tests/v05-pilot-release.cjs tests/v05-library-a
 ```
 
 For save and scenario compatibility, use the [M07-07 baseline setup](../Units/Midway-v07-07-profiles.md#reproduce) and the [pinned recovery archives](../Core/Midway-v07-04-versions.md#reproduce). Then run `node --test --test-concurrency=2 tests/midway-v07-profiles.cjs tests/midway-versions.test.cjs tests/h02-historical-air.test.cjs tests/midway-archive-readers.cjs`. For the combined check, use `git merge-tree --write-tree` with M07-08 first, package those trees through local test commits and run the combined Core roster test and asset delivery test with that Library and runtime.
+
+### V05 follow-up for Library 9594230
+
+[Core #202](https://github.com/Eskivoski/Core/pull/202) at [`268cfbea`](https://github.com/Eskivoski/Core/commit/268cfbea5766e5cb7b3231e98cd65fe2439e0315) restored source export with Library `95942306e248660e406ca36d28827ab69d23c0a6`. The exception covers only the regular, non-executable file `scenarios/Battle of Britain v.2/Battle over Britain Dec 28 v.02.html` in the source archive. Checks rejected nearby names, case changes, a different directory, symlinks and executable files. The HTML was never run.
+
+Both Library revisions passed all seven packaging tests with Website `cdb67e4d90c20491d0d97bba1c306a83522e0d06`. After merge, the file lists and hashes matched the reviewed candidate for each revision. All 143 runtime files also matched the [M07-19 package](../Core/Midway-v07-19-stacks.md#central-verification). Repository pins change the manifest hashes. No deployment or change to public media clearance.
+
+| Library | Source files | Source manifest SHA-256 | Runtime manifest SHA-256 |
+| --- | ---: | --- | --- |
+| `703a20c` | 645 | `962c2497895352a22886e466cf35a623baf180fb85ae70eaab2ebbd6c0866991` | `1fbc313bb2a5b45b3869f6a1f85fa9f5ad7a51d363ba2fd0b2133bb7ed324dc0` |
+| `9594230` | 646 | `3bbbbc99c37f49712b9e8a90fd70c39f190958579bf464129b92cfa541ceab36` | `95e40179845788052a5c0494421a1af051a6831030a94351ef438418b5aa62b4` |
