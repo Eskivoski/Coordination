@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #21](https://github.com/Eskivoski/Coordination/issues/21) |
 | Work area | Core · D |
 | Scope | Core · board unitStacks, stack list, markers and hit regions |
 | Requires | [18](../Core/Midway-v07-18-cards.md) |

@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #20](https://github.com/Eskivoski/Coordination/issues/20) |
+| Status | Complete · integrated and verified · [issue #20](https://github.com/Eskivoski/Coordination/issues/20) |
 | Work area | Core · D |
 | Scope | Core · board sprites, roster, selection and guide, Library asset manifest |
 | Requires | [08](../Units/Midway-v07-08-roster.md) · [17](../Core/Midway-v07-17-chart.md) |
@@ -30,7 +30,7 @@ Use shipCardSize 36 in canvas space, silhouette orientation and scaling, histori
 
 ## Handoff
 
-[Core #198](https://github.com/Eskivoski/Core/pull/198) implements [Eskivoski/Coordination#20](https://github.com/Eskivoski/Coordination/issues/20). Central review is pending. [Coordination #57](https://github.com/Eskivoski/Coordination/pull/57) activated this task. [#58](https://github.com/Eskivoski/Coordination/pull/58) records the integrated sessions used below.
+[Core #198](https://github.com/Eskivoski/Core/pull/198) implements [Eskivoski/Coordination#20](https://github.com/Eskivoski/Coordination/issues/20). [Coordination #57](https://github.com/Eskivoski/Coordination/pull/57) activated this task. [#58](https://github.com/Eskivoski/Coordination/pull/58) records the integrated sessions used below.
 
 | Input | Tested revision |
 | --- | --- |
@@ -129,3 +129,7 @@ $env:M07_BOARD_OUTPUT = "$lab/combined-screens"
 node --test --test-concurrency=1 tests/midway-v07-coordination.test.cjs tests/midway-v07-cards.cjs tests/midway-v07-chart.cjs
 Pop-Location
 ```
+
+### Central verification
+
+[Core #198](https://github.com/Eskivoski/Core/pull/198) at [`bd6a59ce`](https://github.com/Eskivoski/Core/commit/bd6a59ce35e1e5e2e1017c1579fdc11ddbb513a4) and [Coordination #59](https://github.com/Eskivoski/Coordination/pull/59) at [`ca14f085`](https://github.com/Eskivoski/Coordination/commit/ca14f08597a46cc8f1778448ab97cb0af52dbc43) are on main. The standalone and combined trees each passed 4 protocol, 11 browser and 2 inventory tests. Four local HTTPS cases also passed on the combined board. The weighted Catalina heading matched in live play and replay, including the 2.020° result across north. Individual pair routes stayed intact. The 390 px US setup still showed overlapping carrier faces. [M07-19](Midway-v07-19-stacks.md) covers grouping and picking. No physical device or human match was used.

@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #15](https://github.com/Eskivoski/Coordination/issues/15) |
 | Work area | Core · C |
 | Scope | Core · midway-engine.js waveAA, airstrike, cruiserDefense, recovery and replay |
 | Requires | [12](../Core/Midway-v07-12-coordination.md) |
