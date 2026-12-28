@@ -23,7 +23,7 @@ Use v.07 for the entire in-game experience. Remove the former Midway interface a
 
 The letters group work by outcome. A task can start once all prerequisites in its row pass central review. The [milestone](https://github.com/Eskivoski/Coordination/milestone/1) tracks open work. Each task file records its status and integration evidence.
 
-Tasks 01–09, 15 and 16 are integrated. The [flight model](../Core/Midway-v07-09-flight.md#central-verification) and [read-only board](../Core/Midway-v07-16-shell.md) passed combined review. Four tasks are in progress. Integrate [decks](../Core/Midway-v07-10-decks.md) before [search](../Core/Midway-v07-11-search.md) on shared engine paths. Integrate [sessions](../Core/Midway-v07-23-sessions.md) after decks on shared server paths and after the [chart](../Core/Midway-v07-17-chart.md) on the shared board entry. E01 remains active. [Media reuse rights](../Library/Midway-v07-15-assets.md#provenance-and-reuse) remain unconfirmed for public distribution.
+Tasks 01–11 and 15–17 are integrated. [Decks](../Core/Midway-v07-10-decks.md#central-verification), [search](../Core/Midway-v07-11-search.md#central-verification) and the [chart](../Core/Midway-v07-17-chart.md#central-verification) passed combined review. [Coordinated strikes](../Core/Midway-v07-12-coordination.md) and [counters](../Core/Midway-v07-18-cards.md) can proceed in parallel. Verify both against [sessions](../Core/Midway-v07-23-sessions.md) on shared server and board paths. E01 remains active. [Media reuse rights](../Library/Midway-v07-15-assets.md#provenance-and-reuse) remain unconfirmed for public distribution.
 
 ### A · Protect current behaviour and clean up first
 

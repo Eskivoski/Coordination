@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · ready for central review · [issue #13](https://github.com/Eskivoski/Coordination/issues/13) |
+| Status | Complete · integrated and verified · [issue #13](https://github.com/Eskivoski/Coordination/issues/13) |
 | Work area | Core · C |
 | Scope | Core · midway-engine.js searchPlan, searchPreview, scouting and route estimates |
 | Requires | [09](../Core/Midway-v07-09-flight.md) |
@@ -28,7 +28,7 @@ Reproduce the six-aircraft reversal in the audit first. Compute executable track
 
 ## Handoff
 
-[Core #194](https://github.com/Eskivoski/Core/pull/194) implements [Eskivoski/Coordination#13](https://github.com/Eskivoski/Coordination/issues/13). Central review owns integration and closure. **Integrate [M07-10 / Core #195](https://github.com/Eskivoski/Core/pull/195) first** on the shared engine, then verify the combined tree below.
+[Core #194](https://github.com/Eskivoski/Core/pull/194) implements [Eskivoski/Coordination#13](https://github.com/Eskivoski/Coordination/issues/13). [M07-10](Midway-v07-10-decks.md) landed first on the shared engine.
 
 | Repository | Input revision | Tested output |
 | --- | --- | --- |
@@ -111,3 +111,7 @@ tar -xf "$control/Core.tar" -C $env:CORE_DIR
 Set-Location $env:CORE_DIR
 node --test --test-name-pattern="full and demo runs" tests/midway-v07-flight.test.cjs
 ```
+
+### Central verification
+
+[Core #194](https://github.com/Eskivoski/Core/pull/194) at [`5c21f96a`](https://github.com/Eskivoski/Core/commit/5c21f96a3e0671f80d7ab4f1af32fcee62fdc9bb) and [Coordination #53](https://github.com/Eskivoski/Coordination/pull/53) at [`6c28b71c`](https://github.com/Eskivoski/Coordination/commit/6c28b71c7f57e94435303e2ef1bbb27007f52bdb) are on main. The isolated search revision passed 67 checks. The combined deck and search tree passed 91 focused checks, 203 Midway tests, 7 packaging checks and 20 archive, historical air and remote organization checks. Suites overlap. The original turn now keeps (50,100) after (103,100). [M07-18](Midway-v07-18-cards.md) checks the displayed heading independently.

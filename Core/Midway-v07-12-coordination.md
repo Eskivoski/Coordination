@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #14](https://github.com/Eskivoski/Coordination/issues/14) |
 | Work area | Core · C |
 | Scope | Core · midway-engine.js, server/server.cjs, adapters/midway-1942/{simulation,recovery}.cjs |
 | Requires | [10](../Core/Midway-v07-10-decks.md) · [11](../Core/Midway-v07-11-search.md) |

@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #19](https://github.com/Eskivoski/Coordination/issues/19) |
+| Status | Complete · integrated and verified · [issue #19](https://github.com/Eskivoski/Coordination/issues/19) |
 | Work area | Core · D |
 | Scope | Core · interface/web/interface.js, board canvas, server/map-chart.cjs boundary |
 | Requires | [06](../Scenarios/Midway-v07-06-map.md) · [16](../Core/Midway-v07-16-shell.md) |
@@ -29,7 +29,7 @@ Port viewport transforms, cursor zoom, button step, centring, edge margins, pan,
 
 ## Handoff
 
-[Core #196](https://github.com/Eskivoski/Core/pull/196) implements [Eskivoski/Coordination#19](https://github.com/Eskivoski/Coordination/issues/19). Central review owns integration and closure. The evidence includes the status update in [#52](https://github.com/Eskivoski/Coordination/pull/52).
+[Core #196](https://github.com/Eskivoski/Core/pull/196) implements [Eskivoski/Coordination#19](https://github.com/Eskivoski/Coordination/issues/19). The evidence includes the status update in [#52](https://github.com/Eskivoski/Coordination/pull/52).
 
 | Input or output | Revision |
 | --- | --- |
@@ -45,7 +45,7 @@ Port viewport transforms, cursor zoom, button step, centring, edge margins, pan,
 
 The isolated host may pass `{ chartPort: transport.board }` as the second argument to `createBoard`. The [M07-03](Midway-v07-03-protocol.md) port supplies room-matched patrol and search previews and submits the opening model's epoch and revision with each intent. Without the port the chart remains read-only for room actions. Only snapshots move units. Notes stay in memory and clear on epoch change or disposal. The approximate graticule has no role in picking, distance or orders.
 
-Keep M07-17 before [M07-23](Midway-v07-23-sessions.md) on `board.js`. A local three-way comparison with the in-progress M07-23 board blob `f7a813a344b1065f109781b1d77e6f95bb316b48` had no textual conflicts after normalizing line endings. Combined runtime verification belongs to central review. The chart modules are `camera.js`, `chart.js`, `map-events.js`, `deployment.js` and `notes.js`.
+M07-17 provides the baseline for [M07-23](Midway-v07-23-sessions.md) on `board.js`. A local three-way comparison with the in-progress M07-23 board blob `f7a813a344b1065f109781b1d77e6f95bb316b48` had no textual conflicts after normalizing line endings. The chart modules are `camera.js`, `chart.js`, `map-events.js`, `deployment.js` and `notes.js`.
 
 ### Evidence
 
@@ -96,3 +96,7 @@ node ../Coordination/Core/Midway-v07-03-inventory.cjs
 node --test --test-concurrency=2 tests/midway-v07-map.test.cjs tests/midway-v07-reference.cjs tests/midway-versions.test.cjs tests/midway-archive-readers.cjs tests/midway-room-transport.test.cjs tests/midway-v07-roster.test.cjs tests/h02-historical-air.test.cjs
 node --test --test-concurrency=1 tests/v05-pilot-release.cjs tests/v05-library-assets.cjs
 ```
+
+### Central verification
+
+[Core #196](https://github.com/Eskivoski/Core/pull/196) at [`9b0a08e0`](https://github.com/Eskivoski/Core/commit/9b0a08e0076d701af0857d202b5ff8e322f2688e) and [Coordination #55](https://github.com/Eskivoski/Coordination/pull/55) at [`5782e6e3`](https://github.com/Eskivoski/Coordination/commit/5782e6e3e644e8e9c3ffc614ca73d4272ed35395) are on main. The combined deck, search and chart tree passed 94 focused checks, 4 protocol tests, 6 browser tests and 2 inventory checks. Rebuilding the integrated revision reproduced every reviewed file hash. Source contained 627 files (SHA-256 `65ad8989cb65a9f517b5bdf970479279323566ac2b6a07a9b0cfaf2409fa8ac3`) and runtime contained 142 (SHA-256 `50f3757bd89df7c0ef74c48f9b0ba15d4c5fa54ef3a8fd81c5a56ce8c0b7f433`). E01 remains active. Narrow-screen label limits remain as documented above.

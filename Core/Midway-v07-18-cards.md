@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #20](https://github.com/Eskivoski/Coordination/issues/20) |
 | Work area | Core · D |
 | Scope | Core · board sprites, roster, selection and guide, Library asset manifest |
 | Requires | [08](../Units/Midway-v07-08-roster.md) · [17](../Core/Midway-v07-17-chart.md) |
