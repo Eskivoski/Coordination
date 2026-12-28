@@ -46,6 +46,24 @@ Central review paired the offline 6/5 full game before and after [target fire](.
 
 The result moves in both directions. Keep seed 42 for outlier review. These seven passive games cannot establish balance for two human players.
 
+## Opening raid control
+
+Compare [Core before M07-14](https://github.com/Eskivoski/Core/commit/268cfbea5766e5cb7b3231e98cd65fe2439e0315), [Core #203](https://github.com/Eskivoski/Core/pull/203) at [`10c0b125`](https://github.com/Eskivoski/Core/commit/10c0b1254bb325570b54e211b6d51a6a5b0cd637) and the [pinned HTML](../Midway%20Dec%2027%20v.07.html). For each full offline game set the seed before start, give the human no orders and tick through minute 420 or game end. Library `9594230`. These 14 seat and seed combinations give 42 runs. With Japan passive the table shows US points alone because Japan scored zero. With the US passive it shows JP / US.
+
+| Seed | US before | US after | US HTML | JP / US before | JP / US after | JP / US HTML |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1642 | 45 | 45 | 51 | 28 / 0 | 33 / 20 | 33 / 20 |
+| 7 | 48 | 70 | 70 | 28 / 0 | 20 / 0 | 0 / 20 |
+| 28 | 45 | 45 | 62 | 28 / 0 | 22 / 0 | 0 / 20 |
+| 13 | 48 | 48 | 48 | 28 / 0 | 57 / 0 | 57 / 0 |
+| 42 | 35 | 35 | 42 | 28 / 0 | 24 / 0 | 0 / 20 |
+| 371 | 48 | 48 | 48 | 28 / 0 | 16 / 4 | 21 / 0 |
+| 1942 | 48 | 48 | 48 | 28 / 0 | 21 / 0 | 21 / 0 |
+
+With Japan passive, seed 7 changes from 48 to 70 when Enterprise attacks Akagi on a 5.5-minute report at 300.25. With the US passive, the candidate and HTML have different winners for 7, 28 and 42. Matching the opening orders does not imply matching combat outcomes.
+
+To isolate the first difference, compare `randomState` after every tick and trace calls to the seeded generator. The HTML draws in `observeShip` at 57.25 on seed 1642 with Japan passive, 54.25 on 7 and 56 on 28 with the US passive. Both Core revisions omit these draws. On 1642 at 248.25 the Midway Vindicator group has ten aircraft and a live Chikuma fix in Core, versus six aircraft and a stale fix in the HTML. Rerun after [M07-22](../Core/Midway-v07-22-reports.md#naval-contact-identification) before attributing remaining differences to AI, AA or balance. Keep the [escort ordering case](../Core/Midway-v07-14-ai.md#minimal-escort-case-and-combat-limits) separate.
+
 ## Handoff
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
