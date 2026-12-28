@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #24](https://github.com/Eskivoski/Coordination/issues/24) |
 | Work area | Core · E |
 | Scope | Core · server/server.cjs visibleState, board report filters, contacts and map chat |
 | Requires | [14](../Core/Midway-v07-14-ai.md) · [19](../Core/Midway-v07-19-stacks.md) |
@@ -18,6 +18,12 @@ Give the v.07 information panels only the data the player is allowed to see.
 ## Implementation
 
 Map filtered events to report tones, locations, urgent actions, contact detail, live and stale state, assessment and losses. Bind the optional alarm to a newly visible contact on the current seat. Use actual chat messages and sequence numbers for preview, history and unread counts. Remove the simulated sender and sample controls.
+
+### Naval contact identification
+
+The [paired games](../Scenarios/Midway-v07-26-balance.md#opening-raid-control) exposed a missing step in the 6/5 intelligence model. Compare `observeShip` in [v.07](../Midway%20Dec%2027%20v.07.html) lines 3408–3432 with Core. The reference checks class at four minutes and name at six. Each eligible check has a 5% chance of a wrong class until the first error for that side. The class is corrected after two minutes and the name is delayed by two minutes. Core currently shows a class after one minute and identifies after two without that draw.
+
+Reconcile these stages in the isolated 6/5 simulation and its filtered reports. Keep provisional class, confirmed class and name distinct across broken observation, reacquisition and recovery. Verify what each seat can see and when the computer may act. Never send the hidden truth, the draw or the remaining confusion allowance to a seat. Keep E01 and earlier readers unchanged. Rerun the paired controls and record changed expectations for [M07-24](Midway-v07-24-persistence.md) and [M07-26](../Scenarios/Midway-v07-26-balance.md).
 
 ## Acceptance criteria
 

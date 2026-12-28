@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #16](https://github.com/Eskivoski/Coordination/issues/16) · ready for central review |
+| Status | Complete · integrated and verified · [issue #16](https://github.com/Eskivoski/Coordination/issues/16) |
 | Work area | Core · C |
 | Scope | Core · adapters/midway-1942/computer.cjs, midway-engine.js and Library balance.json |
 | Requires | [13](../Core/Midway-v07-13-antiaircraft.md) |
@@ -35,7 +35,7 @@ After [target fire](Midway-v07-13-antiaircraft.md#central-verification), seed 16
 
 ## Handoff
 
-[Core #203](https://github.com/Eskivoski/Core/pull/203) implements [Eskivoski/Coordination#16](https://github.com/Eskivoski/Coordination/issues/16). Ready for [central review](../Scenarios/Midway-v07.md#review-and-handoff). All measurements are local.
+[Core #203](https://github.com/Eskivoski/Core/pull/203) implements [Eskivoski/Coordination#16](https://github.com/Eskivoski/Coordination/issues/16). See the [integration results](#central-verification). All measurements are local.
 
 | Input or output | Revision |
 | --- | --- |
@@ -151,3 +151,7 @@ Follow [M07-09](Midway-v07-09-flight.md#reproduce) for archive and browser prere
 ### Boundaries
 
 The reviewed E02 drafts remain references. The shared Library balance file supplies active E01 data, so the new assignment table stays in the server adapter behind rules 5. The 6/5 preview stays isolated. No changes to the room catalog, live data, earlier formats, UI, v.08 palette, media distribution or deployment. Passive games and controlled fixtures do not establish balance or human acceptance.
+
+### Central verification
+
+[Core #203](https://github.com/Eskivoski/Core/pull/203) at [`10c0b125`](https://github.com/Eskivoski/Core/commit/10c0b1254bb325570b54e211b6d51a6a5b0cd637) and [Coordination #66](https://github.com/Eskivoski/Coordination/pull/66) at [`c5a6f0d3`](https://github.com/Eskivoski/Coordination/commit/c5a6f0d3243e90fe31f894c005de1db87e99951a) are on main. The combined tree `2b562c1e5607f5ed6089bd2f0231c4c4cb507c69` passed all 249 Midway tests, eight explicit AI and target-fire comparisons and seven packaging tests. The E01 demo and full games on both seats matched the preceding tree across 18,720 generator steps and 468 full-state comparisons for seeds 1642, 7 and 42. The [full-game comparison](../Scenarios/Midway-v07-26-balance.md#opening-raid-control) identified a pre-existing [naval classification difference](Midway-v07-22-reports.md#naval-contact-identification). The first-eligible escort dependency remains open for combat design. E01 remains active. No deployment.
