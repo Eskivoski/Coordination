@@ -27,6 +27,10 @@ Use origin for Akagi/Kaga Vals and Soryu/Hiryu Kates. Keep complementary strike 
 - [ ] Check same-level interception, Zero versus Catalina and torpedo restrictions.
 - [ ] No new penetration formula or unrelated balance change.
 
+## Regression case from deck integration
+
+Repeat the full offline game with seed 1642 and a passive Japanese seat. The [deck comparison](../Core/Midway-v07-10-decks.md) changed the US score from 35 to 48. At minute 56.25 two Yorktown SBD groups attacked Tone. The first group had −71.766 equivalent NM at home and +17.636 with Midway available. Compare target choice, recovery options and launch timing before adjusting AI policy.
+
 ## Handoff
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).

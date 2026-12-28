@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · ready for central review · [issue #12](https://github.com/Eskivoski/Coordination/issues/12) |
+| Status | Complete · integrated and verified · [issue #12](https://github.com/Eskivoski/Coordination/issues/12) |
 | Work area | Core · C |
 | Scope | Core · midway-engine.js, server/server.cjs deckOccupancy, organization and recovery adapters |
 | Requires | [09](../Core/Midway-v07-09-flight.md) |
@@ -27,9 +27,9 @@ Reconcile aboard, hasLandingSpace, landed portions of airborne groups, departure
 
 ## Handoff
 
-Own deck capacity, queues and occupancy projections. Integrate first on engine paths shared with M07-11 and server paths shared with M07-23.
+Deck capacity, queues and occupancy projections landed before M07-11 on the shared engine and provides the server baseline for M07-23.
 
-[Core #195](https://github.com/Eskivoski/Core/pull/195) implements [Eskivoski/Coordination#12](https://github.com/Eskivoski/Coordination/issues/12). The [central review](../Scenarios/Midway-v07.md#review-and-handoff) owns integration and closure.
+[Core #195](https://github.com/Eskivoski/Core/pull/195) implements [Eskivoski/Coordination#12](https://github.com/Eskivoski/Coordination/issues/12).
 
 | Repository | Input | Tested output |
 | --- | --- | --- |
@@ -115,3 +115,7 @@ tar -xf "$tmp/combined/Core.tar" -C $env:CORE_DIR
 Set-Location $env:CORE_DIR
 node --test --test-concurrency=2 tests/midway-v07-decks.cjs tests/midway-v07-decks.test.cjs tests/midway-v07-search.test.cjs tests/midway-v07-reference.cjs tests/midway-v07-flight.test.cjs
 ```
+
+### Central verification
+
+[Core #195](https://github.com/Eskivoski/Core/pull/195) at [`52e08f44`](https://github.com/Eskivoski/Core/commit/52e08f44fcaba71b6f70aa9b1ac88474f0159940) and [Coordination #54](https://github.com/Eskivoski/Coordination/pull/54) at [`914bce2c`](https://github.com/Eskivoski/Coordination/commit/914bce2c5e26dfdfdd02d4a2271cbe3ba792dd93) are on main. The deck change passed 78 checks in isolation. After search integration, 16 additional games across both seats, full and demo, with seeds 13, 42, 371 and 1942 completed 24,960 steps. Airborne and parked survivors matched the live roster, carriers stayed within capacity and 624 isolated recovery checks passed. The passive-seat result for seed 1642 is recorded above for AI and balance review.
