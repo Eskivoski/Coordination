@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #19](https://github.com/Eskivoski/Coordination/issues/19) |
 | Work area | Core · D |
 | Scope | Core · interface/web/interface.js, board canvas, server/map-chart.cjs boundary |
 | Requires | [06](../Scenarios/Midway-v07-06-map.md) · [16](../Core/Midway-v07-16-shell.md) |
@@ -28,5 +28,7 @@ Port viewport transforms, cursor zoom, button step, centring, edge margins, pan,
 - [ ] Verify old saves use their own extent.
 
 ## Handoff
+
+Build on the isolated board. Verify the camera and chart extents with both definitions. Record any remaining close-range overlaps for M07-18 and M07-19. Integrate changes to the shared board entry before M07-23.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).

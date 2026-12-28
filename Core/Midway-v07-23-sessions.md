@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #25](https://github.com/Eskivoski/Coordination/issues/25) |
 | Work area | Core · E |
 | Scope | Core · server/server.cjs and session client, Website · pilot-access.js and tests/scenario-routes.test.mjs |
 | Requires | [04](../Core/Midway-v07-04-versions.md) · [16](../Core/Midway-v07-16-shell.md) |
@@ -27,5 +27,7 @@ Bind start to server readiness, side to the assigned seat, clock and speeds to a
 - [ ] Test demo and AI without simulated chat or a second local clock.
 
 ## Handoff
+
+Use isolated local accounts. Integrate shared board changes after M07-17 and shared server changes after M07-10. Preserve the active E01 service and the M07-04 reader boundary.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
