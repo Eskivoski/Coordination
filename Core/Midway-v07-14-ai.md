@@ -201,4 +201,60 @@ For each of the ten [sample seeds](../Scenarios/Midway-v07-26-balance.md) on bot
 
 [Core #215](https://github.com/Eskivoski/Core/pull/215) follows up on [#28](https://github.com/Eskivoski/Coordination/issues/28), [#16](https://github.com/Eskivoski/Coordination/issues/16) and [#11](https://github.com/Eskivoski/Coordination/issues/11). The baseline is Core `a57cfce9` with Library `756fb425`. The two rules 5 transitions belong together. Each element already engaged on its flight turn drifts once. Combat resolution charges elapsed fuel and ammunition. An armed interceptor that fought a surviving scout keeps the target and discards its temporary diversion. Without a saved order the six-minute pursuit clock cannot restart.
 
-On US-passive 42, changing movement alone restores the earlier patrol at 350.5 and misses the HTML encounter at 351.25. The paired change is under review against the pinned HTML and earlier readers. The measurements above remain historical evidence.
+On US-passive 42, changing movement alone restores the earlier patrol at 350.5 and misses the HTML encounter at 351.25. On the paired change Soryu Zero 2 keeps its target and resolves that encounter at 351.25. The measurements above remain historical evidence.
+
+The ten [sample seeds](../Scenarios/Midway-v07-26-balance.md) on both passive sides now match the pinned HTML on every quarter-minute random state, aircraft count per group, base HP and installation count through minute 420. The number of games with matching random states throughout rose from 9/20 to 20/20. All 20 final scores, winners and Midway closure times agree. This checks 33,600 paired steps. No 480-game sample or historical measurements were replaced.
+
+| US passive | No combat rolls at | Next resolution and control | Air combats | Final RNG state | JP/US |
+| --- | --- | --- | ---: | ---: | ---: |
+| 7 | 345.5 | Kaga Zero 2 at 346, rolls 0 and 0 | 7 | 1944295614 | 0/20 |
+| 42 | 341.75 | Hiryu Zero 1 at 342.25, rolls 1 and 0. Soryu Zero 2 at 351.25, rolls 0 and 0 | 31 | 1680954561 | 0/20 |
+| 1942 | 343.75 and 344 | At 344.25, rolls 0, 0, 1 and 3. Soryu Kate 1 takes one AA loss and scores three hits, leaving 5 installation points | 30 | 4208299141 | 21/0 |
+
+Two order targets still differ in the 14-game identification check. In both `a57cfce9` and this branch, US-passive 13 at 284.25 and 1642 at 380.25 show `kaga-kate-1` ordered to return while the HTML retains its attack order on Enterprise. The group has already struck at 281.5 and 379.75 respectively. All three simulations mark the load spent, the element returning and the carrier sunk. The order difference ends at service at 385.75 on 13 and lasts through 420 on 1642. The measured agreement does not imply identical orders or cover active play.
+
+Verified [Core `55ed30af`](https://github.com/Eskivoski/Core/commit/55ed30afe0b1a78d3029ca65ac986659f1163630) on `a57cfce9` with Library `756fb425` and Coordination `7717adab`. The engine is unchanged since `fb2bd3c7`. This branch starts before Core #214. Central review owns the combined check.
+
+The [five commands above](#reproduce-the-interception-checks) also apply to this revision. Running those files sequentially on Node 24.24.0 passed 43 focused checks, 67 flight and AI checks, 22 persistence and recovery checks, 46 compatibility checks and 3 historical sample tests (181/181). The focused checks include fuel on entry and exit, the exact reserve threshold, a surviving scout, the six-minute limit without combat, contact loss before and after combat and the E01 transitions. One AA test used an empty engagement. Giving that stationary test engagement zero velocity restored the original eligibility assertion. No AA behavior or expected losses changed.
+
+Local binary reloads at 12 checkpoints on 42 and 5 on 1942 reproduced uninterrupted play and both 421-frame replays. Against the base, E01 4/3 on 1642 matched both seats over 3,360 full-state comparisons and two replays. The historical #211 and #212 packages remain available at their recorded revisions. The [#83 comparison](https://github.com/Eskivoski/Coordination/pull/83) is separate.
+
+<details>
+<summary>Repeat the 20 passive games from Core using the same prerequisites and Node 24</summary>
+
+```powershell
+@'
+const assert = require("node:assert/strict");
+const { seeds } = require("./scripts/midway-edition-sample.cjs");
+const { createMapPreview } = require("./server/adapters/midway-1942/simulation.cjs");
+const engines = [createMapPreview(process.env.LIBRARY_DIR).engine, require("./tests/midway-v07-reference-engine.cjs")];
+assert.equal(seeds.length, 10);
+for (const human of ["us", "jp"]) for (const seed of seeds) {
+  const games = engines.map(m => {
+    const s = m.create({ human, computerSide: m.other(human) });
+    s.randomState = seed;
+    assert.ok(m.start(s));
+    return s;
+  });
+  const [a, b] = games;
+  for (let step = 1; step <= 1680; step++) {
+    engines.forEach((m, i) => m.tick(games[i]));
+    assert.equal(a.time, step / 4);
+    assert.equal(b.time, a.time);
+    assert.equal(a.randomState, b.randomState);
+    for (const id of Object.keys(a.flights)) assert.equal(a.flights[id].count, b.flights[id].count);
+    for (const id of Object.keys(a.bases)) {
+      assert.equal(a.bases[id].hp, b.bases[id].hp);
+      assert.equal(a.bases[id].installations, b.bases[id].installations);
+    }
+  }
+  const outcome = s => [s.results.jp, s.results.us, s.results.winner, s.bases.midway.closedTime];
+  assert.equal(a.phase, "end");
+  assert.equal(b.phase, "end");
+  assert.deepEqual(outcome(a), outcome(b));
+  console.log(human, seed, outcome(a));
+}
+'@ | node -
+```
+
+</details>
