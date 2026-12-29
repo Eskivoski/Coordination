@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #26](https://github.com/Eskivoski/Coordination/issues/26) |
 | Work area | Core · E |
 | Scope | Core · server/room-format.cjs, server/server.cjs capture and roomReplay, recovery and replay controls |
 | Requires | [13](../Core/Midway-v07-13-antiaircraft.md) · [21](../Core/Midway-v07-21-planner.md) · [22](../Core/Midway-v07-22-reports.md) · [23](../Core/Midway-v07-23-sessions.md) |
@@ -20,6 +20,8 @@ Provide v.07 save and review interactions with server-owned state.
 Route save/load and final save through authorized room persistence. Separate standalone JSON from room data. Specify compatibility for offline replay import/export in a validated, read-only viewer. Never upload full-state prototype saves into live play. Preserve private notes, histories, timers, flight state, RNG, engagements, pending decisions and authorized perspectives. Document frame cadence and end conditions.
 
 Include the [M07-22 observation clocks](Midway-v07-22-reports.md#naval-contact-identification), private per-side confusion state and [M07-14 reserve preparation](Midway-v07-14-ai.md#report-window-readiness-and-target-switching) in the checkpoint comparisons. Reload before and after each identification threshold and check the next random draw, filtered history and replay.
+
+Include the [M07-21 decision cases](Midway-v07-21-planner.md#observed-behavior). Check the solo deadline, private PvP fallback, an interrupted room awaiting both players and the next tick after recovery. Compare plan identity and the audit log against an uninterrupted control to detect duplicate commands.
 
 ## Acceptance criteria
 
