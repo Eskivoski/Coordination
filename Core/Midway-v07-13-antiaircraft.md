@@ -115,3 +115,58 @@ To reproduce the earlier failure independently, extract `2102aa980aabd1c30d603fc
 [Core #201](https://github.com/Eskivoski/Core/pull/201) at [`67e73e2f`](https://github.com/Eskivoski/Core/commit/67e73e2ff59045acdcdcbb50d4ab652b098c81ee) and [Coordination #63](https://github.com/Eskivoski/Coordination/pull/63) at [`24167aa0`](https://github.com/Eskivoski/Coordination/commit/24167aa02722ae4a1813cc517332e1942829ebc2) are on main. The 1,500 HTML comparisons matched loss allocation, later hit draws and the random stream. The isolated head passed 21 target fire, 25 coordination, 44 focused and 20 compatibility checks. For E01, central review compared the integrated M07-12 and M07-18 baseline with this change across both seats, full and demo, with seeds 1642, 11 and 400. The random state matched after all 18,720 steps. All 468 ten-minute state comparisons matched. Rebuilding the merged revision reproduced all 643 source and 143 runtime files.
 
 For the offline 6/5 score comparison, see [M07-26](../Scenarios/Midway-v07-26-balance.md#target-fire-control). The separate list reset and badge display checks belong to [M07-19](Midway-v07-19-stacks.md).
+
+### M07-26 follow-up · release order in 6/5
+
+[Core #213](https://github.com/Eskivoski/Core/pull/213) follows up on [Coordination #28](https://github.com/Eskivoski/Coordination/issues/28) and [#15](https://github.com/Eskivoski/Coordination/issues/15). The original handoff above records the #201 behavior. The [M07-26 sample](../Scenarios/Midway-v07-26-samples.csv) and [historical measurements](../Scenarios/Midway-v07-26-balance.md) remain pinned to their original inputs.
+
+| Input | Revision |
+| --- | --- |
+| Core #211 investigation | `3646d13e599d81933496ccdbb3168105d1d43f79`, integrated as `27027504ec900cc264de6d78a59c36063c5d4f36` with the same tree |
+| Core #210 base and proposed engine | `661f593f215dfae4bb97e1e57aaef7106c38fcd4` → [`fbd386e648c08f6f5385c198e686130d92738d75`](https://github.com/Eskivoski/Core/commit/fbd386e648c08f6f5385c198e686130d92738d75) |
+| Library #56 | `756fb4254fc48a981fe9a844769a2a8247d23631`, same tree as `59a87ad76de853a6f14dfd5cab5e57b266fa46b3` |
+| Coordination test inputs and audited HTML | `e552aa515aa00e30685b7922e1343bc70b646e8a` and `e2352fb8f7e02937f19d846008c321efe6b1e811`, blob `5a5550ce98019eaea69ff3766c5f40f0a3d224cb` |
+| Evidence base after #79 | `a6845075d91f853b7d4da455f1333869bb287383` |
+
+**Cause.** In both full passive US games, the first four draws of the affected tick resolve the first wave's target fire and allocate two losses. Draw five starts the second AA roll in #211 and the first hit roll in the HTML. The [6/5 release schedule](https://github.com/Eskivoski/Core/blob/fbd386e648c08f6f5385c198e686130d92738d75/engine/modules/aeronaval/midway-engine.js#L3514-L3565) now requests AA on first use of each wave and draws hits in stable flight order. A later member reads the same allocation even if another wave attacked in between. The roster is fixed before movement, after the separate 4 NM passes. Damage is applied after all exposed waves receive AA. A projected sinking skips further hit draws against that target. Initial cruiser support and the spent-element guard survive. No additional cache enters a save.
+
+| Seed | Matched HTML checkpoints, hits / AA losses | Final JP / US in #211 → proposed and HTML |
+| --- | --- | --- |
+| 7 | At 241.75 the independent Sōryū and Hiryū Kates change from 3/2, 3/2 to 2/2, 2/1. Midway retains 55 installation points instead of 45. The step uses 11 draws, down from 12. | 17/3 → 0/20. Five points remain at 420 and there is no closure. |
+| 1942 | At 85.50 both sequences take 16 draws and end at `3279486386`. The two Kaga allocation draws move from positions 7–8 to 11–12. Survivors change from 8 and 8 to 9 and 7. The four Vals score 2/1, 2/1, 2/0, 2/2. Midway has 140 points, then 75 at 230. At 304.25 the assessed percentage is 30 and four groups are committed. All four attack at 331.75, leaving 20 points. | 20/0 → 21/0. Destruction at 361.75 leaves 58.25 minutes closed. |
+
+**Remaining differences.** The first later random state differences occur when a Zero engages a Midway Catalina at 345.50 on 7 and 343.75 on 1942. Two zero-result combat rolls use four draws in Core. At 344.25 on 1942 a Kate scores 2/2 in Core versus 3/1 in the HTML, leaving 10 versus 5 installation points. The end scores agree even though that game's final random states differ. The [balance checks](https://github.com/Eskivoski/Core/blob/fbd386e648c08f6f5385c198e686130d92738d75/tests/midway-v07-balance.cjs) retain those observations and the separate seed 42 control. The [identification comparison](https://github.com/Eskivoski/Core/blob/fbd386e648c08f6f5385c198e686130d92738d75/tests/midway-v07-identification.cjs#L24-L32) updates only the current-engine fields of the two passive US rows. Patrol, drift, coefficients and versions are unchanged.
+
+**Boundary.** With five installation points and three independent groups already exposed, the first release can destroy Midway. The prototype stops after one AA roll. The [regression cases](https://github.com/Eskivoski/Core/blob/fbd386e648c08f6f5385c198e686130d92738d75/tests/midway-v07-antiaircraft.test.cjs) require three target rolls, one drop, one destruction and two holds. A cruiser sunk during the same step still covers a second target. The two observed scores do not establish full simulation parity. Combined review and a new M07-26 measurement are separate.
+
+#### Follow-up verification
+
+The three new AA tests and the strengthened simultaneous cruiser check all failed against #211. The first focused run with the proposed engine passed 78/79. The passive US comparison stopped at seed 7 because it still expected the old score and first random difference. After updating the two current-engine rows, the following checks passed without skips. Batches overlap.
+
+| Local checks | Passed |
+| --- | ---: |
+| Balance and historical controls on the #211 base | 8/8 |
+| AA, decks, identification, AI and binary recovery | 79/79 |
+| Coordination and authenticated local rooms | 25/25 |
+| Archived readers, versions, organization, room format, capabilities, maps and inventory | 46/46 |
+| Local room recovery and browser replay before #210 | 4/4 |
+| On [fbd386e](https://github.com/Eskivoski/Core/commit/fbd386e648c08f6f5385c198e686130d92738d75), balance and identification including 14 passive comparisons | 6/6 |
+| On the same commit, AA and binary persistence | 34/34 |
+| On the same commit, expanded local room and browser replay suite from #210 | 4/4 |
+
+The #210 rebase left all four proposed files byte-identical. The 1,500 individual reference comparisons retain loss totals of 1,645, 1,811 and 1,978. In 12 full and demo games, 18,720 steps included 510 recovery checks, 93 reversed firing steps, 94 target rolls and 183 losses. For the two passive US cases, 16 additional binary checkpoints spanning the corrected attacks and later interceptions matched uninterrupted play and both complete 421-frame replays. Seed 1642 under E01 4/3 matched #211 at every step and all 421 frames per seat, JP/US 28/0 and 0/37.
+
+Use Node 24.24.0, Git with the archived objects, tar, Playwright and local Chromium. From the proposed Core commit, use the [M07-12 environment](Midway-v07-12-coordination.md#reproduce) with the sibling Git checkouts above and the original archive fixtures. The commands below include the focused rechecks on the #210 base.
+
+```powershell
+$env:CORE_DIR = $PWD.Path
+$env:LIBRARY_DIR = (Resolve-Path ../Library).Path
+$env:COORDINATION_DIR = (Resolve-Path ../Coordination).Path
+node --test --test-concurrency=2 tests/midway-v07-balance.cjs tests/midway-v07-balance-history.cjs
+node --test --test-concurrency=2 tests/midway-v07-identification.cjs tests/midway-v07-identification.test.cjs tests/midway-v07-ai.cjs tests/midway-v07-ai.test.cjs tests/midway-v07-antiaircraft.test.cjs tests/midway-v07-antiaircraft.cjs tests/midway-v07-decks.cjs tests/midway-v07-decks.test.cjs tests/midway-v07-persistence.test.cjs
+node --test --test-concurrency=2 tests/midway-v07-coordination.test.cjs tests/midway-v07-coordination.cjs
+node --test --test-concurrency=2 tests/midway-archive-readers.cjs tests/midway-versions.test.cjs tests/h02-historical-air.test.cjs tests/l04-remote-organization.test.cjs tests/room-format.test.cjs tests/c01-scenario-capabilities.test.cjs tests/m06-scenario-maps.test.cjs ../Coordination/Core/Midway-v07-03-inventory.cjs
+node --test tests/midway-v07-persistence.cjs
+node --test --test-concurrency=2 tests/midway-v07-balance.cjs tests/midway-v07-identification.cjs
+node --test --test-concurrency=2 tests/midway-v07-antiaircraft.test.cjs tests/midway-v07-antiaircraft.cjs tests/midway-v07-persistence.test.cjs
+```
