@@ -155,3 +155,44 @@ The reviewed E02 drafts remain references. The shared Library balance file suppl
 ### Central verification
 
 [Core #203](https://github.com/Eskivoski/Core/pull/203) at [`10c0b125`](https://github.com/Eskivoski/Core/commit/10c0b1254bb325570b54e211b6d51a6a5b0cd637) and [Coordination #66](https://github.com/Eskivoski/Coordination/pull/66) at [`c5a6f0d3`](https://github.com/Eskivoski/Coordination/commit/c5a6f0d3243e90fe31f894c005de1db87e99951a) are on main. The combined tree `2b562c1e5607f5ed6089bd2f0231c4c4cb507c69` passed all 249 Midway tests, eight explicit AI and target-fire comparisons and seven packaging tests. The E01 demo and full games on both seats matched the preceding tree across 18,720 generator steps and 468 full-state comparisons for seeds 1642, 7 and 42. The [full-game comparison](../Scenarios/Midway-v07-26-balance.md#opening-raid-control) identified a pre-existing [naval classification difference](Midway-v07-22-reports.md#naval-contact-identification). The first-eligible escort dependency remains open for combat design. E01 remains active. No deployment.
+
+### M07-26 follow-up · Armed interceptors after a kill
+
+[Core #212](https://github.com/Eskivoski/Core/pull/212) at [`f1bf6c68`](https://github.com/Eskivoski/Core/commit/f1bf6c68e5a4574647d9b731dd43c7e9e329cc84) follows up on [#16](https://github.com/Eskivoski/Coordination/issues/16) and [#28](https://github.com/Eskivoski/Coordination/issues/28). The comparison uses [Core #211](https://github.com/Eskivoski/Core/commit/27027504ec900cc264de6d78a59c36063c5d4f36), [Library #56](https://github.com/Eskivoski/Library/commit/756fb4254fc48a981fe9a844769a2a8247d23631) and the [pinned HTML](https://github.com/Eskivoski/Core/blob/f1bf6c68e5a4574647d9b731dd43c7e9e329cc84/tests/midway-v07-reference-engine.cjs). The [original measurements](../Scenarios/Midway-v07-26-balance.md) remain the baseline.
+
+**Cause.** With the US passive on seed 42, `kaga-zero-2` leaves patrol at 332.25 to intercept `midway-pby-1-1-1`. At 333 the Catalina is lost. Both engines have rolled 1 and 0, and the Zero has 9.25 minutes of ammunition. The [inherited branch](https://github.com/Eskivoski/Core/blob/27027504ec900cc264de6d78a59c36063c5d4f36/engine/modules/aeronaval/midway-engine.js#L2526-L2548) restored the element to patrol while the group still targeted the lost aircraft. This made the Zero eligible for another [computer assignment](https://github.com/Eskivoski/Core/blob/f1bf6c68e5a4574647d9b731dd43c7e9e329cc84/server/adapters/midway-1942/computer.cjs#L161-L188). No documented exception to the HTML rule was found. The [one-line change](https://github.com/Eskivoski/Core/blob/f1bf6c68e5a4574647d9b731dd43c7e9e329cc84/engine/modules/aeronaval/midway-engine.js#L2526-L2548) lets rules 5 put the element and group in orbit. A surviving target keeps the interception active while ammunition lasts. An empty fighter returns. E01 retains the earlier behavior.
+
+**Trace.** Kaga now stays in orbit at 340.25. Only Hiryu fights at 340.5 in both engines, with two zero rolls instead of four on #211. The generators match through 341.5. Hiryu fights `midway-pby-2` at 341.75 here and 342.25 in the HTML, with rolls 1 and 0. The random states agree again at 342.25. Midway takes one hit from `hiryu-kate-1` at 344.25 instead of two. It retains five installation points at 420 and never closes. Core records 35 air combats and the HTML records 31. This change leaves movement, pursuit cleanup, AA, coefficients and versions untouched.
+
+| Full game, US passive | #211 JP / US | Orbit only JP / US | HTML JP / US | First different random state after the change |
+| --- | ---: | ---: | ---: | ---: |
+| 42 | 24 / 0 | 0 / 20 | 0 / 20 | 341.75 |
+| 627 | 10 / 10 | 21 / 0 | 21 / 0 | 337.5 |
+| 2026 | 0 / 20 | 25 / 0 | 25 / 0 | 74.5 |
+| 1642 | 33 / 20 | 33 / 20 | 33 / 20 | None through 420 |
+
+Across the ten full games with the US passive, exact score pairs matched in eight cases, up from five. Seeds 7 and 1942 retain their #211 differences in this isolated change. The [balance checks](https://github.com/Eskivoski/Core/blob/f1bf6c68e5a4574647d9b731dd43c7e9e329cc84/tests/midway-v07-balance.cjs) preserve the separate draw-margin and shared-wave assertions. The [direct interception test](https://github.com/Eskivoski/Core/blob/f1bf6c68e5a4574647d9b731dd43c7e9e329cc84/tests/midway-v07-ai.test.cjs#L316-L343) fails on the original engine and passes with the change.
+
+**Verification.** Balance and historical checks passed 8/8, flight and combat checks 96/96, persistence and recovery 22/22 and compatibility 46/46. On seed 42, binary recovery at 332.75, 333, 340.25, 340.5, 341.75, 342.25 and 420 reproduced the full 421-frame replay. Both E01 seats on 1642 matched #211 across 3,360 full-state comparisons and two replays. Applying the four changed files to [Core #210](https://github.com/Eskivoski/Core/commit/661f593f215dfae4bb97e1e57aaef7106c38fcd4) in a separate copy passed 31/31 AI, balance and persistence checks.
+
+**Open comparison.** The explicit [identification comparison](https://github.com/Eskivoski/Core/blob/f1bf6c68e5a4574647d9b731dd43c7e9e329cc84/tests/midway-v07-identification.cjs#L24-L32) stops on US-passive 1642. It expects a difference at 340.75 and observes none. The 42 row passed separately with the original #203 and HTML columns. All 14 comparisons passed in a disposable copy with only the additional 1642 expectation changed to `undefined`. That row belongs to the companion review. Central review will check the combined changes before any new measurements.
+
+**Combined rehearsal.** A separate copy paired [M07-13](https://github.com/Eskivoski/Core/commit/fbd386e648c08f6f5385c198e686130d92738d75) with [M07-14](https://github.com/Eskivoski/Core/commit/f1bf6c68e5a4574647d9b731dd43c7e9e329cc84). The two overlapping balance test blocks retain the release and draw checks for 7 and 1942, the interception trace for 42 and the sample for 627. All 37 balance, AI and AA checks passed. The first different random states occur at 345.5 for 7, 341.75 for 42 and 343.75 for 1942. At 344.25 on 1942, the combined engine still records two hits and two AA losses against three hits and one loss in the HTML, leaving 10 vs 5 installation points. Both finish at 21 / 0.
+
+#### Reproduce the interception checks
+
+Run from Core on Node 24 with the [M07-24 prerequisites](Midway-v07-24-persistence.md#reproduce). Use a Library Git checkout at `756fb4254fc48a981fe9a844769a2a8247d23631`, set `LIBRARY_DIR` to it and `COORDINATION_DIR` to the adjacent Coordination checkout. The HTML reference is blob `5a5550ce98019eaea69ff3766c5f40f0a3d224cb`. Keep the history objects and archive fixtures available.
+
+```powershell
+node --test --test-concurrency=2 tests/midway-v07-balance.cjs tests/midway-v07-balance-history.cjs
+node --test --test-concurrency=2 tests/midway-v07-ai.cjs tests/midway-v07-ai.test.cjs tests/midway-v07-antiaircraft.cjs tests/midway-v07-antiaircraft.test.cjs tests/midway-v07-flight.cjs tests/midway-v07-flight.test.cjs tests/midway-v17-missions.test.cjs tests/midway-v17-flight.test.cjs tests/midway-v07-identification.test.cjs
+node --test --test-concurrency=1 tests/midway-v07-persistence.test.cjs tests/midway-v07-persistence.cjs tests/v02-midway-recovery.test.cjs tests/t06b-recovery.test.cjs tests/midway-edition.test.cjs
+node --test --test-concurrency=2 tests/midway-archive-readers.cjs tests/midway-versions.test.cjs tests/h02-historical-air.test.cjs tests/l04-remote-organization.test.cjs tests/room-format.test.cjs tests/c01-scenario-capabilities.test.cjs tests/m06-scenario-maps.test.cjs ../Coordination/Core/Midway-v07-03-inventory.cjs
+node --test tests/midway-v07-identification.cjs
+```
+
+The last command reaches the open comparison above at the isolated M07-14 revision. To check the combined balance controls, run the following command after applying both changes and resolving the two blocks as described above.
+
+```powershell
+node --test --test-concurrency=2 tests/midway-v07-balance.cjs tests/midway-v07-ai.test.cjs tests/midway-v07-antiaircraft.test.cjs
+```
