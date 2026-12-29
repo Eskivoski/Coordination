@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Ready for central review · [issue #24](https://github.com/Eskivoski/Coordination/issues/24) |
+| Status | Complete · integrated and verified · [issue #24](https://github.com/Eskivoski/Coordination/issues/24) |
 | Work area | Core · E |
 | Scope | Core · server/server.cjs visibleState, board report filters, contacts and map chat |
 | Requires | [14](../Core/Midway-v07-14-ai.md) · [19](../Core/Midway-v07-19-stacks.md) |
@@ -39,7 +39,7 @@ Combined with [M07-20](Midway-v07-20-orders.md#central-verification), tree `b8f1
 
 ## Handoff
 
-[Core #206](https://github.com/Eskivoski/Core/pull/206) completes the board portion of [Eskivoski/Coordination#24](https://github.com/Eskivoski/Coordination/issues/24). Ready for [central review](../Scenarios/Midway-v07.md#review-and-handoff). All tests below ran locally. Counts overlap.
+[Core #206](https://github.com/Eskivoski/Core/pull/206) completes the board portion of [Eskivoski/Coordination#24](https://github.com/Eskivoski/Coordination/issues/24). See the [integration results](#central-verification). All tests below ran locally. Counts overlap.
 
 | Input or output | Revision |
 | --- | --- |
@@ -75,7 +75,7 @@ The [42-game control](https://github.com/Eskivoski/Core/blob/7c8a86bd21e949c83ad
 | #206 | V05 export and asset tests | 7/7 |
 | #206 | Full Midway with exported Library and verified private runtime | 254/254 |
 
-The E01 comparison against #203 matched all 18,720 generator steps and 468 full state checks. Four protocol checks generated the initial seat fixtures. A fresh run at the #206 head passed all four protocol checks and all seven report tests. The 13 installed checks ran against #206 alone. The [My Games follow-up](Midway-v07-23-sessions.md#my-games-follow-up) recorded in [Coordination #69](https://github.com/Eskivoski/Coordination/pull/69) continues separately in [Core #207](https://github.com/Eskivoski/Core/pull/207). The source export covers 659 files with manifest SHA-256 `ba0d6ccb3749cdba2e99f8e89ec886b3510295134285a1e85be4588baf8529d6`. The private runtime covers 143 files with manifest SHA-256 `d423b91ff1e5d8054e9a0aa97bc271d4cb5a878947331b22f2c6b100b210323f`. Its file entries match the model export. The board and its local host stay source-only. The first model suite run lost a test file during a branch switch and skipped one asset check. Running from a fixed checkout with the asset flag enabled passed all 254 checks. The first board comparison caught an unreachable send button on read-only views. The final control retains focus and guards submission with the seat permissions. E01 4/3 remains active, 5/4 is a historical reference and 6/5 remains offline.
+The E01 comparison against #203 matched all 18,720 generator steps and 468 full state checks. Four protocol checks generated the initial seat fixtures. A fresh run at the #206 head passed all four protocol checks and all seven report tests. The 13 installed checks ran against #206 alone. The [My Games follow-up](Midway-v07-23-sessions.md#my-games-follow-up) recorded in [Coordination #69](https://github.com/Eskivoski/Coordination/pull/69) was resolved separately in [Core #207](https://github.com/Eskivoski/Core/pull/207). The source export covers 659 files with manifest SHA-256 `ba0d6ccb3749cdba2e99f8e89ec886b3510295134285a1e85be4588baf8529d6`. The private runtime covers 143 files with manifest SHA-256 `d423b91ff1e5d8054e9a0aa97bc271d4cb5a878947331b22f2c6b100b210323f`. Its file entries match the model export. The board and its local host stay source-only. The first model suite run lost a test file during a branch switch and skipped one asset check. Running from a fixed checkout with the asset flag enabled passed all 254 checks. The first board comparison caught an unreachable send button on read-only views. The final control retains focus and guards submission with the seat permissions. E01 4/3 remains active, 5/4 is a historical reference and 6/5 remains offline.
 
 ### Reproduce
 
@@ -96,3 +96,7 @@ node --test --test-concurrency=1 tests/v05-pilot-release.cjs tests/v05-library-a
 ```
 
 For the packaged Midway checks, follow [M07-15](../Library/Midway-v07-15-assets.md#reproduce) to export and verify clean trees. Run [M07-09](Midway-v07-09-flight.md#reproduce) with `M07_CHECK_ASSETS=1`, the verified `M07_ASSET_RUNTIME` and the exported Library. Use the [M07-14 commands](Midway-v07-14-ai.md#reproduce) for the historical controls.
+
+### Central verification
+
+[Core #206](https://github.com/Eskivoski/Core/pull/206) at [`277599b1`](https://github.com/Eskivoski/Core/commit/277599b1e725918a07a13b44e35d706c5a5a238d) and [Coordination #70](https://github.com/Eskivoski/Coordination/pull/70) at [`bd725bb7`](https://github.com/Eskivoski/Coordination/commit/bd725bb7cc50c62c10c844dcc862537f81106161) are on main. The combined tree `f43505b843cc56db4f262aaf4ddb5b6b24477a56` includes [Core #207](https://github.com/Eskivoski/Core/pull/207) at [`286372f3`](https://github.com/Eskivoski/Core/commit/286372f3ec148c424b1aa04422b2dfc94557da02). All 28 board checks and four protocol checks passed both on the isolated board revision and on the combination. All 13 installed HTTPS cases and seven packaging checks passed together. Dropping the first chat response produced two requests with the same ID and one displayed message per seat. Alarm checks decoded the private WAV and intercepted playback before speaker output. The merged tree reproduced all 659 source and 143 runtime files. Runtime content still matches the [model integration](#integrated-server-model). No physical device or speaker test, human multiplayer acceptance or deployment.
