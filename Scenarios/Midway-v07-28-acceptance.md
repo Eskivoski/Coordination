@@ -19,6 +19,8 @@ Verify the exact integrated revisions and collect human evidence.
 
 Run scenario, flight, combat, organization, map, accessibility, recovery, release and Website suites. Rehearse offline, retry, restart and endgame with two clients. Complete solo games on both sides in demo and full and PvP on separate networks with sides and host swapped. Compare performance and memory with the same seeds and hardware.
 
+Carry the [balance outliers](Midway-v07-26-balance.md#human-observations-still-needed) into combined review. Compare the exact candidate with the pinned HTML on seeds 7, 42 and 1942. Record the first different action, aircraft losses, next random draw and final score separately. A matching winner alone is insufficient. Verify any rules change with the same seeds and both sides before promotion.
+
 ## Acceptance criteria
 
 - [ ] Record SHAs, commands, actual pass/fail/skip counts, screenshots, differences, final perspectives and remaining risks.

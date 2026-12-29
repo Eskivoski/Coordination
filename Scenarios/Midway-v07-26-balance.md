@@ -86,7 +86,7 @@ Two winners still differ, on 7 and 42. On seed 1942 the winner matches but the J
 
 ## Handoff
 
-[Core #211](https://github.com/Eskivoski/Core/pull/211) and [Library #56](https://github.com/Eskivoski/Library/pull/56) are ready for [central review](Midway-v07.md#review-and-handoff) under [Eskivoski/Coordination#28](https://github.com/Eskivoski/Coordination/issues/28). [All 480 games by seed](Midway-v07-26-samples.csv) · [Sampler](https://github.com/Eskivoski/Core/blob/3646d13e599d81933496ccdbb3168105d1d43f79/scripts/midway-edition-sample.cjs) · [Paired report](https://github.com/Eskivoski/Core/blob/3646d13e599d81933496ccdbb3168105d1d43f79/scripts/midway-balance-report.cjs)
+[Core #211](https://github.com/Eskivoski/Core/pull/211) and [Library #56](https://github.com/Eskivoski/Library/pull/56) passed [central review](#central-verification) under [Eskivoski/Coordination#28](https://github.com/Eskivoski/Coordination/issues/28). [All 480 games by seed](Midway-v07-26-samples.csv) · [Sampler](https://github.com/Eskivoski/Core/blob/3646d13e599d81933496ccdbb3168105d1d43f79/scripts/midway-edition-sample.cjs) · [Paired report](https://github.com/Eskivoski/Core/blob/3646d13e599d81933496ccdbb3168105d1d43f79/scripts/midway-balance-report.cjs)
 
 **Finding.** In the full game the US computer won all ten passive controls and lost all ten games against the Japanese script. The Japanese computer went from seven wins to one against the US script. Neither comparison estimates human win rates. Keep the coefficients unchanged and review the outliers with people. Central review assigned the AA sequence to [M07-13](../Core/Midway-v07-13-antiaircraft.md) and the post-interception patrol to [M07-14](../Core/Midway-v07-14-ai.md) for separate investigation. This record measures the inputs above. Rerun it after any simulation changes.
 
@@ -244,7 +244,7 @@ Keep the human part of the third criterion open for [combined acceptance](Midway
 
 These local suites overlap. No skips. The source manifest SHA-256 was `da0560f58954833543e2fe6fc25e63248bcbc8508d44e2a46bb48f3c00a1f091` (675 files). The verified private runtime manifest was `78d7e2ba7803cd56f6c29a47eca433cc5d41409453df0b9aef0c799af464be52` (143 files). All 143 runtime file paths and digests matched the integrated M07-24 package. No catalog, save reader, UI, v.08 palette, media distribution or deployment change.
 
-Central review independently reproduced the eight balance checks, six JSONL files and 480-row CSV on these heads. The CSV SHA-256 is `f829ff0e0f9859234aa8f09ac3fd1936cb139449bee906e4c0e0062c1ab70cd6` with LF. The six JSONL files concatenated in the order below have SHA-256 `986d70059d1a071dc5907e69f87c013419b70c6e369ca519caba32d3fc8a6f35` with LF. This is a reproducibility check. Human review, integration and issue closure remain pending.
+Central review independently reproduced the eight balance checks, six JSONL files and 480-row CSV on these heads. The CSV SHA-256 is `f829ff0e0f9859234aa8f09ac3fd1936cb139449bee906e4c0e0062c1ab70cd6` with LF. The six JSONL files concatenated in the order below have SHA-256 `986d70059d1a071dc5907e69f87c013419b70c6e369ca519caba32d3fc8a6f35` with LF. This is a reproducibility check. Human review and issue closure remain pending.
 
 Use Node 24.24.0, Git with the archived objects, tar and PowerShell 7.4 or newer with native byte redirection. Start from Core with sibling Library and Coordination Git checkouts at the revisions above. Use the actual Git store for Library in the historical tests. Compare the CSV with Git bytes or normalize checkout CRLF to LF first.
 
@@ -289,3 +289,9 @@ for (const seed of seeds) {
 ```
 
 For the remaining suites follow the [M07-20 environment and archive setup](../Core/Midway-v07-20-orders.md#reproduce) and [M07-24 compatibility, V05 and full suite commands](../Core/Midway-v07-24-persistence.md#reproduce) at the heads above. Run the exporter against the Git checkouts before pointing `LIBRARY_DIR` at the exported source.
+
+### Central verification
+
+[Core #211](https://github.com/Eskivoski/Core/pull/211) at [`27027504`](https://github.com/Eskivoski/Core/commit/27027504ec900cc264de6d78a59c36063c5d4f36), [Library #56](https://github.com/Eskivoski/Library/pull/56) at [`756fb425`](https://github.com/Eskivoski/Library/commit/756fb4254fc48a981fe9a844769a2a8247d23631) and [Coordination #77](https://github.com/Eskivoski/Coordination/pull/77) at [`ac35fccc`](https://github.com/Eskivoski/Coordination/commit/ac35fccc3d0923904c437e3504aa85fc1ea54a21) are on main. The independently generated CSV matched the Git blob exactly. Separate checks reproduced the 80 baseline score pairs, all 16 outcome and engagement rows, and each side’s arrival and loss totals from individual wave members across all 480 games. The reducer rejected a missing shard and a duplicated shard. All eight balance checks and seven packaging checks passed. The integrated package reproduced 675 source files and 143 runtime files. All runtime hashes matched M07-24.
+
+The [human review](#human-observations-still-needed) is still open. Neither a script nor another run with the same seeds can verify how players interpret the contacts and return choices. Retain the current sample as the baseline if combat behavior changes.
