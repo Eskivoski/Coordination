@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #27](https://github.com/Eskivoski/Coordination/issues/27) |
 | Work area | Core · F |
 | Scope | Core · interface/web/text.js, localized help, interactions and browser tests |
 | Requires | [24](../Core/Midway-v07-24-persistence.md) |
@@ -20,6 +20,10 @@ Make the whole replacement usable in all five reference languages.
 Start with English source keys. Reconcile ES, EN, DE, zh-CN and pt-BR, localized names, reports, controls, help, guide, duration and units. Remove obsolete v.02 labels and unused legacy keys. Check tab order, focus return, live announcements, non-colour cues and alternatives to drag, hover and right-click within v.07 styling.
 
 For the [strike planner](Midway-v07-21-planner.md#central-verification), check the narrow order panel with a focused time input and a three-group wave. At 390 px the rendezvous label can overlap a stack and the panel scrolls. Verify that chart labels remain distinguishable, all decisions are reachable and tabbing reveals the full action label in every language.
+
+### Invited player entry
+
+During [persistence review](Midway-v07-24-persistence.md#central-verification), the guest login at 390 × 844 reached the ten-second wait with the code field still hidden. Repeat the first send in the [chat test](https://github.com/Eskivoski/Core/blob/eb871c42ab850a2334211c31d7a6356d0e486e64/tests/midway-v07-chat.cjs#L18) while the board tests run. Observe whether the form submitted, whether the request completed or was canceled, and the visible lobby status. Do not log addresses or codes. Check keyboard access and layout with the replay link visible. The timeout alone does not establish a regression.
 
 ## Acceptance criteria
 
