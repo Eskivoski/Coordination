@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #28](https://github.com/Eskivoski/Coordination/issues/28) |
 | Work area | Scenarios · F |
 | Scope | Library · Midway scenario notes, Core · scripts/midway-edition-sample.cjs and acceptance fixtures |
 | Requires | [14](../Core/Midway-v07-14-ai.md) · [24](../Core/Midway-v07-24-persistence.md) |
@@ -18,6 +18,8 @@ Separate the effects of size, forces, endurance, AI and shared AA before any tun
 ## Implementation
 
 Run paired seeds for both sides, demo and full, with passive controls and active opposition. Vary one factor at a time in disposable fixtures. Track first contact, interception, aircraft arriving, AA per wave, damage, closure, diversions, fuel losses and scores. Include the three failed Japanese full runs reported in the E02 draft as a lead.
+
+Use [the recovery comparison](../Core/Midway-v07-24-persistence.md#central-verification) as a same-rules control. Report differences from the HTML separately from any change caused by restoring a room.
 
 ## Acceptance criteria
 

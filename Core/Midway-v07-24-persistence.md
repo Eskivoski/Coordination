@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #26](https://github.com/Eskivoski/Coordination/issues/26) |
+| Status | Complete · integrated and verified · [issue #26](https://github.com/Eskivoski/Coordination/issues/26) |
 | Work area | Core · E |
 | Scope | Core · server/room-format.cjs, server/server.cjs capture and roomReplay, recovery and replay controls |
 | Requires | [13](../Core/Midway-v07-13-antiaircraft.md) · [21](../Core/Midway-v07-21-planner.md) · [22](../Core/Midway-v07-22-reports.md) · [23](../Core/Midway-v07-23-sessions.md) |
@@ -33,7 +33,7 @@ Include the [M07-21 decision cases](Midway-v07-21-planner.md#observed-behavior).
 
 ## Handoff
 
-[Core #209](https://github.com/Eskivoski/Core/pull/209) is ready for [central review](../Scenarios/Midway-v07.md#review-and-handoff) under Eskivoski/Coordination#26. [Room and file formats](https://github.com/Eskivoski/Core/blob/eb871c42ab850a2334211c31d7a6356d0e486e64/docs/midway-v07-persistence.md) · [Binary recovery](https://github.com/Eskivoski/Core/blob/eb871c42ab850a2334211c31d7a6356d0e486e64/tests/midway-v07-persistence.test.cjs) · [Service and browser checks](https://github.com/Eskivoski/Core/blob/eb871c42ab850a2334211c31d7a6356d0e486e64/tests/midway-v07-persistence.cjs)
+[Core #209](https://github.com/Eskivoski/Core/pull/209) passed [central review](#central-verification) under Eskivoski/Coordination#26. [Room and file formats](https://github.com/Eskivoski/Core/blob/eb871c42ab850a2334211c31d7a6356d0e486e64/docs/midway-v07-persistence.md) · [Binary recovery](https://github.com/Eskivoski/Core/blob/eb871c42ab850a2334211c31d7a6356d0e486e64/tests/midway-v07-persistence.test.cjs) · [Service and browser checks](https://github.com/Eskivoski/Core/blob/eb871c42ab850a2334211c31d7a6356d0e486e64/tests/midway-v07-persistence.cjs)
 
 ### Revisions
 
@@ -118,4 +118,12 @@ Continue from `$source = "$lab/source"` in the [M07-20 export and verification c
 
 The disposable 6/5 service uses the M07-12 clock fixture and a nearby Japanese carrier for PvP observation. The final browser case advances the disposable room through 419.75 with the candidate engine and runs the terminal step on the service. Synthetic close sightings and damaged runways isolate the boundary cases. Installed HTTPS covers E01 and archived rooms separately. The [known balance differences](../Scenarios/Midway-v07-26-balance.md#identification-control) remain for M07-26. Deterministic recovery compares the same rules on both paths.
 
-The viewer needs the private page and assets loaded before offline review. Chart edits require an explicit save or confirmed switch. The server enforces the existing 16 KiB request limit. The narrow viewport (390 px) used Chrome emulation. No physical device, human two-player acceptance, public distribution, catalog activation or deployment. Central review, merge and issue closure remain pending.
+The viewer needs the private page and assets loaded before offline review. Chart edits require an explicit save or confirmed switch. The server enforces the existing 16 KiB request limit. The narrow viewport (390 px) used Chrome emulation. No physical device, human two-player acceptance, public distribution, catalog activation or deployment.
+
+### Central verification
+
+[Core #209](https://github.com/Eskivoski/Core/pull/209) at [`d5f4240e`](https://github.com/Eskivoski/Core/commit/d5f4240ea5c582ad03f2f414c408977ddac7c2a0) and [Coordination #74](https://github.com/Eskivoski/Coordination/pull/74) at [`12196b4d`](https://github.com/Eskivoski/Coordination/commit/12196b4ddca73caef728c947faf0051640e3c865) are on main. The final Core tree passed 53 persistence and planner checks, 42 observation and combat checks, 28 board cases, four protocol checks, 46 compatibility checks, seven packaging checks and 268 Midway tests. The suites overlap. The merge reproduced all 671 source and 143 runtime files. Only the server and Midway recovery module changed in the runtime. E01 4/3 remains selected. No catalog activation, deployment or human acceptance.
+
+For the additional recovery comparison, repeat the seven seeds above plus 2026, 627 and 91 with both passive sides. Add 0.25 and 6.25 to the ten checkpoint times. All 240 restored states and next draws matched uninterrupted play. The 20 completed recordings validated. In offline Chrome the standalone file opened with 1,681 frames. Inspect indices 0, 24, 25, 26, 259, 617, 1200, 1679 and 1680 in all three views after loading the viewer and going offline. No network request was attempted.
+
+The first installed HTTPS run passed 12/13. The guest code field stayed hidden twice during entry to the chat test, including one isolated run. The same test passed on the parent, four traced reruns and the unmodified candidate. The full HTTPS rerun passed 13/13. The [entry follow-up](Midway-v07-25-quality.md#invited-player-entry) tracks the unresolved cause.
