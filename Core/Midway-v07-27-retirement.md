@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #29](https://github.com/Eskivoski/Coordination/issues/29) |
+| Status | Complete · integrated and verified · [issue #29](https://github.com/Eskivoski/Coordination/issues/29) |
 | Work area | Core · F |
 | Scope | Core · interface/web, static routes, test inventory, release manifest and master docs |
 | Requires | [25](../Core/Midway-v07-25-quality.md) |
@@ -21,15 +21,13 @@ Switch all supported room versions to the v.07 renderer. Remove the quarantined 
 
 ## Acceptance criteria
 
-- [ ] Demonstrate one board bootstrap, one event handler per action and zero old board requests.
-- [ ] Search source, dynamic lookup tables, built assets and network logs for retired selectors.
-- [ ] Load an E01 save via the new renderer.
-- [ ] Run non-Midway smoke tests.
-- [ ] Rollback uses a prior package, with no second renderer bundled.
+- [x] Demonstrate one board bootstrap, one event handler per action and zero old board requests.
+- [x] Search source, dynamic lookup tables, built assets and network logs for retired selectors.
+- [x] Load an E01 save via the new renderer.
+- [x] Run non-Midway smoke tests.
+- [x] Rollback uses a prior package, with no second renderer bundled.
 
 ## Handoff
-
-Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
 
 ### Task evidence for central review
 
@@ -84,3 +82,11 @@ foreach ($flag in "0", "1") {
 - Earlier integration runs included 29 live cases with mixed 3/2 and 4/3 entry and 50 non-Midway smoke cases on the #213 base. F01, T07, H06 and five V08 Air checks also passed on the #212 base. Historical readers passed 3/3 in isolation on the #210 task base. Concurrent load had also produced an empty start failure at the existing eight-second fixture deadline on a separate #213 checkout. The reader timeout and assertions remain unchanged.
 - Library `9200f30a214ca0bdeb5b7f50bfca2a6fe7bd1f4a` adds only the Battle over Britain v.06 HTML. The pilot exporter rejects that path on both base and candidate. The earlier Library pin has identical Midway inputs. No exporter exception was added.
 - Media remain opt-in for private loopback use. Without permission the playable board stays unavailable. No public media clearance, physical device, human two-player acceptance, live store restoration or release approval is implied.
+
+### Central verification
+
+[Core #214](https://github.com/Eskivoski/Core/pull/214) at [`b99e55eb`](https://github.com/Eskivoski/Core/commit/b99e55ebb24e096c3a14b85b8bae062fb589b5d6) and [Coordination #85](https://github.com/Eskivoski/Coordination/pull/85) at [`45ecf1a7`](https://github.com/Eskivoski/Coordination/commit/45ecf1a7bb737afc493381d63c780b21a3ec9a7e) are on main. Central review tested Core `df35c5cc` against Library `756fb425`, Website `cdb67e4d` and Coordination `5d36d7e3`. Both merge trees matched the reviewed trees. All 32 checks passed without skips. The 24 shared service, scenario, map and palette checks and one P02 browser test passed. Six installed checks passed with remote organization and grouping off. L05 passed again with both on. The two seats matched across 421 and 422 frames respectively. A delayed stylesheet exposed a premature form on the earlier draft. The final package kept it hidden until admission, reopened an E01 checkpoint and showed one handler per tested control and zero retired requests.
+
+The integrated private source and runtime reproduced all 651 and 170 reviewed files respectively. Their manifest digests are `1b45168c03307b559987e8e53cabd587a72f999b4d467c0e0a25a1724ad0adb2` and `ed3e6f542fcc2ff994706d229e8e771dace2844058bbf0baa02e9795d9164a2b`. The previous tools validated the previous 143-file package and the new inventory rejected it. Rollback uses that separate package.
+
+The source exporter rejected Library `15769484` on both Core `a57cfce9` and `df35c5cc`. The only additions since the verified Library pin are three Battle over Britain HTML files. Retain the verified input for [release rehearsal](Midway-v07-29-release.md) until the exporter and Library agree. Media remain restricted to explicit private loopback tests. No production service changed.

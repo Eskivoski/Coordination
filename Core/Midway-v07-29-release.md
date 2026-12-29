@@ -28,6 +28,8 @@ Rebuild from reviewed commits twice. Replace stale paired-package pins with veri
 
 ## Handoff
 
+Use the [board retirement results](Midway-v07-27-retirement.md#central-verification) to distinguish a package rollback from a renderer switch. Verify the Library input before building. The exporter rejected the newer Library revision on both sides of the board change. Preserve the path checks and record the precise revision used.
+
 The package includes the [M07-15 media and traced art](../Library/Midway-v07-15-assets.md#provenance-and-reuse) even when the asset route is disabled. Record confirmation of reuse rights before public distribution or public activation. Local verification can proceed.
 
 Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
