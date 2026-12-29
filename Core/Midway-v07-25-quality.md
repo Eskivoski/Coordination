@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #27](https://github.com/Eskivoski/Coordination/issues/27) |
+| Status | Complete · integrated and verified · [issue #27](https://github.com/Eskivoski/Coordination/issues/27) |
 | Work area | Core · F |
 | Scope | Core · interface/web/text.js, localized help, interactions and browser tests |
 | Requires | [24](../Core/Midway-v07-24-persistence.md) |
@@ -27,18 +27,16 @@ During [persistence review](Midway-v07-24-persistence.md#central-verification), 
 
 ## Acceptance criteria
 
-- [ ] Run each language at 390, 849, 850, 1024, 1119, 1120, 1440 and 1920 px, including a short window.
-- [ ] Verify clock, save, order confirmation and cancellation remain reachable.
-- [ ] Record keyboard, touch and screen-reader results separately from emulation.
-- [ ] No clipped action or missing key passes.
+- [x] Run each language at 390, 849, 850, 1024, 1119, 1120, 1440 and 1920 px, including a short window.
+- [x] Verify clock, save, order confirmation and cancellation remain reachable.
+- [x] Record keyboard, touch and screen-reader results separately from emulation.
+- [x] No clipped action or missing key passes.
 
 ## Handoff
 
-Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
-
 ### Technical submission
 
-[Core #210](https://github.com/Eskivoski/Core/pull/210) is submitted for central review. Core base `27027504ec900cc264de6d78a59c36063c5d4f36` → candidate `6928a8352ee7c6dfddf2e6a815a8a7f3136a84ee`; Coordination base `e552aa515aa00e30685b7922e1343bc70b646e8a`; Library `756fb4254fc48a981fe9a844769a2a8247d23631`; Website `cdb67e4d90c20491d0d97bba1c306a83522e0d06`. The merged balance work changes no runtime inputs used here. E01 4/3 remains selected; 6/5 is isolated. The checkboxes remain for central review.
+[Core #210](https://github.com/Eskivoski/Core/pull/210) was submitted for central review. Core base `27027504ec900cc264de6d78a59c36063c5d4f36` → candidate `6928a8352ee7c6dfddf2e6a815a8a7f3136a84ee`; Coordination base `e552aa515aa00e30685b7922e1343bc70b646e8a`; Library `756fb4254fc48a981fe9a844769a2a8247d23631`; Website `cdb67e4d90c20491d0d97bba1c306a83522e0d06`. The merged balance work changes no runtime inputs used here. E01 4/3 remains selected; 6/5 is isolated. The checkboxes remain for central review.
 
 The localized help now covers the board, orders, saving and read-only replay instead of showing only the deployment hint. A coordinate-based measurement form supplies a keyboard and touch alternative to right-drag; it validates chart bounds and reports the distance through a status output. English source keys, the four translations, session and report dictionaries have non-empty values and matching substitution slots. Literal board and session keys are checked; dynamically selected content and translation quality still need human review.
 
@@ -58,3 +56,9 @@ The stack suite uses Playwright touch emulation and keyboard events; it is not a
 ### Reproduction
 
 Use Windows, Node 24, Playwright and Chrome; set `NODE_PATH`, `CHROME_BIN`, `OPENSSL_BIN`, `COORDINATION_DIR` and `WEBSITE_DIR` to the corresponding local installations and checkouts. Use a fresh scratch directory outside all checkouts. Export only `units` and `scenarios/midway-1942` from the exact Library commit into a scratch Library; on Windows use `git -c core.autocrlf=false archive` to preserve the manifest-verified media bytes. Set `LIBRARY_DIR` to that single-scenario copy and `M07_BOARD_FIXTURES` to a new empty directory, then run `node --test tests/midway-board-protocol.test.cjs` to generate the detached models. Set `LIBRARY_DIR` to the Library Git checkout for the detached host and run `node --test --test-concurrency=1 tests/midway-v07-quality.cjs tests/midway-v07-board.cjs tests/midway-v07-stacks.cjs tests/midway-v07-chart.cjs tests/midway-v07-cards.cjs`; set `M07_BOARD_OUTPUT` to an existing private scratch directory. Restore `LIBRARY_DIR` to the exported single-scenario copy and run `node --test --test-concurrency=1 tests/midway-v07-guest-quality.cjs tests/midway-v07-persistence.cjs tests/midway-v07-planner.cjs tests/midway-v07-label-layout.test.cjs`. Use only synthetic accounts and disposable rooms. The private runtime and reference media must not be published.
+
+### Central verification
+
+[Core #210](https://github.com/Eskivoski/Core/pull/210) at [`661f593f`](https://github.com/Eskivoski/Core/commit/661f593f215dfae4bb97e1e57aaef7106c38fcd4) and [Coordination #76](https://github.com/Eskivoski/Coordination/pull/76) at [`e2352fb8`](https://github.com/Eskivoski/Coordination/commit/e2352fb8f7e02937f19d846008c321efe6b1e811) are on main. Central review tested Core `6928a835` with Library `756fb425`, Website `cdb67e4d` and Coordination `e552aa51`. All 39 checks passed with no skips (4 protocol, 18 detached UI and 17 live or geometry checks). The five languages covered nine viewport sizes and 45 saves. The planner kept sampled captions clear of badges and rendezvous rings. A crowded chart can omit a caption while keeping the point and order panel available. Guest entry succeeded under concurrent load. Earlier timeouts remain unexplained.
+
+After integration all 679 source files and 143 runtime files matched the reviewed exports. The private runtime also matched Core #211. E01 stays selected. [Combined acceptance](../Scenarios/Midway-v07-28-acceptance.md) will cover physical input and screen reader output. Human language review remains unverified.

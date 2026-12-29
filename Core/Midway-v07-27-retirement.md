@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Planned · waiting for prerequisites |
+| Status | In progress · [issue #29](https://github.com/Eskivoski/Coordination/issues/29) |
 | Work area | Core · F |
 | Scope | Core · interface/web, static routes, test inventory, release manifest and master docs |
 | Requires | [25](../Core/Midway-v07-25-quality.md) |
