@@ -21,6 +21,8 @@ Run scenario, flight, combat, organization, map, accessibility, recovery, releas
 
 Carry the [balance outliers](Midway-v07-26-balance.md#human-observations-still-needed) into combined review. Compare the exact candidate with the pinned HTML on seeds 7, 42 and 1942. Record the first different action, aircraft losses, next random draw and final score separately. A matching winner alone is insufficient. Verify any rules change with the same seeds and both sides before promotion.
 
+Repeat the [interface checks](../Core/Midway-v07-25-quality.md#central-verification) with a physical keyboard, a touch device and a screen reader. Record the device, browser, assistive technology, focus order and actual announcements separately from emulation. Include guest entry at 390 px and the three-group planner.
+
 ## Acceptance criteria
 
 - [ ] Record SHAs, commands, actual pass/fail/skip counts, screenshots, differences, final perspectives and remaining risks.
