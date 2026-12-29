@@ -439,6 +439,21 @@ The 38 focused tests passed without skips. The six JSONL files matched the indep
 
 **Recovery is a separate control.** The [same-rules comparison](../Core/Midway-v07-24-persistence.md#central-verification) passed all 240 binary restores and next-draw probes against uninterrupted 6/5 on the new revision. All 20 completed recordings validated with 421 frames each. No restored room was involved in the HTML differences.
 
+### Central review of the return cases
+
+[Coordination #83](https://github.com/Eskivoski/Coordination/pull/83) records the first repeat on Core `a57cfce9`. [Coordination #88](https://github.com/Eskivoski/Coordination/pull/88) records the [480 games after combat movement changed](Midway-v07-26-motion.md) on Core `a85ad47c`. Both use Library `756fb425`. Central review verified both merge trees, reproduced the CSV digests and checked the tables against their respective inputs. The later passive control matched all 20 HTML outcomes and passed 240 recovery checks. None of these games involved a human player.
+
+Across all six configurations 81 score pairs and 14 outcomes changed between the two runs. Among the 80 candidate games, all 40 passive score pairs held. Scripted opposition changed 14 score pairs and two outcomes. With the Japanese computer, demo 28 went from 33/59 to 67/45 and full 91 went from 16/20 to 16/27. The four-point draw on 91 in the earlier sample became a US win. Keep the two revisions separate when recording a decision.
+
+| Passive seat and seed | Observation on Core #215 | Check before acceptance |
+| --- | --- | --- |
+| Japan 1642 | After a diversion, 21 Enterprise SBDs were ready at Midway in the HTML at 401.25. Core kept their assignment and they reached Enterprise at 418. Both games ended 0/51. | Distinguish the [assigned base](../Core/Midway-v07-10-decks.md) from the physical deck and check when a new sortie is possible. |
+| Japan 7 | Yorktown SBD 2 began returning at 394 in Core and 396.25 in the HTML after Sōryū sank. | Check the [reserve](../Core/Midway-v07-09-flight.md) against feasible recovery options before a waiting group turns. |
+| Japan 1642 and 2026 | The timing of Tone's sinking changed the approach by Hornet SBDs. On 1642, 26 aircraft became ready half a minute early. | Check the movement order separately from [wave AA eligibility](../Core/Midway-v07-13-antiaircraft.md). |
+| US 13 and 1642 | The first Kaga Kate group was already returning. Withdrawing the remaining attackers changed its order and the scope of a subsequent escort in Core. | Compare the [withdrawal preview](../Core/Midway-v07-20-orders.md), escort scope and [replay status](../Core/Midway-v07-24-persistence.md) at 284–285 and 380–381. Preserve each seat's visibility. |
+
+[Issue #28](https://github.com/Eskivoski/Coordination/issues/28#issuecomment-8199248543) remains open. Repeat affected controls after any correction and record human decisions separately.
+
 ### Human play record
 
 **Pending.** No subsequent workspace report reviewed here documented human play of these outliers. The [human observations](#human-observations-still-needed) remain open for [M07-28](Midway-v07-28-acceptance.md). Use one entry per decision and seat. Keep private recordings outside the repository. Record the information visible before an order separately from what the replay later reveals.
