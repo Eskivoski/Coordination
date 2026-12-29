@@ -190,3 +190,9 @@ node --test --test-concurrency=1 tests/midway-v07-persistence.test.cjs tests/mid
 node --test --test-concurrency=2 tests/midway-archive-readers.cjs tests/midway-versions.test.cjs tests/h02-historical-air.test.cjs tests/l04-remote-organization.test.cjs tests/room-format.test.cjs tests/c01-scenario-capabilities.test.cjs tests/m06-scenario-maps.test.cjs ../Coordination/Core/Midway-v07-03-inventory.cjs
 node --test --test-concurrency=1 tests/midway-v07-balance-history.cjs
 ```
+
+#### Central follow-up verification
+
+[Core #212](https://github.com/Eskivoski/Core/pull/212) at [`a57cfce9`](https://github.com/Eskivoski/Core/commit/a57cfce926f5d234c0738eec92c3f4ce4b5d02d3) and [Coordination #81](https://github.com/Eskivoski/Coordination/pull/81) at [`1adf8990`](https://github.com/Eskivoski/Coordination/commit/1adf89906e6e4a52cc8088d0fd04aabda1841184) are integrated. Central review tested `bce187f1` with the [AA change](Midway-v07-13-antiaircraft.md#central-follow-up-verification), Library `756fb425`, Website `cdb67e4d` and Coordination `aff47eef`. All 85 focused checks passed. The 679 source and 143 runtime files matched the reviewed builds after integration.
+
+For each of the ten [sample seeds](../Scenarios/Midway-v07-26-balance.md) on both passive sides, we advanced the full game and pinned HTML by quarter minutes through minute 420. We compared both final scores, the first different random state and the first difference in ship health or installation points. Exact score matches rose from 15 of 20 on Core #211 to 20 of 20. Eleven games still differed in random state at some point. US-passive 1942 still had 10 installation points versus 5 at 344.25. These runs do not establish full simulation parity or replace human review.

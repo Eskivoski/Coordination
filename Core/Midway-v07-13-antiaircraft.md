@@ -170,3 +170,7 @@ node --test tests/midway-v07-persistence.cjs
 node --test --test-concurrency=2 tests/midway-v07-balance.cjs tests/midway-v07-identification.cjs
 node --test --test-concurrency=2 tests/midway-v07-antiaircraft.test.cjs tests/midway-v07-antiaircraft.cjs tests/midway-v07-persistence.test.cjs
 ```
+
+#### Central follow-up verification
+
+[Core #213](https://github.com/Eskivoski/Core/pull/213) at [`93c9e6ca`](https://github.com/Eskivoski/Core/commit/93c9e6caba5388c78e5ee35731db774d19a330af) and [Coordination #80](https://github.com/Eskivoski/Coordination/pull/80) at [`aff47eef`](https://github.com/Eskivoski/Coordination/commit/aff47eef1d46c75c8a96d2e2e165a9f6232f5875) are integrated. The reviewed engine ran against Library `756fb425`, Website `cdb67e4d` and Coordination `e2352fb8`. All 272 Midway tests and 13 balance, identification and recovery checks passed. The additional AA, coordination and archive run passed 13 of 14. The local service missed its eight-second start deadline during catalog reversal. All three archived reader checks passed in isolation with the original deadline. The timeout remains unexplained. All 679 source files and 143 runtime files matched the reviewed exports after integration. See the [combined comparison](Midway-v07-14-ai.md#central-follow-up-verification).
