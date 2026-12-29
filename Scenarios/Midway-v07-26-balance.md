@@ -11,6 +11,8 @@
 | Unlocks | [28](../Scenarios/Midway-v07-28-acceptance.md) |
 | Related work | [Library #44](https://github.com/Eskivoski/Library/pull/44) · [Core #172](https://github.com/Eskivoski/Core/pull/172) |
 
+[Repeat after Core #213 and #212](#repeat-after-core-213-and-212) · [New sample](Midway-v07-26-followup.csv) · [Human play record](#human-play-record). The original handoff and its controls below document the earlier revisions.
+
 ## Goal
 
 Separate the effects of size, forces, endurance, AI and shared AA before any tuning.
@@ -295,3 +297,154 @@ For the remaining suites follow the [M07-20 environment and archive setup](../Co
 [Core #211](https://github.com/Eskivoski/Core/pull/211) at [`27027504`](https://github.com/Eskivoski/Core/commit/27027504ec900cc264de6d78a59c36063c5d4f36), [Library #56](https://github.com/Eskivoski/Library/pull/56) at [`756fb425`](https://github.com/Eskivoski/Library/commit/756fb4254fc48a981fe9a844769a2a8247d23631) and [Coordination #77](https://github.com/Eskivoski/Coordination/pull/77) at [`ac35fccc`](https://github.com/Eskivoski/Coordination/commit/ac35fccc3d0923904c437e3504aa85fc1ea54a21) are on main. The independently generated CSV matched the Git blob exactly. Separate checks reproduced the 80 baseline score pairs, all 16 outcome and engagement rows, and each side’s arrival and loss totals from individual wave members across all 480 games. The reducer rejected a missing shard and a duplicated shard. All eight balance checks and seven packaging checks passed. The integrated package reproduced 675 source files and 143 runtime files. All runtime hashes matched M07-24.
 
 The [human review](#human-observations-still-needed) is still open. Neither a script nor another run with the same seeds can verify how players interpret the contacts and return choices. Retain the current sample as the baseline if combat behavior changes.
+
+## Repeat after Core #213 and #212
+
+[New 480 games](Midway-v07-26-followup.csv) · [Original 480 games](Midway-v07-26-samples.csv) · [Comparison and reference checks](Midway-v07-26-followup.cjs) · [Open human review](#human-play-record)
+
+**The full passive scores now match the HTML in 20 of 20 games, up from 15.** This agreement does not extend to every event. Eleven games diverged in random state and one diverged in installation damage. Against the opposing script the Japanese computer won two of ten full games, up from one. The US computer again lost all ten. These fixed seeds and scripted decisions cannot estimate human win rates.
+
+### Inputs and scope
+
+| Input | Revision |
+| --- | --- |
+| Historical control | [Original handoff](#handoff), integrated in [Core #211](https://github.com/Eskivoski/Core/commit/27027504ec900cc264de6d78a59c36063c5d4f36). The original CSV and its revision references remain unchanged. |
+| Intermediate | [Core #213](https://github.com/Eskivoski/Core/pull/213) `93c9e6caba5388c78e5ee35731db774d19a330af` · AA and hit draws by wave |
+| Rerun | [Core #212](https://github.com/Eskivoski/Core/pull/212) `a57cfce926f5d234c0738eec92c3f4ce4b5d02d3` · includes #213 and the armed interceptor orbit change |
+| Scenario | [Library #56](https://github.com/Eskivoski/Library/commit/756fb4254fc48a981fe9a844769a2a8247d23631) `756fb4254fc48a981fe9a844769a2a8247d23631` |
+| Reference | Coordination `1adf89906e6e4a52cc8088d0fd04aabda1841184` for sampling, `d6b8c41dd6d7dc4d258257312f87e2be65f65c08` including [#82](https://github.com/Eskivoski/Coordination/pull/82) for reporting. Same HTML blob `5a5550ce98019eaea69ff3766c5f40f0a3d224cb`. |
+
+The [design](#design-and-outcomes), [sampler](https://github.com/Eskivoski/Core/blob/a57cfce926f5d234c0738eec92c3f4ce4b5d02d3/scripts/midway-edition-sample.cjs) and [reducer](https://github.com/Eskivoski/Core/blob/a57cfce926f5d234c0738eec92c3f4ce4b5d02d3/scripts/midway-balance-report.cjs) are unchanged. Each row pairs the same factor, seed, mode, computer and opponent. The 80 candidate games and 400 single-factor variants all use offline 6/5. E01 4/3 stays selected. The E02 5/4 losses remain historical controls. No coefficient, simulation, interface, catalog, reader or deployment change.
+
+### Changes since the first sample
+
+Across **480 pairs**, 221 changed at least one recorded field, 109 changed the JP/US score and 35 changed the outcome, including transitions to or from a draw. The comparison excludes `aiMarginChange`, which depends on the candidate in the same sample. Each margin below is the change in computer lead from the old to the new revision. The median of zero hides large changes in both directions.
+
+| Factor | Rows changed / 80 | Scores changed | Outcomes changed | Margin change, min / median / max |
+| --- | ---: | ---: | ---: | ---: |
+| Candidate | 29 | 19 | 9 | −44 / 0 / 45 |
+| Size | 39 | 19 | 3 | −41 / 0 / 16 |
+| Forces | 29 | 19 | 9 | −44 / 0 / 45 |
+| Range | 34 | 11 | 2 | −41 / 0 / 13 |
+| Policy | 21 | 5 | 0 | −6 / 0 / 7 |
+| Individual AA | 69 | 36 | 12 | −41 / 0 / 44 |
+
+**Candidate results.** Ten games per row. W/D/L is from the computer side. The two change counts refer to scores and outcomes. Remaining columns describe the rerun, using the [engagement definitions](#engagements-and-damage), median first contact and total interceptions.
+
+| Mode | Computer | Opponent | Old W/D/L | New W/D/L | Scores Δ | Outcomes Δ | Margin min/median/max | Contact | Intercepts | Arrivals | AA | Damage | Closure | Diversions | Fuel |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Demo | JP | Passive | 10/0/0 | 10/0/0 | 0 | 0 | 30/47/80 | 23.75 | 0 | 870 | 99/80 | 793 | 0/0 | 0 | 0 |
+| Demo | JP | Active | 0/3/7 | 1/2/7 | 8 | 4 | -28/-17.5/5 | 23.75 | 453 | 771 | 82/78 | 483 | 0/0 | 41 | 3 |
+| Demo | US | Passive | 10/0/0 | 10/0/0 | 0 | 0 | 20/20/20 | 34.75 | 10 | 512 | 61/20 | 0 | 0/0 | 30 | 0 |
+| Demo | US | Active | 10/0/0 | 10/0/0 | 0 | 0 | 20/20/20 | 21.75 | 96 | 513 | 63/20 | 0 | 0/0 | 30 | 0 |
+| Full | JP | Passive | 7/1/2 | 7/0/3 | 5 | 4 | -20/21/57 | 34.25 | 198 | 2006 | 210/123 | 200 | 6/366.25 | 4 | 0 |
+| Full | JP | Active | 1/1/8 | 2/1/7 | 5 | 1 | -53/-21.5/20 | 34.25 | 776 | 1773 | 194/148 | 147 | 2/102 | 40 | 21 |
+| Full | US | Passive | 10/0/0 | 10/0/0 | 0 | 0 | 33/48/70 | 53.25 | 19 | 1500 | 203/77 | 1242 | 0/0 | 60 | 0 |
+| Full | US | Active | 0/0/10 | 0/0/10 | 1 | 0 | -28/-23.5/-19 | 32.5 | 158 | 811 | 107/47 | 225 | 10/1472.25 | 45 | 162 |
+
+**All 80 candidate scores, JP/US.** The header gives the computer side. P is passive and A is scripted. Arrows mark old → **new** scores. Fourteen scores and five outcomes changed against scripts, five scores and four outcomes against passive seats. Ten more games changed observations without changing points.
+
+| Seed | Demo JP P | Demo JP A | Demo US P | Demo US A | Full JP P | Full JP A | Full US P | Full US A |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1642 | 50/20 | 33/54 → **33/59** | 0/20 | 0/20 | 33/20 | 22/31 | 0/51 | 28/0 |
+| 7 | 50/20 | 33/47 → **50/47** | 0/20 | 0/20 | 17/3 → **0/20** | 0/20 → **0/23** | 0/70 | 28/3 |
+| 28 | 67/20 | 33/52 → **33/59** | 0/20 | 0/20 | 0/20 | 17/3 | 0/62 | 28/16 → **28/3** |
+| 13 | 100/20 | 50/54 | 0/20 | 0/20 | 57/0 | 0/20 → **0/24** | 0/48 | 28/6 |
+| 42 | 50/20 | 33/54 | 0/20 | 0/20 | 24/0 → **0/20** | 0/24 | 0/42 | 28/9 |
+| 371 | 67/20 | 33/59 → **50/45** | 0/20 | 0/20 | 21/0 | 0/20 | 0/48 | 28/6 |
+| 1942 | 67/20 | 50/47 → **33/54** | 0/20 | 0/20 | 20/0 → **21/0** | 0/23 → **0/32** | 0/48 | 28/6 |
+| 2026 | 67/20 | 50/61 → **33/47** | 0/20 | 0/20 | 0/20 → **25/0** | 0/20 → **20/0** | 0/45 | 28/6 |
+| 627 | 67/20 | 33/54 → **33/61** | 0/20 | 0/20 | 10/10 → **21/0** | 0/45 → **0/53** | 0/48 | 28/3 |
+| 91 | 67/20 | 50/47 → **33/47** | 0/20 | 0/20 | 21/0 | 16/20 | 0/33 | 28/3 |
+
+Replaying just the **19 changed scores** through #213 gave the final score in three cases (full JP passive 7 and 1942, full JP active 13). Fifteen retained the old score until #212. Full JP active 1942 changed twice, 0/23 → 0/26 → 0/32. An independent check of all 80 intermediate scores confirmed the other 61 stayed unchanged through both stages. This describes the merge order. It does not isolate interactions between the changes.
+
+Three scripted cases merit review alongside the passive controls.
+
+- **371, demo JP.** A US win became a Japanese win by exactly five points. Carrier damage inflicted by Japan rose from 42 to 63 and US damage fell from 81 to 60. The second attack on Akagi moved from 190 to 186.5 and the attack at 358.5 disappeared.
+- **2026, full JP.** The old run left Midway with five installation points. The rerun destroyed it at 365.75, leaving 54.25 minutes closed. Neither side damaged a carrier in either run. The same seed against passive US closed Midway earlier, at 351.5.
+- **28, full US.** Japan still won. Midway first closed at 286 instead of 297.5 and the three late attacks on Soryu were absent. US carrier damage inflicted fell from 81 to 15. Across this cell the Japanese script destroyed Midway ten times and the US lost 162 aircraft to fuel exhaustion.
+
+### Comparison with the HTML
+
+The [pinned reference](https://github.com/Eskivoski/Core/blob/a57cfce926f5d234c0738eec92c3f4ce4b5d02d3/tests/midway-v07-reference-engine.cjs) was checked at every quarter minute through 420 for both passive seats. The two full P columns above give the matching scores. The table below covers the requested **passive US** cases. Times are elapsed minutes. Ticks count snapshots with unequal random states out of 1,680. Combats count air combat events in Core / HTML.
+
+| Seed | First RNG difference | Ticks | Final RNG equal | Combats | Midway closed in both | Observation |
+| --- | ---: | ---: | --- | ---: | ---: | --- |
+| 7 | 345.5 | 7 | Yes | 7/7 | 0 | At 241.75 the two Kate groups now score 2/2 and 2/1 hits/AA in both engines. Five installation points remain. |
+| 42 | 341.75 | 301 | No | 35/31 | 0 | Kaga Zero 2 enters orbit at 333. Only Hiryu fights at 340.5. Its next combat occurs at 341.75 in Core and 342.25 in HTML. Five points remain. |
+| 1942 | 343.75 | 306 | No | 55/30 | 58.25 | Kaga Val survivors match at 9 and 7 at 85.5. Four groups attack at 331.75. At 344.25 a Kate still scores 2/2 against 3/1, leaving 10 versus 5 installation points. |
+| 1642 | None | 0 | Yes | 5/5 | 0 | The old RNG difference at 340.75 disappears. Kaga Kate 1 still has a different order target at 380.25. Enterprise sinks. Core ends with 10 installation points, down from 15 on #211. |
+| 627 | 337.5 | 2 | Yes | 9/9 | 58.25 | Midway closes at 361.75. The former 27-minute closure and 10/10 draw become a 21/0 Japanese win. |
+| 2026 | 74.5 | 14 | Yes | 25/25 | 68.5 | The first count difference involves Midway PBY 1. Japan now wins 25/0, with 18 strike reports. |
+
+For the other passive US games, first RNG differences occurred on 28 at 346, 13 at 75 and 91 at 342.5. Seed 371 matched throughout. With **Japan passive**, only 371, 2026 and 627 diverged, first at 139.75, 142 and 140.5 respectively. All ten final RNG states matched in that seat. Only US-passive 1942 showed any difference in hull or installation points, first at 344.25. See the [AA trace](../Core/Midway-v07-13-antiaircraft.md#central-follow-up-verification) and [orbit trace](../Core/Midway-v07-14-ai.md#central-follow-up-verification). This reference check covers continuous passive games only.
+
+The [three Japanese E02 defeats](#historical-comparisons) on 1642, 1942 and 2026 now correspond to candidate wins at 33/20, 21/0 and 25/0. With Japan passive the 1642 and 42 return controls still give 0/51 and 0/42, eight and two US diversion reports, and no US fuel losses. A score match cannot establish what a player would have understood about returning to Midway.
+
+### Single-factor effects in the rerun
+
+Here the comparison is **within the new revision**. Each cell gives the minimum / median / maximum change in computer margin from the new candidate for the same ten inputs. Parentheses count changed outcomes. The [original factor definitions](#paired-changes) still apply.
+
+| Mode | Computer | Opponent | Size | Forces | Range | Policy | Individual AA |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Demo | JP | Passive | -35/-9.5/16 (0) | 0/0/0 (0) | -100/-67/-50 (10) | -100/-67/-50 (10) | 0/0/0 (0) |
+| Demo | JP | Active | -16/5/21 (4) | 0/0/0 (0) | -25/-6/8 (3) | -52/-26/-17 (3) | -17/9/37 (5) |
+| Demo | US | Passive | 50/50/50 (0) | 0/0/0 (0) | 6/16.5/21 (0) | 0/0/0 (0) | 0/0/0 (0) |
+| Demo | US | Active | -14/21/50 (0) | 0/0/0 (0) | 0/0/8 (0) | 0/0/0 (0) | 0/0/0 (0) |
+| Full | JP | Passive | 4/43/95 (3) | 0/0/0 (0) | -77/-1.5/28 (5) | -29/7/48 (3) | -41/0/45 (3) |
+| Full | JP | Active | 10/28/60 (5) | 0/0/6 (0) | -56/-35.5/2 (3) | 8/49.5/81 (8) | -43/3.5/44 (5) |
+| Full | US | Passive | 25/60.5/87 (0) | -3/0/0 (0) | -46/-24/-9 (0) | -30/-1.5/15 (0) | -12/0/12 (0) |
+| Full | US | Active | 21/29.5/44 (10) | 0/0/0 (0) | 39/45/49 (10) | -3/0/6 (0) | -6/-3/3 (0) |
+
+- **Size** brought computer contact forward by 6.25–18.75 minutes (median 9.25). Computer arrivals rose from 8,756 to 13,127. The only objective finishes in 480 games were again US wins with Japan passive in full size controls, on 371 at 383.75, 2026 at 380.5 and 91 at 408.5.
+- **Forces** left all 40 demo records identical and changed full margins by −3 to +6 points without changing any outcome.
+- **Range** reduced computer arrivals to 5,765. Against the Japanese script in full games, Midway stayed open, US fuel losses fell to zero and the US computer won all ten.
+- **Policy** still produced ten full Japanese computer wins at 28/0 against the US script. The switch changes several decisions together, including reserve and scout assignment.
+- **Individual AA** increased target rolls across both sides from 848 to 1,390 and losses from 1,562 to 1,680. With the US passive in full games, 2026 now remains a Japanese win (25/0 → 20/0), while 1942 flips from 21/0 to 0/20. The change is sensitive to the order of later draws.
+
+All 80 candidate games reached their time limit. Three ended in draws, including 91 at 16/20 with the US script. The ten seeds were selected for diagnosis. Replays, reference games and independent repeats do not add independent observations.
+
+### Reproduce the repeat
+
+Use Node 24.24.0, Git with historical objects, tar and PowerShell 7.4 or newer. From Core at the rerun commit, use sibling Library at the pinned revision and Coordination containing this report. The verifier checks the LF digests and complete keys of both CSVs. The optional switches can run separately. The following commands run serially.
+
+```powershell
+$env:LIBRARY_DIR = (Resolve-Path ../Library).Path
+$env:COORDINATION_DIR = (Resolve-Path ../Coordination).Path
+$check = "../Coordination/Scenarios/Midway-v07-26-followup.cjs"
+$lab = (New-Item -ItemType Directory (Join-Path ([IO.Path]::GetTempPath()) ("balance-repeat-" + [guid]::NewGuid()))).FullName
+node --test --test-concurrency=1 tests/midway-v07-balance.cjs tests/midway-v07-identification.cjs tests/midway-v07-ai.test.cjs tests/midway-v07-antiaircraft.test.cjs
+if ($LASTEXITCODE) { throw "Focused controls failed" }
+$files = foreach ($factor in 'candidate','size','forces','range','policy','individual') {
+  node scripts/midway-edition-sample.cjs $factor > "$lab/$factor.jsonl"
+  if ($LASTEXITCODE) { throw "Failed $factor" }
+  "$lab/$factor.jsonl"
+}
+node scripts/midway-balance-report.cjs @files > "$lab/followup.csv"
+if ($LASTEXITCODE) { throw "Incomplete sample" }
+if ((Get-FileHash "$lab/followup.csv").Hash -ne 'cc177a0289e2f2d16bc830c1dfdc83e34fb0891b61151b06bad3bba5e726bac3') { throw "Different CSV" }
+$archive = (New-Item -ItemType Directory "$lab/after-aa").FullName
+git -c core.autocrlf=false archive --output="$lab/after-aa.tar" 93c9e6caba5388c78e5ee35731db774d19a330af engine server scripts
+if ($LASTEXITCODE) { throw "Missing intermediate revision" }
+tar -xf "$lab/after-aa.tar" -C $archive
+if ($LASTEXITCODE) { throw "Cannot extract intermediate revision" }
+node $check --html --intermediate $archive
+if ($LASTEXITCODE) { throw "Reference comparison failed" }
+node $check --recovery
+if ($LASTEXITCODE) { throw "Recovery comparison failed" }
+```
+
+The 38 focused tests passed without skips. The six JSONL files matched the independent central run byte for byte. Their concatenated SHA-256 in the order above is `a7c19636ae17f512e6b19fcfe10401a469968a5f1af08c777c02b60e43b9ce89` with LF. The independent CSV matched the digest in the command. Reducing the archived #211 inputs again reproduced the [original hash](#verification-and-reproduction). Member counts and losses reconciled to both sides' arrival and target AA totals for all 480 games.
+
+**Recovery is a separate control.** The [same-rules comparison](../Core/Midway-v07-24-persistence.md#central-verification) passed all 240 binary restores and next-draw probes against uninterrupted 6/5 on the new revision. All 20 completed recordings validated with 421 frames each. No restored room was involved in the HTML differences.
+
+### Human play record
+
+**Pending.** No subsequent workspace report reviewed here documented human play of these outliers. The [human observations](#human-observations-still-needed) remain open for [M07-28](Midway-v07-28-acceptance.md). Use one entry per decision and seat. Keep private recordings outside the repository. Record the information visible before an order separately from what the replay later reveals.
+
+| Build, mode, seed or anonymous session ID | Seat and minute | Visible contacts, reserve and return options | Order and expected effect | Observed event, replay time and JP/US score | Player explanation and unresolved question |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+Prioritize the release and interception sequences on 7, 42 and 1942, the diversion decision on 1642 and 42, and the changed Midway outcomes on 627 and 2026. Compare reserve choices with the scripted mass strike. Include the five-point win on 371 and the four-point draw on 91 when reviewing score interpretation. Keep any later tuning decision separate.
