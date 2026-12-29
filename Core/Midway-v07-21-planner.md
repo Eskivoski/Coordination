@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #23](https://github.com/Eskivoski/Coordination/issues/23) |
+| Status | Complete · integrated and verified · [issue #23](https://github.com/Eskivoski/Coordination/issues/23) |
 | Work area | Core · E |
 | Scope | Core · board planning, status and urgent decisions |
 | Requires | [12](../Core/Midway-v07-12-coordination.md) · [20](../Core/Midway-v07-20-orders.md) |
@@ -99,4 +99,10 @@ Use the [M07-20 compatibility and export commands](Midway-v07-20-orders.md#repro
 
 ### Limits
 
-The disposable 6/5 service injects the M07-12 context, deterministic clock intervals and a nearby Japanese carrier for US observation. The runway case damages two runways at setup. Room actions, public forecasts, simulation ticks, presence and receipt handling use the service implementation. The installed HTTPS cases exercise E01 and archived rooms separately. E02 5/4 is a historical comparison only. Chrome covered a 390 px viewport. No physical device, real human match, public media distribution, activation or deployment. Central integration and final acceptance remain separate.
+The disposable 6/5 service injects the M07-12 context, deterministic clock intervals and a nearby Japanese carrier for US observation. The runway case damages two runways at setup. Room actions, public forecasts, simulation ticks, presence and receipt handling use the service implementation. The installed HTTPS cases exercise E01 and archived rooms separately. E02 5/4 is a historical comparison only. Chrome covered a 390 px viewport. No physical device, real human match, public media distribution, activation or deployment. Human acceptance remains pending.
+
+### Central verification
+
+[Core #208](https://github.com/Eskivoski/Core/pull/208) at [`69699799`](https://github.com/Eskivoski/Core/commit/69699799d0ae2a6329bede1a7122bb28e39ed95f) and [Coordination #72](https://github.com/Eskivoski/Coordination/pull/72) at [`9657e767`](https://github.com/Eskivoski/Coordination/commit/9657e7675539b9feb15f83831b22741140c17e21) are on main. Central review tested the submitted tree with Core #206 and #207 already included. The ten Chrome cases on loopback HTTP and four editor checks passed, as did 25 rules and recovery cases against the single-scenario Library export. The board passed 28 cases and four protocol checks. The installed HTTPS suite passed 13 cases and packaging passed seven. The full Midway pattern passed 258/258 with no skips. These suites overlap. The merge reproduced all 664 source and 143 runtime files. The runtime file hashes still match #206. No catalog change or deployment.
+
+The stored PvP choice resolved an unanswered decision exactly once within the grace period. A longer absence still requires both players to resume the room. [Persistence](Midway-v07-24-persistence.md) will compare those states across save and recovery.
