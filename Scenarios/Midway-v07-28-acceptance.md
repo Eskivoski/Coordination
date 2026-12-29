@@ -23,6 +23,8 @@ Carry the [balance outliers](Midway-v07-26-balance.md#human-observations-still-n
 
 Repeat the [interface checks](../Core/Midway-v07-25-quality.md#central-verification) with a physical keyboard, a touch device and a screen reader. Record the device, browser, assistive technology, focus order and actual announcements separately from emulation. Include guest entry at 390 px and the three-group planner.
 
+Inspect the [return orders after combat](../Core/Midway-v07-14-ai.md#central-verification-after-board-retirement) for `kaga-kate-1` with the US passive on 13 at 284.25 and 1642 at 380.25. Compare the order shown to the player with the actual movement of the returning element and the replay. Record whether the difference changes a decision.
+
 ## Acceptance criteria
 
 - [ ] Record SHAs, commands, actual pass/fail/skip counts, screenshots, differences, final perspectives and remaining risks.
