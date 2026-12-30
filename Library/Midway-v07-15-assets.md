@@ -11,6 +11,10 @@
 | Unlocks | [16](../Core/Midway-v07-16-shell.md) |
 | Related work | [Library #46](https://github.com/Eskivoski/Library/pull/46) · [Core #179](https://github.com/Eskivoski/Core/pull/179) · [Core #171](https://github.com/Eskivoski/Core/pull/171) |
 
+## Production use
+
+On 2026-12-30 the project owner confirmed that the aircraft portraits are original artwork and that Eskivoski owns the website material. This confirmation covers the v.07 portraits, flags, silhouettes, atoll drawings and radar alarm for the [Midway production release](../Core/Midway-v07-29-release.md). The inventory below describes what could be established from the HTML alone. The owner supplied the missing confirmation separately. No third-party redistribution license is inferred.
+
 ## Goal
 
 Provide the actual v.07 visual and audio resources without importing its monolith.
@@ -52,7 +56,7 @@ The supplied [v.07 Git blob](https://github.com/Eskivoski/Coordination/blob/427a
 | Detection alarm | v.07 `createAlarmBuffer`, lines 5036–5047. The mono sample is signed 16-bit little-endian PCM at 44,100 Hz, SHA-256 `7df42fc1812d6568dc81c7de1945cc4900bf22caa22520220c352ba3a0342286`. The WAV has both consecutive copies from prototype playback, 86,436 frames or about 1.960 seconds. | The prototype labels it sample 02, “Eco de radar”. It supplies no creator, recording source or license. Rights are unverified. |
 | Palette | Approved [v.08 HTML and palette record](../Scenarios/Midway-v08-palette.md). Runtime tokens come from the v.08 chart, counters, guide, interface and atoll. | The project approved the palette for Midway. That approval does not establish rights for the embedded media. |
 
-The source establishes the bytes supplied for project review. Confirm the media and traced-art rights before enabling the route in a public environment or distributing the package. Library #46 and Core #179 establish the current palette integration. Core #171 is a stacked 5/4 draft with a synthesized two-tone alert and its own UI changes. The extracted PCM and geometry come from the supplied v.07, and the dormant 6/5 candidate remains outside the active scenario manifest.
+The source establishes the bytes supplied for project review. See [Production use](#production-use) for the subsequent ownership confirmation. Library #46 and Core #179 establish the current palette integration. Core #171 is a stacked 5/4 draft with a synthesized two-tone alert and its own UI changes. The extracted PCM and geometry come from the supplied v.07, and the dormant 6/5 candidate remains outside the active scenario manifest.
 
 ### Delivery contract
 
