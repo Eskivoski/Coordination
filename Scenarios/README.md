@@ -14,6 +14,10 @@ Record the affected version, steps to reproduce, expected and actual behavior, a
 
 Record the goal, acceptance criteria, status, and links to related issues or pull requests.
 
+### Battle over Britain v.20–v.24
+
+[Changes and browser verification](BoB-v20-v24.md)
+
 ### Battle over Britain Dec 28 v.19
 
 [Luftwaffe changes and simulation results](Battle-over-Britain-Dec-28-v19.md)
