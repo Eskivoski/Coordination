@@ -454,6 +454,23 @@ Across all six configurations 81 score pairs and 14 outcomes changed between the
 
 [Issue #28](https://github.com/Eskivoski/Coordination/issues/28#issuecomment-8199248543) remains open. Repeat affected controls after any correction and record human decisions separately.
 
+### Combined return checks
+
+The following changes were merged in order on Core `a85ad47c`. Central review verified each pair of parents and the resulting Git tree. Inputs were Library `756fb425`, Website `cdb67e4d` and Coordination `fb7ec1fb`.
+
+| Change | Reviewed head | Merge | Tree |
+| --- | --- | --- | --- |
+| [Core #216](https://github.com/Eskivoski/Core/pull/216) | `bdeeb8967ec5` | [`d7caabf6`](https://github.com/Eskivoski/Core/commit/d7caabf6fda1e17ef2732128c9efb0d3516a9e42) | `231175c929cd` |
+| [Core #218](https://github.com/Eskivoski/Core/pull/218) | `506e63802959` | [`338fdbc7`](https://github.com/Eskivoski/Core/commit/338fdbc7d3c4b3afa090fe98c7f8487a49973fc1) | `409ded4f5a1e` |
+| [Core #217](https://github.com/Eskivoski/Core/pull/217) | `24c5ead56c78` | [`fd045a89`](https://github.com/Eskivoski/Core/commit/fd045a89ae210d400c6810861d49eff388742042) | `01d10fbe766e` |
+| [Core #219](https://github.com/Eskivoski/Core/pull/219) | `f7eed6dc90c4` | [`fac02cbf`](https://github.com/Eskivoski/Core/commit/fac02cbf4ffcc5717b6ea09d02be6590e1eac5d6) | `8e660f22967e` |
+
+The final combination passed 132 engine, persistence and replay checks, four board protocol checks, five card checks, eight order checks, two board retirement checks and three asset checks. No tests were skipped. Use the pinned Library bytes without checkout line conversion for SVG validation, a Git checkout for card fixtures and the isolated Midway scenario for order tests. After integration all 654 source and 170 runtime file hashes matched the tested exports.
+
+Twenty full passive games matched the HTML on scores, winners, combat counts and closure. Random state, aircraft counts, HP, installations and closure time agreed over 33,600 paired steps. All 240 restores and next-draw probes matched continuous play, with 421 frames per replay. Seed 7 now reports one VB-3 diversion at 394.25. Both Kaga return intervals retained the original mission and target. The remaining order differences occurred on Japan-passive 1642, 13, 2026 and 627 while Core aircraft were still returning and the HTML groups were already in service or ready. Keep the [home assignment rule](../Core/Midway-v07-10-decks.md) visible during player review.
+
+**Separate ordering check.** On a disposable copy of seed 13 with Japan passive, make Kaga a viable replacement at 340.25. Reversing the insertion order of flights and bases changed the order of the Hornet and Yorktown IDs in the retarget audit and notifications. Aircraft states and random draws agreed. With no replacement the two traces matched. Track this finding under [#28](https://github.com/Eskivoski/Coordination/issues/28) separately from the human evidence.
+
 ### Human play record
 
 **Pending.** No subsequent workspace report reviewed here documented human play of these outliers. The [human observations](#human-observations-still-needed) remain open for [M07-28](Midway-v07-28-acceptance.md). Use one entry per decision and seat. Keep private recordings outside the repository. Record the information visible before an order separately from what the replay later reveals.
