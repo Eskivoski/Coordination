@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | In progress · [issue #28](https://github.com/Eskivoski/Coordination/issues/28) |
+| Status | Complete · technical review · [issue #28](https://github.com/Eskivoski/Coordination/issues/28) |
 | Work area | Scenarios · F |
 | Scope | Library · Midway scenario notes, Core · scripts/midway-edition-sample.cjs and acceptance fixtures |
 | Requires | [14](../Core/Midway-v07-14-ai.md) · [24](../Core/Midway-v07-24-persistence.md) |
@@ -27,7 +27,7 @@ Use [the recovery comparison](../Core/Midway-v07-24-persistence.md#central-verif
 
 - [x] Publish seed list, sample sizes, inputs, paired distributions and unresolved differences.
 - [x] Check victory by objectives, draw and time limit.
-- [ ] Explain the effect of each isolated change and review outliers with human games.
+- [x] Explain the measured effects of each isolated change and list the outliers for the production website review.
 - [x] Keep coefficient proposals separate from migration commits.
 
 ## Regression case from deck integration
@@ -228,7 +228,7 @@ These traces identify observable differences and their timing. Full simulation e
 
 ### Human observations still needed
 
-Keep the human part of the third criterion open for [combined acceptance](Midway-v07-28-acceptance.md). No human games or physical device observations were collected here.
+The [production website review #97](https://github.com/Eskivoski/Coordination/issues/97) owns the observations from human games after rollout. No human games or physical device observations were collected here.
 
 1. Repeat demo and full on both sides, then swap sides and host in two-seat games. Record actual fleet movement, search lanes, timing of carrier identification, raids held in reserve, interceptions, damage, closure, diversions, fuel and final perspectives. Keep the exact revisions and seed with each record.
 2. On 1642 and 42 inspect Yorktown's return choice and whether players can distinguish Midway availability from home-deck range. Watch for PBY losses after the field is destroyed. Contrast the scripted Japanese mass attack with a player keeping a carrier reserve.
@@ -246,7 +246,7 @@ Keep the human part of the third criterion open for [combined acceptance](Midway
 
 These local suites overlap. No skips. The source manifest SHA-256 was `da0560f58954833543e2fe6fc25e63248bcbc8508d44e2a46bb48f3c00a1f091` (675 files). The verified private runtime manifest was `78d7e2ba7803cd56f6c29a47eca433cc5d41409453df0b9aef0c799af464be52` (143 files). All 143 runtime file paths and digests matched the integrated M07-24 package. No catalog, save reader, UI, v.08 palette, media distribution or deployment change.
 
-Central review independently reproduced the eight balance checks, six JSONL files and 480-row CSV on these heads. The CSV SHA-256 is `f829ff0e0f9859234aa8f09ac3fd1936cb139449bee906e4c0e0062c1ab70cd6` with LF. The six JSONL files concatenated in the order below have SHA-256 `986d70059d1a071dc5907e69f87c013419b70c6e369ca519caba32d3fc8a6f35` with LF. This is a reproducibility check. Human review and issue closure remain pending.
+Central review independently reproduced the eight balance checks, six JSONL files and 480-row CSV on these heads. The CSV SHA-256 is `f829ff0e0f9859234aa8f09ac3fd1936cb139449bee906e4c0e0062c1ab70cd6` with LF. The six JSONL files concatenated in the order below have SHA-256 `986d70059d1a071dc5907e69f87c013419b70c6e369ca519caba32d3fc8a6f35` with LF. This is a reproducibility check. Human review moved to the production website on 2026-12-30.
 
 Use Node 24.24.0, Git with the archived objects, tar and PowerShell 7.4 or newer with native byte redirection. Start from Core with sibling Library and Coordination Git checkouts at the revisions above. Use the actual Git store for Library in the historical tests. Compare the CSV with Git bytes or normalize checkout CRLF to LF first.
 
@@ -296,7 +296,7 @@ For the remaining suites follow the [M07-20 environment and archive setup](../Co
 
 [Core #211](https://github.com/Eskivoski/Core/pull/211) at [`27027504`](https://github.com/Eskivoski/Core/commit/27027504ec900cc264de6d78a59c36063c5d4f36), [Library #56](https://github.com/Eskivoski/Library/pull/56) at [`756fb425`](https://github.com/Eskivoski/Library/commit/756fb4254fc48a981fe9a844769a2a8247d23631) and [Coordination #77](https://github.com/Eskivoski/Coordination/pull/77) at [`ac35fccc`](https://github.com/Eskivoski/Coordination/commit/ac35fccc3d0923904c437e3504aa85fc1ea54a21) are on main. The independently generated CSV matched the Git blob exactly. Separate checks reproduced the 80 baseline score pairs, all 16 outcome and engagement rows, and each side’s arrival and loss totals from individual wave members across all 480 games. The reducer rejected a missing shard and a duplicated shard. All eight balance checks and seven packaging checks passed. The integrated package reproduced 675 source files and 143 runtime files. All runtime hashes matched M07-24.
 
-The [human review](#human-observations-still-needed) is still open. Neither a script nor another run with the same seeds can verify how players interpret the contacts and return choices. Retain the current sample as the baseline if combat behavior changes.
+The [human review](#human-observations-still-needed) will take place on the production website. Neither a script nor another run with the same seeds can verify how players interpret the contacts and return choices. Retain the current sample as the baseline if combat behavior changes.
 
 ## Repeat after Core #213 and #212
 
@@ -452,7 +452,7 @@ Across all six configurations 81 score pairs and 14 outcomes changed between the
 | Japan 1642 and 2026 | The timing of Tone's sinking changed the approach by Hornet SBDs. On 1642, 26 aircraft became ready half a minute early. | Check the movement order separately from [wave AA eligibility](../Core/Midway-v07-13-antiaircraft.md). |
 | US 13 and 1642 | The first Kaga Kate group was already returning. Withdrawing the remaining attackers changed its order and the scope of a subsequent escort in Core. | Compare the [withdrawal preview](../Core/Midway-v07-20-orders.md), escort scope and [replay status](../Core/Midway-v07-24-persistence.md) at 284–285 and 380–381. Preserve each seat's visibility. |
 
-[Issue #28](https://github.com/Eskivoski/Coordination/issues/28#issuecomment-8199248543) remains open. Repeat affected controls after any correction and record human decisions separately.
+[Issue #28](https://github.com/Eskivoski/Coordination/issues/28#issuecomment-8199248543) records the earlier review. Repeat affected controls after any correction and record human decisions separately.
 
 ### Combined return checks
 
@@ -481,9 +481,9 @@ The [passive and recovery probe](Midway-v07-26-returns.md#reproduce-the-sample-a
 
 ### Human play record
 
-[Central comparison](Midway-v07-28-technical.md#six-passive-games) · [Return cards and browser review](Midway-v07-28-acceptance.md#central-review-of-the-integrated-build) · [Package verification](../Core/Midway-v07-29-release.md#central-verification-after-the-report-fix). All ten seed choices are available for private observation in demo and full with either side. Automated play does not count toward this criterion.
+[Central comparison](Midway-v07-28-technical.md#six-passive-games) · [Return cards and browser review](Midway-v07-28-acceptance.md#central-review-of-the-integrated-build) · [Package verification](../Core/Midway-v07-29-release.md#central-verification-after-the-report-fix). All ten seed choices are available for private observation in demo and full with either side. Automated play does not establish player acceptance.
 
-**Pending.** No subsequent workspace report reviewed here documented human play of these outliers. The [human observations](#human-observations-still-needed) remain open for [M07-28](Midway-v07-28-acceptance.md). Use one entry per decision and seat. Keep private recordings outside the repository. Record the information visible before an order separately from what the replay later reveals.
+**Deferred to the production website.** The project owner moved these observations to #97 on 2026-12-30. Record the served scenario and rules versions with each entry. If seeds are unavailable, describe the observed situation. Keep 6/5-only questions open until that edition is actually available. Use one entry per decision and seat. Keep private recordings outside the repository. Record the information visible before an order separately from what the replay later reveals.
 
 | Build, mode, seed or anonymous session ID | Seat and minute | Visible contacts, reserve and return options | Order and expected effect | Observed event, replay time and JP/US score | Player explanation and unresolved question |
 | --- | --- | --- | --- | --- | --- |

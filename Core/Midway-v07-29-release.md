@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Integrated rehearsal verified · awaiting [#30](https://github.com/Eskivoski/Coordination/issues/30) and rights confirmation |
+| Status | Integrated rehearsal verified · compatible service and media permissions pending |
 | Work area | Core · H |
 | Scope | Core · scripts/{pilot-release,midway-release,midway-install}.cjs and deployment records |
 | Requires | [28](../Scenarios/Midway-v07-28-acceptance.md) |
@@ -34,7 +34,7 @@ Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-hando
 
 ## Central verification after the report fix
 
-The integrated rehearsal passed for the pinned E01 4/3 package below. **Keep promotion on hold.** The offline 6/5 preview has no installed reader. Player acceptance, public reuse permission and a separate deployment decision remain outstanding.
+The integrated rehearsal passed for the pinned E01 4/3 package below. **Keep promotion on hold.** The offline 6/5 preview has no installed reader. The [technical review](../Scenarios/Midway-v07-28-acceptance.md) is complete. Confirm the compatible service path, public reuse permission and a separate deployment decision before activation. Player checks move to the [production website review #97](https://github.com/Eskivoski/Coordination/issues/97) after rollout.
 
 | Input | Commit | Tree |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ For the integrated run, follow the [rehearsal recipe](Midway-v07-29-rehearsal.md
 
 [Issue #31](https://github.com/Eskivoski/Coordination/issues/31) · [Core #224](https://github.com/Eskivoski/Core/pull/224) at [`00558161f94341963d4bec385fdd1d11e8caa869`](https://github.com/Eskivoski/Core/commit/00558161f94341963d4bec385fdd1d11e8caa869) · [Commands and test counts](Midway-v07-29-rehearsal.md)
 
-**Hold promotion.** The installed package creates **E01, scenario 4 / rules 3**, using the v.07 board. **Scenario 6 / rules 5** ran only in a local test process with the full source Library. There is no 6/5 installed reader, writer or release channel. The independent blockers are [combined acceptance #30](https://github.com/Eskivoski/Coordination/issues/30), [reuse permission](../Library/Midway-v07-15-assets.md#provenance-and-reuse), and a separate deployment decision.
+**Hold promotion.** The installed package creates **E01, scenario 4 / rules 3**, using the v.07 board. **Scenario 6 / rules 5** ran only in a local test process with the full source Library. There is no 6/5 installed reader, writer or release channel. The remaining requirements are a compatible service for retained rooms, [reuse permission](../Library/Midway-v07-15-assets.md#provenance-and-reuse), and a separate deployment decision.
 
 ### Verified inputs and artifacts
 
@@ -116,10 +116,12 @@ Inventory the full scenario, ruleset, definition schema and SHA-256, save/histor
 
 ### Activation and abort procedure
 
-1. **Keep admissions closed** until the combined review, rights and separate deployment decision are recorded. The archive contains the restricted artwork and sound even with the media route off. The switch for private loopback tests cannot enable a public board. Require a reviewed, authorized public asset path and a new verification of the final integrated inputs.
+1. **Keep admissions closed** until compatible routing, reuse permission and a separate deployment decision are recorded. The archive contains the restricted artwork and sound even with the media route off. The switch for private loopback tests cannot enable a public board. Require a reviewed, authorized public asset path and a new verification of the final integrated inputs.
 2. **Prepare the rollback path first.** Retain each matching Website, Core, Library, tool revision, release record and private configuration. Inventory the actual proxy routes, updater, restart policy, users, permissions and stores. Freeze new sessions and commands, pause clocks, drain requests, stop all writers and confirm exit. Make a protected consistent checkpoint including room files, journals, WAL/SHM, SQLite, grants, revocations and key recovery material outside every web root and package. Hash it and test restoration on an independent copy. Reconcile pending writes before any opening.
 3. **Stage an independent installation.** Repeat the two exports and [L06 verification](https://github.com/Eskivoski/Core/blob/00558161f94341963d4bec385fdd1d11e8caa869/docs/l06-midway-install.md) in new directories using the externally approved digests. Serve only the matching Website and route `/play/midway` to the validated service. Keep the application read-only. Assign one writer per private store and deny all old binaries access to later stores. Keep incompatible cohorts isolated behind their verified compatible service. Block cutover if an existing room cannot be routed and reauthenticated safely.
 4. **Before opening**, verify actual served bytes and configuration, saved identities and time, grants, guest ownership, invitation quotas, consent, notes, both replay perspectives, privacy, restart and new saves. Check old and new links under the intended origin. Switch the matched site and service together only after the authorized checks pass. Monitor recovery errors, asset mismatches and unexpected writes.
 5. **Abort on any discrepancy.** Stop admissions and the writer, isolate partial installs, capture another consistent checkpoint and protect both generations. With zero intervening writes proven, restore the verified original pair and matching state on a new path. With progress, exercise the prior package only on a clone of the latest stopped data. If a reader, chart, consent, replay, account or entitlement check fails, keep traffic closed and recover forward on the last fully compatible installation. Never replace newer data with the earlier backup. Reverify before reopening. Roll back whole packages, never a renderer flag.
+
+After authorized web activation, record the served build and edition in the [production website review #97](https://github.com/Eskivoski/Coordination/issues/97). Keep 6/5 observations distinct from E01. Apply the abort procedure if a blocking regression appears.
 
 No live inventory, real user sessions, public distribution, external service change or human approval formed part of this exercise. Central review owns the final pins, acceptance and closure.
