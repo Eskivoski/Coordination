@@ -2,7 +2,7 @@
 
 [Combined review](Midway-v07-28-acceptance.md) · [Issue #30](https://github.com/Eskivoski/Coordination/issues/30) · [Comparison program](Midway-v07-28-compare.cjs) · [Player record](Midway-v07-26-balance.md#human-play-record)
 
-**Scope.** The installed scenario still selects E01 4/3. The 6/5 engine runs in a private preview. No player participated in these measurements. Keep acceptance open for the two-player review, separate networks, physical input and player observations.
+**Scope.** The installed scenario still selects E01 4/3. The 6/5 engine runs in a private preview. No player participated in these measurements. The [production website review #97](https://github.com/Eskivoski/Coordination/issues/97) covers the two-player review, separate networks, physical input and player observations.
 
 ## Inputs
 

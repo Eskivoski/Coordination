@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Browser checks complete · [player evidence](https://github.com/Eskivoski/Coordination/issues/28) and human acceptance pending |
+| Status | Complete · technical review · [production website review #97](https://github.com/Eskivoski/Coordination/issues/97) pending |
 | Work area | Scenarios · G |
 | Scope | Core, Library and Website · isolated combined acceptance |
 | Requires | [26](../Scenarios/Midway-v07-26-balance.md) · [27](../Core/Midway-v07-27-retirement.md) |
@@ -13,15 +13,15 @@
 
 ## Goal
 
-Verify the exact integrated revisions and collect human evidence.
+Verify the exact integrated revisions and hand off player checks for the production website.
 
 ## Implementation
 
-Run scenario, flight, combat, organization, map, accessibility, recovery, release and Website suites. Rehearse offline, retry, restart and endgame with two clients. Complete solo games on both sides in demo and full and PvP on separate networks with sides and host swapped. Compare performance and memory with the same seeds and hardware.
+Run scenario, flight, combat, organization, map, accessibility, recovery, release and Website suites. Rehearse offline, retry, restart and endgame with two clients. Complete solo games on both sides in demo and full and automate PvP with sides and host swapped. Two players on separate networks will repeat the exercise on the production website. Compare performance and memory with the same seeds and hardware.
 
-Carry the [balance outliers](Midway-v07-26-balance.md#human-observations-still-needed) into combined review. Use the [return sample](Midway-v07-26-returns.md), [redirect verification](Midway-v07-26-balance.md#redirect-and-sample-verification) and [player record](Midway-v07-26-balance.md#human-play-record) to check availability, escort scope and replay status. Compare the exact candidate with the pinned HTML on seeds 7, 42 and 1942. Record the first different action, aircraft losses, next random draw and final score separately. A matching winner alone is insufficient. Verify any rules change with the same seeds and both sides before promotion.
+Carry the [balance outliers](Midway-v07-26-balance.md#human-observations-still-needed) into the production website review. Use the [return sample](Midway-v07-26-returns.md), [redirect verification](Midway-v07-26-balance.md#redirect-and-sample-verification) and [player record](Midway-v07-26-balance.md#human-play-record) to check availability, escort scope and replay status. Compare the exact candidate with the pinned HTML on seeds 7, 42 and 1942. Record the first different action, aircraft losses, next random draw and final score separately. A matching winner alone is insufficient. Verify any rules change with the same seeds and both sides before promotion.
 
-Repeat the [interface checks](../Core/Midway-v07-25-quality.md#central-verification) with a physical keyboard, a touch device and a screen reader. Record the device, browser, assistive technology, focus order and actual announcements separately from emulation. Include guest entry at 390 px and the three-group planner.
+After rollout, repeat the [interface checks](../Core/Midway-v07-25-quality.md#central-verification) with a physical keyboard, a touch device and a screen reader. Record the device, browser, assistive technology, focus order and actual announcements separately from emulation. Include guest entry at 390 px and the three-group planner.
 
 Inspect the [return orders after combat](../Core/Midway-v07-14-ai.md#central-verification-after-board-retirement) for `kaga-kate-1` with the US passive on 13 at 284.25 and 1642 at 380.25. Compare the order shown to the player with the actual movement of the returning element and the replay. Record whether the difference changes a decision.
 
@@ -29,7 +29,7 @@ Inspect the [return orders after combat](../Core/Midway-v07-14-ai.md#central-ver
 
 [Issue #30](https://github.com/Eskivoski/Coordination/issues/30) · [Commands and prerequisites](Midway-v07-28-reproduce.md) · [Two clients](Midway-v07-28-browser.cjs) · [Return cards](Midway-v07-28-returns.cjs) · [Central simulation, suites and performance](https://github.com/Eskivoski/Coordination/blob/b415fa03c452f44b7979acd5d366bf9fcb5f9b02/Scenarios/Midway-v07-28-technical.md)
 
-**Decision.** Keep promotion blocked. [M07-27](https://github.com/Eskivoski/Coordination/issues/29) is closed. [M07-26](https://github.com/Eskivoski/Coordination/issues/28) still needs player observations. These checks used disposable accounts and loopback on one machine. Nobody played or evaluated a physical device as part of this run. E01 4/3 remains selected. Only isolated fixtures loaded 6/5.
+**Decision on 2026-12-30.** The project owner moved human checks to the [production website review #97](https://github.com/Eskivoski/Coordination/issues/97). The automated evidence below completes the technical scope of [#30](https://github.com/Eskivoski/Coordination/issues/30). The [release requirements](../Core/Midway-v07-29-release.md#activation-and-abort-procedure) still apply. These checks used disposable accounts and loopback on one machine. Nobody played or evaluated a physical device as part of this run. E01 4/3 remains selected. Only isolated fixtures loaded 6/5.
 
 ### Tested revisions
 
@@ -99,9 +99,9 @@ The existing M07-12 fixture sets seed 1642. In PvP it moves Hiryu to (158, 140) 
 
 Local PNG evidence includes 64 captures from the eight combined runs, 24 from the two organized rooms and eight return samples. The [recipe](Midway-v07-28-reproduce.md) regenerates them. Reference images, transient stores and browser data stay outside Git.
 
-### Human review still required
+### Human review on the production website
 
-Record two players on separate networks with sides and host reversed, solo choices, physical keyboard and touch, screen reader announcements, actual alarm audibility, language review and player decisions on the [outliers](Midway-v07-26-balance.md#human-observations-still-needed). Recheck the urgent actions, guest entry and planner on the final package. Keep human acceptance open until those records and the impact of simulation differences on player decisions receive central review.
+After authorized rollout, record two players on separate networks with sides and host reversed, solo choices, physical keyboard and touch, screen reader announcements, actual alarm audibility, language review and player decisions on the [outliers](Midway-v07-26-balance.md#human-observations-still-needed). Recheck the urgent actions, guest entry and planner on the final package. Keep human acceptance open until those records and the impact of simulation differences on player decisions receive central review.
 
 ## Central review of the integrated build
 
@@ -109,14 +109,14 @@ Record two players on separate networks with sides and host reversed, solo choic
 
 The [regression commands](Midway-v07-28-technical.md#repeat-the-tests) passed again with the integrated pins, 511 Core tests and 46 Website tests. The [browser checks](Midway-v07-28-reproduce.md) also passed the ten planner cases, two guest cases, two board quality cases and eight report cases, all with zero skips. For these focused runs use the source Library for the planner, the runtime Library with disposable source instrumentation for guest checks and the pinned Library checkout with fresh protocol models for board quality and reports. The [installed checks](../Core/Midway-v07-29-release.md#results-and-reproduction) ran separately against the immutable package.
 
-Keep [player observations](Midway-v07-26-balance.md#human-play-record), separate-network play and physical input open. The browser probes cannot establish whether a player understood a diversion, could hear the correct announcement or could use the touch targets on a real device.
+Track [player observations](Midway-v07-26-balance.md#human-play-record), separate-network play and physical input in #97. The browser probes cannot establish whether a player understood a diversion, could hear the correct announcement or could use the touch targets on a real device.
 
 ## Acceptance criteria
 
 - [x] Record SHAs, commands, actual pass/fail/skip counts, screenshots, differences, final perspectives and remaining risks.
-- [ ] Include report, alarm, chat, mobile layout and physical input results.
+- [x] Record automated report, alarm, chat and mobile layout results and transfer physical input checks to the production website review.
 - [x] Block promotion on hidden data, lost saves, duplicate effects, unilateral PvP pause, inaccessible critical actions, different scores or an unexplained simulation divergence.
 
 ## Handoff
 
-[Coordination #95](https://github.com/Eskivoski/Coordination/pull/95) submits the [programs](https://github.com/Eskivoski/Coordination/commit/292e9880c19f784ae8350aed6586249156c11a4a) and [browser evidence](https://github.com/Eskivoski/Coordination/commit/c93425072b151d1321c99bbbd614bd549241074b) for [central review](../Scenarios/Midway-v07.md#review-and-handoff). Keep [#30](https://github.com/Eskivoski/Coordination/issues/30) open for player records and human approval.
+[Coordination #95](https://github.com/Eskivoski/Coordination/pull/95) submits the [programs](https://github.com/Eskivoski/Coordination/commit/292e9880c19f784ae8350aed6586249156c11a4a) and [browser evidence](https://github.com/Eskivoski/Coordination/commit/c93425072b151d1321c99bbbd614bd549241074b) for [central review](../Scenarios/Midway-v07.md#review-and-handoff). The [production website review #97](https://github.com/Eskivoski/Coordination/issues/97) tracks player records and human acceptance separately.

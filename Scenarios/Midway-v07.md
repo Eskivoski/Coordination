@@ -2,6 +2,12 @@
 
 **In progress** · [Migration tracker](https://github.com/Eskivoski/Coordination/issues/2) · [Engineering audit and evidence](Midway-v07-audit.md) · [Reference HTML](../Midway%20Dec%2027%20v.07.html) · [Approved color palette](Midway-v08-palette.md)
 
+## Player validation on the production website
+
+On 2026-12-30 the project owner moved human validation to the production website. M07-26 and M07-28 close on the recorded technical evidence. The [production website review #97](https://github.com/Eskivoski/Coordination/issues/97) tracks real player decisions, independent networks, physical input and accessibility after an authorized rollout. No human acceptance has been recorded.
+
+[M07-29](../Core/Midway-v07-29-release.md) still requires a compatible service for retained rooms. Public use of the bundled media and production activation require separate decisions. The rehearsed package serves E01 4/3 with the v.07 board. A production visit to that edition cannot validate the offline 6/5 simulation.
+
 ## Start here
 
 Use v.07 for the entire in-game experience. Remove the former Midway interface and its later presentation changes. Preserve server authority, existing rooms and other scenarios. The audit identifies which Edition 2 draft changes can be reused. No implementation PR is approved by this plan.
