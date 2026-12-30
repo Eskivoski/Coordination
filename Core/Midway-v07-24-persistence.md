@@ -127,3 +127,7 @@ The viewer needs the private page and assets loaded before offline review. Chart
 For the additional recovery comparison, repeat the seven seeds above plus 2026, 627 and 91 with both passive sides. Add 0.25 and 6.25 to the ten checkpoint times. All 240 restored states and next draws matched uninterrupted play. The 20 completed recordings validated. In offline Chrome the standalone file opened with 1,681 frames. Inspect indices 0, 24, 25, 26, 259, 617, 1200, 1679 and 1680 in all three views after loading the viewer and going offline. No network request was attempted.
 
 The first installed HTTPS run passed 12/13. The guest code field stayed hidden twice during entry to the chat test, including one isolated run. The same test passed on the parent, four traced reruns and the unmodified candidate. The full HTTPS rerun passed 13/13. The [entry follow-up](Midway-v07-25-quality.md#invited-player-entry) tracks the unresolved cause.
+
+### Return follow-up
+
+[Core #216](https://github.com/Eskivoski/Core/pull/216) at [`d7caabf6`](https://github.com/Eskivoski/Core/commit/d7caabf6fda1e17ef2732128c9efb0d3516a9e42) passed the [combined return checks](../Scenarios/Midway-v07-26-balance.md#combined-return-checks). New 6/5 replay samples carry an optional return flag. The roster distinguishes a returning flight from a continuing attack and uses a neutral airborne label for mixed or unmarked phases. Older files remain readable. Kaga Kate 1 showed the return leg in Japanese and full replay views without appearing as an owned unit in the US view.

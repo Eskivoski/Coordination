@@ -128,3 +128,7 @@ node --test --test-concurrency=2 tests/midway-board-protocol.test.cjs tests/midw
 if ($LASTEXITCODE) { throw 'Flight or board protocol checks failed' }
 node --test tests/midway-v07-board.cjs
 ```
+
+### Return follow-up
+
+[Core #217](https://github.com/Eskivoski/Core/pull/217) at [`fd045a89`](https://github.com/Eskivoski/Core/commit/fd045a89ae210d400c6810861d49eff388742042) passed the [combined return checks](../Scenarios/Midway-v07-26-balance.md#combined-return-checks). A diverted, armed wave waiting after target loss can use the launch field for its reserve if that field is compatible, available and has capacity. On seed 7 with Japan passive, Yorktown SBD 2 now waits through 396 and returns at 396.25. An automatic diversion still preserves the assigned carrier.
