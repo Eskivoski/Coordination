@@ -1,5 +1,7 @@
 # Battle over Britain Dec 28 v.11
 
+[Library pull request #60](https://github.com/Eskivoski/Library/pull/60)
+
 ## Changes and browser verification
 
 All five checks passed in controlled scenarios in Microsoft Edge. The checks exercised the interface and its behavior for the conditions below.
