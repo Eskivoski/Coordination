@@ -4,11 +4,11 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Integrated rehearsal verified · compatible service and media permissions pending |
+| Status | Production authorized · 6/5 integration and retained-room checks in progress |
 | Work area | Core · H |
 | Scope | Core · scripts/{pilot-release,midway-release,midway-install}.cjs and deployment records |
 | Requires | [28](../Scenarios/Midway-v07-28-acceptance.md) |
-| Unlocks | Separate deployment decision |
+| Unlocks | Production activation after compatibility verification |
 | Related work | [Core #173](https://github.com/Eskivoski/Core/pull/173) · [Core #174](https://github.com/Eskivoski/Core/pull/174) |
 
 ## Goal
@@ -25,6 +25,12 @@ Rebuild from reviewed commits twice. Replace stale paired-package pins with veri
 - [x] Prove older binaries never overwrite newer saves.
 - [ ] If they cannot read them, retain a compatible service path before promotion.
 - [x] Record activation and abort steps for a separately authorized deployment.
+
+## Production decision
+
+On 2026-12-30 the owner authorized deployment of the full v.07 game and [confirmed ownership of the website media](../Library/Midway-v07-15-assets.md#production-use). Use scenario 6 / rules 5 for new rooms. Retain the original definition, history and access controls of every existing room. Verify both cohorts on the installed service and an isolated restore before switching traffic. Track player observations in [#97](https://github.com/Eskivoski/Coordination/issues/97) after activation.
+
+The reports below describe earlier rehearsals on E01. Their publication holds apply to those builds. Authorization does not establish that the new build was installed or that the production inventory passed.
 
 ## Handoff
 
