@@ -267,4 +267,8 @@ The 20 passive games matched the reference on final scores, winners and Midway c
 
 ### Return follow-up
 
-[Core #218](https://github.com/Eskivoski/Core/pull/218) at [`338fdbc7`](https://github.com/Eskivoski/Core/commit/338fdbc7d3c4b3afa090fe98c7f8487a49973fc1) passed the [combined return checks](../Scenarios/Midway-v07-26-balance.md#combined-return-checks). An ordinary wave recall leaves a spent group already returning eligible for wave escort. A plotted withdrawal can still include that group. Kaga Kate 1 retained its original attack order while returning on 13 and 1642. Check retarget report order separately when restoring a reordered flight dictionary.
+[Core #218](https://github.com/Eskivoski/Core/pull/218) at [`338fdbc7`](https://github.com/Eskivoski/Core/commit/338fdbc7d3c4b3afa090fe98c7f8487a49973fc1) passed the [combined return checks](../Scenarios/Midway-v07-26-balance.md#combined-return-checks). An ordinary wave recall leaves a spent group already returning eligible for wave escort. A plotted withdrawal can still include that group. Kaga Kate 1 retained its original attack order while returning on 13 and 1642. See the redirect check below.
+
+### Redirect verification
+
+[Core #220](https://github.com/Eskivoski/Core/pull/220) at [`04a118cb`](https://github.com/Eskivoski/Core/commit/04a118cbdca6793ae6da2f886d401df335c7565d) uses simulation order for the selected 6/5 wave, including the command receipt, audit IDs and AI reports. It leaves the stored flight dictionary intact. The manual check selects each of two members in turn, distinguishes deployment order from ID order and retains the old E01 behavior. The [combined evidence](../Scenarios/Midway-v07-26-balance.md#redirect-and-sample-verification) includes the private recovery case.

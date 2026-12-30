@@ -11,7 +11,7 @@
 | Unlocks | [28](../Scenarios/Midway-v07-28-acceptance.md) |
 | Related work | [Library #44](https://github.com/Eskivoski/Library/pull/44) · [Core #172](https://github.com/Eskivoski/Core/pull/172) |
 
-[Repeat after Core #213 and #212](#repeat-after-core-213-and-212) · [New sample](Midway-v07-26-followup.csv) · [Human play record](#human-play-record). The original handoff and its controls below document the earlier revisions.
+[Repeat after Core #213 and #212](#repeat-after-core-213-and-212) · [AA and interception sample](Midway-v07-26-followup.csv) · [Return sample](Midway-v07-26-returns.md) · [Human play record](#human-play-record). The original handoff and its controls below document the earlier revisions.
 
 ## Goal
 
@@ -469,7 +469,15 @@ The final combination passed 132 engine, persistence and replay checks, four boa
 
 Twenty full passive games matched the HTML on scores, winners, combat counts and closure. Random state, aircraft counts, HP, installations and closure time agreed over 33,600 paired steps. All 240 restores and next-draw probes matched continuous play, with 421 frames per replay. Seed 7 now reports one VB-3 diversion at 394.25. Both Kaga return intervals retained the original mission and target. The remaining order differences occurred on Japan-passive 1642, 13, 2026 and 627 while Core aircraft were still returning and the HTML groups were already in service or ready. Keep the [home assignment rule](../Core/Midway-v07-10-decks.md) visible during player review.
 
-**Separate ordering check.** On a disposable copy of seed 13 with Japan passive, make Kaga a viable replacement at 340.25. Reversing the insertion order of flights and bases changed the order of the Hornet and Yorktown IDs in the retarget audit and notifications. Aircraft states and random draws agreed. With no replacement the two traces matched. Track this finding under [#28](https://github.com/Eskivoski/Coordination/issues/28) separately from the human evidence.
+**Separate ordering check.** On a disposable copy of seed 13 with Japan passive, make Kaga a viable replacement at 340.25. Reversing the insertion order of flights and bases changed the order of the Hornet and Yorktown IDs in the retarget audit and notifications. Aircraft states and random draws agreed. With no replacement the two traces matched. The correction is verified below.
+
+### Redirect and sample verification
+
+[Core #220](https://github.com/Eskivoski/Core/pull/220) at [`04a118cb`](https://github.com/Eskivoski/Core/commit/04a118cbdca6793ae6da2f886d401df335c7565d) merged head `22e5a95a1a13` into `fac02cbf`. The [wave redirect test](https://github.com/Eskivoski/Core/blob/04a118cbdca6793ae6da2f886d401df335c7565d/tests/midway-v07-holding.test.cjs) places Kaga five NM west of the holding Hornet group at minute 340. At 340.25, reversing both dictionaries now preserves events, reports, audit IDs and the flight state. The same check passed without a live replacement and after recovery. Central review passed 97 tests without skips. The integrated tree `219f81f32c3e` matched the preview. All 654 source and 170 runtime hashes matched after integration.
+
+[Coordination #91](https://github.com/Eskivoski/Coordination/pull/91) at [`32da9355`](https://github.com/Eskivoski/Coordination/commit/32da9355206916fa72968903063e2e19307f1074) contains the [480-game report](Midway-v07-26-returns.md) and [per-seed CSV](Midway-v07-26-returns.csv) for **Core #219**. Central review independently regenerated all six batches and verified every byte of the CSV and 27 result rows. Compared with #215, the 80 candidate records were unchanged. Thirteen score pairs and four outcomes changed in the variants.
+
+The [passive and recovery probe](Midway-v07-26-returns.md#reproduce-the-sample-and-comparison) from that report also passed on **Core #220** for both seats. The 20 full games covered 33,600 paired steps, 240 restores and 20 completed recordings. The four documented differences in return and service status remain. The full 480-game sample is pinned to #219.
 
 ### Human play record
 
