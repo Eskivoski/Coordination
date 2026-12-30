@@ -30,6 +30,8 @@ Rebuild from reviewed commits twice. Replace stale paired-package pins with veri
 
 Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff). The checklist remains open for final acceptance.
 
+[Coordination #94](https://github.com/Eskivoski/Coordination/pull/94) records the [rehearsal evidence](https://github.com/Eskivoski/Coordination/commit/0457759b8f33591202883e74af6e309b5c7fe693). See the [M07-28 central checks](https://github.com/Eskivoski/Coordination/blob/b415fa03c452f44b7979acd5d366bf9fcb5f9b02/Scenarios/Midway-v07-28-technical.md) for separate simulation results and outstanding player review.
+
 ## Private rehearsal on the #220 inputs
 
 [Issue #31](https://github.com/Eskivoski/Coordination/issues/31) · [Core #224](https://github.com/Eskivoski/Core/pull/224) at [`00558161f94341963d4bec385fdd1d11e8caa869`](https://github.com/Eskivoski/Core/commit/00558161f94341963d4bec385fdd1d11e8caa869) · [Commands and test counts](Midway-v07-29-rehearsal.md)
@@ -54,7 +56,7 @@ The test worktree and the exported application have different commits. Coordinat
 
 Each count excludes its own manifest. A and B matched on every path and SHA-256 at all three stages. Their installed trees contain 60 Core, 84 Library and 26 Website files. Historical's own exporter stopped at `Core/docs/master/images/groups/sightings.png`. Prior's reviewed tools exported, built and installed the unchanged historical commits. Historical's original runtime verifier independently accepted the result. This reconstruction makes no assertion about bytes currently served anywhere.
 
-These digests describe the pinned exercise only. [Core #223](https://github.com/Eskivoski/Core/pull/223), [Website #46](https://github.com/Eskivoski/Website/pull/46) and subsequent acceptance fixes require a separate central build record. Never substitute a later branch tip under one of these digests.
+These digests describe the pinned exercise only. The later V05 exporter in [Core #223](https://github.com/Eskivoski/Core/pull/223) at `946cbb315a8ab28c04c5adb99b25947e2205e0ae`, [Website #46](https://github.com/Eskivoski/Website/pull/46) at `1712df73520559ea8dcc2fa78551b3d43a6d06a9` and subsequent acceptance fixes require a separate central build record. Never substitute a later branch tip under one of these digests.
 
 ### Recovery findings
 
