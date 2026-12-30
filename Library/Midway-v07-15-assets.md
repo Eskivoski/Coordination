@@ -15,6 +15,10 @@
 
 On 2026-12-30 the project owner confirmed that the aircraft portraits are original artwork and that Eskivoski owns the website material. This confirmation covers the v.07 portraits, flags, silhouettes, atoll drawings and radar alarm for the [Midway production release](../Core/Midway-v07-29-release.md). The inventory below describes what could be established from the HTML alone. The owner supplied the missing confirmation separately. No third-party redistribution license is inferred.
 
+## Production update · 2026-12-30
+
+[Core #227](https://github.com/Eskivoski/Core/pull/227) is in the [verified release](../Core/Midway-v07-29-release.md#production-rollout). The installed HTTPS service now serves all 17 approved assets by digest. The local reference switch still requires loopback.
+
 ## Goal
 
 Provide the actual v.07 visual and audio resources without importing its monolith.

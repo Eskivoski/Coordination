@@ -11,6 +11,10 @@
 | Unlocks | [05](../Library/Midway-v07-05-sources.md) · [23](../Core/Midway-v07-23-sessions.md) |
 | Related work | [Core #160](https://github.com/Eskivoski/Core/pull/160) · [Core #172](https://github.com/Eskivoski/Core/pull/172) · [Library #38](https://github.com/Eskivoski/Library/pull/38) |
 
+## Production update · 2026-12-30
+
+[Core #229](https://github.com/Eskivoski/Core/pull/229) is in the [verified release](../Core/Midway-v07-29-release.md#production-rollout). The installed catalog selects 6/5 for new games and retains 4/3 by digest. Older reports below describe the initial version boundary.
+
 ## Goal
 
 Make behavioural changes opt-in by immutable scenario and rules identity.

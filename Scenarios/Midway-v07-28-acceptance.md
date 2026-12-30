@@ -11,6 +11,10 @@
 | Unlocks | [29](../Core/Midway-v07-29-release.md) |
 | Related work | [Core #172](https://github.com/Eskivoski/Core/pull/172) · [Library #44](https://github.com/Eskivoski/Library/pull/44) · [Website #43](https://github.com/Eskivoski/Website/pull/43) |
 
+## Production update · 2026-12-30
+
+[Core #230](https://github.com/Eskivoski/Core/pull/230) is in the [verified release](../Core/Midway-v07-29-release.md#production-rollout). The browser tests passed solo, demo and mixed PvP recovery in both save formats. Chrome displayed the 6/5 sign-in page in production. Human play remains open in [#97](https://github.com/Eskivoski/Coordination/issues/97).
+
 ## Goal
 
 Verify the exact integrated revisions and hand off player checks for the production website.

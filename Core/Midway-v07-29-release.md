@@ -4,11 +4,11 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Production authorized · 6/5 integration and retained-room checks in progress |
+| Status | Complete · deployed and verified · [issue #31](https://github.com/Eskivoski/Coordination/issues/31) |
 | Work area | Core · H |
 | Scope | Core · scripts/{pilot-release,midway-release,midway-install}.cjs and deployment records |
 | Requires | [28](../Scenarios/Midway-v07-28-acceptance.md) |
-| Unlocks | Production activation after compatibility verification |
+| Unlocks | [Production website review #97](https://github.com/Eskivoski/Coordination/issues/97) |
 | Related work | [Core #173](https://github.com/Eskivoski/Core/pull/173) · [Core #174](https://github.com/Eskivoski/Core/pull/174) |
 
 ## Goal
@@ -23,8 +23,39 @@ Rebuild from reviewed commits twice. Replace stale paired-package pins with veri
 
 - [x] Verify equal file hashes and package manifests, solo and PvP start and resume, current public assets and rejection of a mismatched package.
 - [x] Prove older binaries never overwrite newer saves.
-- [ ] If they cannot read them, retain a compatible service path before promotion.
+- [x] If they cannot read them, retain a compatible service path before promotion.
 - [x] Record activation and abort steps for a separately authorized deployment.
+
+## Production rollout
+
+[Midway 1942 · v6/5](https://eskivoski.infotec.cc/play/midway/?scenarioId=midway-1942) went live on 2026-12-30 at 19:44:15 UTC. The installed service selects scenario 6 / rules 5 for new demo, solo and PvP rooms. It looks up existing rooms by their saved definition. All three retained rooms use E01 4/3, organization format 2. They keep the same map, rules, seats and history. Both editions use the v.07 interface.
+
+| Reviewed input | Production revision |
+| --- | --- |
+| [Core](https://github.com/Eskivoski/Core/commit/5254b4e0f347435eb77e77a9ec7553bf1ecd3649) | `5254b4e0f347435eb77e77a9ec7553bf1ecd3649` · tree `47a9b480c009b262a224f3168e7f927404baf97c` |
+| [Library](https://github.com/Eskivoski/Library/commit/f0d340a2036a383ceea1247df929df2099dfe68a) | `f0d340a2036a383ceea1247df929df2099dfe68a` |
+| [Website](https://github.com/Eskivoski/Website/commit/1712df73520559ea8dcc2fa78551b3d43a6d06a9) | `1712df73520559ea8dcc2fa78551b3d43a6d06a9` |
+| Source manifest · 664 files | `c1721315350f71234f7e460836f04cfa81579323a2c3d557f1c23b29cbdda8f2` |
+| Runtime manifest · 175 files | `1d9b86de9e550b7871cf8cf10590750a10a34d9784550daf2f4671566f78b118` |
+| Runtime ZIP | `b7a862253ca4816a536b56799b3a68bfc8ff3184ba67ca22357e3e90244ce3d0` |
+| New 6/5 definition | `1baa2204318b8781f60b3198bbb9fa187a5b5974c5137173a1a1bc5137d1d2e2` |
+| Retained 4/3 definition | `e28651f0ee7b79edb6b5827b0afff6dd902e2ac1da13a11d4edc7e3932f8d279` |
+
+### Integrated checks
+
+- [Core #227](https://github.com/Eskivoski/Core/pull/227) enabled explicit HTTPS media delivery. [Core #229](https://github.com/Eskivoski/Core/pull/229) registered the two readers. [Core #230](https://github.com/Eskivoski/Core/pull/230) exercised the browser after activation. [Core #228](https://github.com/Eskivoski/Core/pull/228) packaged both definitions and checked the installer. The service runs with `MIDWAY_V07_RULES=1` and `MIDWAY_V07_PUBLIC_ASSETS=1`. The reference-only setting remains off.
+- The combined rehearsal passed 516 Core tests, three browser activation cases and eight release checks. The browser switched editions, recovered both PvP formats and compared private views and both replays through minute 420. The installed tests used local identities. A subsequent packaging check caught a stray empty directory in the missing-validator test. The corrected export and install suites passed 18/18.
+- Two builds from the merged revisions reproduced both manifests. All 175 installed files matched the rehearsed payload. Seven final service and runtime checks passed. The [release fixture](https://github.com/Eskivoski/Core/blob/5254b4e0f347435eb77e77a9ec7553bf1ecd3649/tests/fixtures/m07-29-packages.cjs) accepts `M07_RELEASE_V07_PINS` with the Core commit, source digest and runtime digest above, joined by colons. Keep the historical checkouts and their pins separate.
+- On the VPS the previous manifest matched the historical package. Two rooms were in setup and one was paused. Every host binding passed the current access and retention checks. A private copy started and stopped cleanly on the candidate. All saved fields, four profiles and zero invitations matched. The cutover verified a private backup, stopped the old writer and checked the stopped state before starting the new writer in a separate data directory. Only `pilot-access.js` changed among 26 Website files.
+- The live service reported zero automatic restarts and no recovery errors. The external check matched SHA-256 for 78 HTTPS URLs, including all 17 media assets. The public configuration supplied the 6/5 digest. Chrome showed **Midway 1942 · v6/5** and the sign-in form. My Games required authentication. The old renderer and private source paths returned 404.
+
+### Recovery after activation
+
+The service unit points to the new release and its private environment file selects the active generation. Read the running process settings to locate both the current room directory and SQLite database. The former data directory and pre-switch copies are historical. Keep them protected. Never restart the earlier writer against current data or replace newer progress with those copies.
+
+If service recovery is required, stop admissions and the writer, checkpoint the complete current generation and current authorization inputs, then restore a separate copy on the verified dual installation with both production flags and the existing organization settings. Check the room identities, seat access, clocks, history, notes, entitlements and matching Website before opening traffic. The previous binary cannot resume 6/5 saves. Preserve both generations and recover forward if any 6/5 room or newer activity exists.
+
+No real account was used to play or resume a live game. [Website review #97](https://github.com/Eskivoski/Coordination/issues/97) tracks human play, physical devices, accessibility and balance observations separately.
 
 ## Production decision
 
@@ -32,15 +63,15 @@ On 2026-12-30 the owner authorized deployment of the full v.07 game and [confirm
 
 The reports below describe earlier rehearsals on E01. Their publication holds apply to those builds. Authorization does not establish that the new build was installed or that the production inventory passed.
 
-## Handoff
+## Historical rehearsal handoff
 
-Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff). The checked items above apply to the pinned private rehearsal. No live inventories or operational routes were verified.
+Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff). The earlier private rehearsal did not include live inventory. See [Production rollout](#production-rollout) for the later operational evidence.
 
 [Coordination #94](https://github.com/Eskivoski/Coordination/pull/94) records the [rehearsal evidence](https://github.com/Eskivoski/Coordination/commit/0457759b8f33591202883e74af6e309b5c7fe693). See the [M07-28 central checks](https://github.com/Eskivoski/Coordination/blob/b415fa03c452f44b7979acd5d366bf9fcb5f9b02/Scenarios/Midway-v07-28-technical.md) for separate simulation results and outstanding player review.
 
 ## Central verification after the report fix
 
-The integrated rehearsal passed for the pinned E01 4/3 package below. **Keep promotion on hold.** The offline 6/5 preview has no installed reader. The [technical review](../Scenarios/Midway-v07-28-acceptance.md) is complete. Confirm the compatible service path, public reuse permission and a separate deployment decision before activation. Player checks move to the [production website review #97](https://github.com/Eskivoski/Coordination/issues/97) after rollout.
+The integrated rehearsal passed for the pinned E01 4/3 package below. **This earlier package was held.** The offline 6/5 preview has no installed reader. The [technical review](../Scenarios/Midway-v07-28-acceptance.md) is complete. Confirm the compatible service path, public reuse permission and a separate deployment decision before activation. Player checks move to the [production website review #97](https://github.com/Eskivoski/Coordination/issues/97) after rollout.
 
 | Input | Commit | Tree |
 | --- | --- | --- |
@@ -77,7 +108,7 @@ For the integrated run, follow the [rehearsal recipe](Midway-v07-29-rehearsal.md
 
 [Issue #31](https://github.com/Eskivoski/Coordination/issues/31) · [Core #224](https://github.com/Eskivoski/Core/pull/224) at [`00558161f94341963d4bec385fdd1d11e8caa869`](https://github.com/Eskivoski/Core/commit/00558161f94341963d4bec385fdd1d11e8caa869) · [Commands and test counts](Midway-v07-29-rehearsal.md)
 
-**Hold promotion.** The installed package creates **E01, scenario 4 / rules 3**, using the v.07 board. **Scenario 6 / rules 5** ran only in a local test process with the full source Library. There is no 6/5 installed reader, writer or release channel. The remaining requirements are a compatible service for retained rooms, [reuse permission](../Library/Midway-v07-15-assets.md#provenance-and-reuse), and a separate deployment decision.
+**Historical hold.** The earlier installed package creates **E01, scenario 4 / rules 3**, using the v.07 board. **Scenario 6 / rules 5** ran only in a local test process with the full source Library. There is no 6/5 installed reader, writer or release channel. The remaining requirements are a compatible service for retained rooms, [reuse permission](../Library/Midway-v07-15-assets.md#provenance-and-reuse), and a separate deployment decision.
 
 ### Verified inputs and artifacts
 
