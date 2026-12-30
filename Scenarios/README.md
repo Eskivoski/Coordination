@@ -14,6 +14,18 @@ Record the affected version, steps to reproduce, expected and actual behavior, a
 
 Record the goal, acceptance criteria, status, and links to related issues or pull requests.
 
+### Battle over Britain Dec 28 v.19
+
+[Luftwaffe changes and simulation results](Battle-over-Britain-Dec-28-v19.md)
+
+### Battle over Britain Dec 28 v.18
+
+[Luftwaffe changes and simulation results](Battle-over-Britain-Dec-28-v18.md)
+
+### Battle over Britain Dec 28 v.17
+
+[Luftwaffe changes and simulation results](Battle-over-Britain-Dec-28-v17.md)
+
 ### Battle over Britain Dec 28 v.16
 
 [RAF changes and simulation results](Battle-over-Britain-Dec-28-v16.md)
