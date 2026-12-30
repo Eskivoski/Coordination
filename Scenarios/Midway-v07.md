@@ -84,6 +84,8 @@ Tasks 01–25 and 27 are integrated. [Target fire](../Core/Midway-v07-13-antiair
 
 ### G · Review the combined result
 
+[Central technical results](Midway-v07-28-technical.md) cover the seed comparison, timing, memory, regression suites and the remaining player checks.
+
 | Task | Work area | Requires |
 | --- | --- | --- |
 | [28 · Review the combined candidate with two seats](../Scenarios/Midway-v07-28-acceptance.md) | Scenarios | [26](../Scenarios/Midway-v07-26-balance.md) · [27](../Core/Midway-v07-27-retirement.md) |
