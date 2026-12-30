@@ -14,6 +14,14 @@ Record the affected version, steps to reproduce, expected and actual behavior, a
 
 Record the goal, acceptance criteria, status, and links to related issues or pull requests.
 
+### Battle over Britain Dec 28 v.16
+
+[RAF changes and simulation results](Battle-over-Britain-Dec-28-v16.md)
+
+### Battle over Britain Dec 28 v.15
+
+[RAF changes and simulation results](Battle-over-Britain-Dec-28-v15.md)
+
 ### Battle over Britain Dec 28 v.14
 
 [Changes and browser verification](Battle-over-Britain-Dec-28-v14.md)
