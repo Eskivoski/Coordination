@@ -4,7 +4,7 @@
 
 | Field | Assignment |
 | --- | --- |
-| Status | Private rehearsal recorded · blocked on [#30](https://github.com/Eskivoski/Coordination/issues/30) and central review |
+| Status | Integrated rehearsal verified · awaiting [#30](https://github.com/Eskivoski/Coordination/issues/30) and rights confirmation |
 | Work area | Core · H |
 | Scope | Core · scripts/{pilot-release,midway-release,midway-install}.cjs and deployment records |
 | Requires | [28](../Scenarios/Midway-v07-28-acceptance.md) |
@@ -21,22 +21,57 @@ Rebuild from reviewed commits twice. Replace stale paired-package pins with veri
 
 ## Acceptance criteria
 
-- [ ] Verify equal file hashes and package manifests, solo and PvP start and resume, current public assets and rejection of a mismatched package.
-- [ ] Prove older binaries never overwrite newer saves.
+- [x] Verify equal file hashes and package manifests, solo and PvP start and resume, current public assets and rejection of a mismatched package.
+- [x] Prove older binaries never overwrite newer saves.
 - [ ] If they cannot read them, retain a compatible service path before promotion.
-- [ ] Record activation and abort steps for a separately authorized deployment.
+- [x] Record activation and abort steps for a separately authorized deployment.
 
 ## Handoff
 
-Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff). The checklist remains open for final acceptance.
+Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff). The checked items above apply to the pinned private rehearsal. No live inventories or operational routes were verified.
 
 [Coordination #94](https://github.com/Eskivoski/Coordination/pull/94) records the [rehearsal evidence](https://github.com/Eskivoski/Coordination/commit/0457759b8f33591202883e74af6e309b5c7fe693). See the [M07-28 central checks](https://github.com/Eskivoski/Coordination/blob/b415fa03c452f44b7979acd5d366bf9fcb5f9b02/Scenarios/Midway-v07-28-technical.md) for separate simulation results and outstanding player review.
+
+## Central verification after the report fix
+
+The integrated rehearsal passed for the pinned E01 4/3 package below. **Keep promotion on hold.** The offline 6/5 preview has no installed reader. Player acceptance, public reuse permission and a separate deployment decision remain outstanding.
+
+| Input | Commit | Tree |
+| --- | --- | --- |
+| [Core #226](https://github.com/Eskivoski/Core/pull/226) | `6fad869c74d182e9a73202bbc253783e0956e15d` | `ae289b70f60c4b904527633597e48dc34df0b2d0` |
+| [Library](https://github.com/Eskivoski/Library/commit/f0d340a2036a383ceea1247df929df2099dfe68a) | `f0d340a2036a383ceea1247df929df2099dfe68a` | `cd5acb170b22873a77d4f41de0d19348e8f14af5` |
+| [Website #46](https://github.com/Eskivoski/Website/pull/46) | `1712df73520559ea8dcc2fa78551b3d43a6d06a9` | `5346b47dd556cf6667b3eb20a5c42615793f2a96` |
+
+| Verified output | Files | Manifest SHA-256 |
+| --- | ---: | --- |
+| V05 source | 662 | `97a0f43f3867168f7dc6872be61a4d25b1e0f6dc434d92ebfa948346bdb529f6` |
+| L03 runtime and L06 installation | 170 | `ecdfedaecb5afb593a4c5749c667c8b886bc20cc2f0380f0ca33dc4c4f1896cf` |
+
+Two exports matched file by file, including the manifests. Both independently rebuilt installations reproduced the digests. Compared with the #220 runtime, 169 files retained identical paths and bytes. Only `Core/interface/web/v07/board.css` changed, to SHA-256 `55ed12ec6ec02b661bb09ff93825c815d991edf8f53b755383789b194465e37b`. [Core #225](https://github.com/Eskivoski/Core/pull/225) keeps the urgent actions visible above a long history. The map, scenario fingerprint and save formats are unchanged.
+
+[Core #223](https://github.com/Eskivoski/Core/pull/223) and #226 admitted six exact source paths for reviewed Battle over Britain prototypes. None entered the runtime. Use the pinned Library commit. A later check against `c97de3c8344bbb185cade08250393639f1734cf9` rejected the new v.16 source path before export. That HTML is the only change from the rehearsal input. Preserve the path checks and review any additional source separately.
+
+### Results and reproduction
+
+[Core #224](https://github.com/Eskivoski/Core/pull/224) merged at `d966cefdcd1f938264c200bc7c46c6e4d9e109bb` after six rollback checks and 21 fixture regressions. [Coordination #94](https://github.com/Eskivoski/Coordination/pull/94) merged at `19a1d9e6c575ef3efbf71db01b05abc429f7ec62`. Central review then repeated the following checks after integrating #225 and #226. Counts are separate runs with overlapping coverage. Each finished with zero failures and zero skips.
+
+| Check | Passed | Observation |
+| --- | ---: | --- |
+| V05 on the combined tree before merge | 7 | Exported the reviewed bytes and rejected neighboring names. The local merge commit had different provenance, so only the post-merge digests above identify this package. |
+| L01, L03 and L06 | 25 | Service start, runtime selection, manifest tampering, installation failures and preservation of occupied destinations |
+| Installed assets, retired board checks and HTTPS PvP | 6 | Identical replay through 421 frames, one action per click, opt-in assets only |
+| Installed organized HTTPS PvP | 1 | Identical replay through 422 frames |
+| Rebuilt installations with the current pins | 6 | Crossed packages failed closed. Both save formats survived solo and PvP restarts and the cold-copy rollback. The original preview reader resumed 6/5 after all three installed readers rejected incompatible files. |
+
+The non-overwrite check covers incompatible 6/5, expired and future-format saves on disposable copies. The older service can write compatible E01 saves. In both E01 formats, the private chart survived a write by Prior and returned on the current service. Prior still cannot show it or save a chart edit. **Do not give an old installation write access to the active store.** Keep a compatible service for each retained cohort and use the [activation and abort procedure](#activation-and-abort-procedure). The rehearsal used synthetic rooms on loopback. It cannot certify an inventory of live rooms.
+
+For the integrated run, follow the [rehearsal recipe](Midway-v07-29-rehearsal.md#repeat-in-a-new-laboratory) with the three commits above. The clean `Release220` tool worktree and the separate disposable Core test worktree both start at the new Core commit. The directory name is fixed in the test. In the disposable test worktree only, replace the five values of `current` in [the package fixture](https://github.com/Eskivoski/Core/blob/6fad869c74d182e9a73202bbc253783e0956e15d/tests/fixtures/m07-29-packages.cjs) with the three commits and two manifest digests above. Leave `previous`, `original`, the prior tool worktrees, the Coordination clock revision and every assertion unchanged. Check that the local diff is exactly five changed lines. Use the new digests for `L03_V17_SHA256` and `MIDWAY_RUNTIME_SHA256`. Repeat the package builder, release tests, installer checks and both L05 configurations. Keep all output private and outside the worktrees.
 
 ## Private rehearsal on the #220 inputs
 
 [Issue #31](https://github.com/Eskivoski/Coordination/issues/31) · [Core #224](https://github.com/Eskivoski/Core/pull/224) at [`00558161f94341963d4bec385fdd1d11e8caa869`](https://github.com/Eskivoski/Core/commit/00558161f94341963d4bec385fdd1d11e8caa869) · [Commands and test counts](Midway-v07-29-rehearsal.md)
 
-**Hold promotion.** The installed package creates **E01, scenario 4 / rules 3**, using the v.07 board. **Scenario 6 / rules 5** ran only in a local test process with the full source Library. There is no 6/5 installed reader, writer or release channel. The independent blockers are [combined acceptance #30](https://github.com/Eskivoski/Coordination/issues/30), [reuse permission](../Library/Midway-v07-15-assets.md#provenance-and-reuse), verification of the final integrated package and a separate deployment decision.
+**Hold promotion.** The installed package creates **E01, scenario 4 / rules 3**, using the v.07 board. **Scenario 6 / rules 5** ran only in a local test process with the full source Library. There is no 6/5 installed reader, writer or release channel. The independent blockers are [combined acceptance #30](https://github.com/Eskivoski/Coordination/issues/30), [reuse permission](../Library/Midway-v07-15-assets.md#provenance-and-reuse), and a separate deployment decision.
 
 ### Verified inputs and artifacts
 

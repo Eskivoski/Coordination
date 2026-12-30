@@ -481,6 +481,8 @@ The [passive and recovery probe](Midway-v07-26-returns.md#reproduce-the-sample-a
 
 ### Human play record
 
+[Central comparison](Midway-v07-28-technical.md#six-passive-games) · [Return cards and browser review](Midway-v07-28-acceptance.md#central-review-of-the-integrated-build) · [Package verification](../Core/Midway-v07-29-release.md#central-verification-after-the-report-fix). All ten seed choices are available for private observation in demo and full with either side. Automated play does not count toward this criterion.
+
 **Pending.** No subsequent workspace report reviewed here documented human play of these outliers. The [human observations](#human-observations-still-needed) remain open for [M07-28](Midway-v07-28-acceptance.md). Use one entry per decision and seat. Keep private recordings outside the repository. Record the information visible before an order separately from what the replay later reveals.
 
 | Build, mode, seed or anonymous session ID | Seat and minute | Visible contacts, reserve and return options | Order and expected effect | Observed event, replay time and JP/US score | Player explanation and unresolved question |
