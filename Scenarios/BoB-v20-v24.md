@@ -1,5 +1,7 @@
 # Battle over Britain v.20–v.24
 
+[Library release #65](https://github.com/Eskivoski/Library/pull/65)
+
 ## v.20 — Aircraft identification and reports
 
 - Added aircraft types to eliminated contact rows and detail cards, and to friendly and enemy elimination entries in the report.
