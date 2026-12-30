@@ -111,4 +111,4 @@ Record two players on separate networks with sides and host reversed, solo choic
 
 ## Handoff
 
-Record the task PR, exact input and output commits, test evidence and remaining findings here. Follow the [combined review process](../Scenarios/Midway-v07.md#review-and-handoff).
+[Coordination #95](https://github.com/Eskivoski/Coordination/pull/95) submits the [programs](https://github.com/Eskivoski/Coordination/commit/292e9880c19f784ae8350aed6586249156c11a4a) and [browser evidence](https://github.com/Eskivoski/Coordination/commit/c93425072b151d1321c99bbbd614bd549241074b) for [central review](../Scenarios/Midway-v07.md#review-and-handoff). Keep [#30](https://github.com/Eskivoski/Coordination/issues/30) open for player records and human approval.
