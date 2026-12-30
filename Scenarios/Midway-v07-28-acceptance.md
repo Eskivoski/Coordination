@@ -101,13 +101,21 @@ Local PNG evidence includes 64 captures from the eight combined runs, 24 from th
 
 ### Human review still required
 
-Record two players on separate networks with sides and host reversed, solo choices, physical keyboard and touch, screen reader announcements, actual alarm audibility, language review and player decisions on the [outliers](Midway-v07-26-balance.md#human-observations-still-needed). Recheck the urgent actions, guest entry and planner on the final package. Keep the criteria below open until those records and the impact of simulation differences on player decisions receive central review.
+Record two players on separate networks with sides and host reversed, solo choices, physical keyboard and touch, screen reader announcements, actual alarm audibility, language review and player decisions on the [outliers](Midway-v07-26-balance.md#human-observations-still-needed). Recheck the urgent actions, guest entry and planner on the final package. Keep human acceptance open until those records and the impact of simulation differences on player decisions receive central review.
+
+## Central review of the integrated build
+
+[Coordination #95](https://github.com/Eskivoski/Coordination/pull/95) merged at `a076ac31ba67aa4ecb0c4082d43b8383c9f0a2c2`. Central review verified both programs byte for byte against the tested copies and ran all ten preview sessions on the [final Core tree and pinned inputs](../Core/Midway-v07-29-release.md#central-verification-after-the-report-fix). The four solo games and six PvP games reproduced all outcomes and frame counts in the table above. The three return checks and eight report checks passed on the #225 tree. The later export-only change did not alter the board. The private evidence includes 88 session captures and eight return captures.
+
+The [regression commands](Midway-v07-28-technical.md#repeat-the-tests) passed again with the integrated pins, 511 Core tests and 46 Website tests. The [browser checks](Midway-v07-28-reproduce.md) also passed the ten planner cases, two guest cases, two board quality cases and eight report cases, all with zero skips. For these focused runs use the source Library for the planner, the runtime Library with disposable source instrumentation for guest checks and the pinned Library checkout with fresh protocol models for board quality and reports. The [installed checks](../Core/Midway-v07-29-release.md#results-and-reproduction) ran separately against the immutable package.
+
+Keep [player observations](Midway-v07-26-balance.md#human-play-record), separate-network play and physical input open. The browser probes cannot establish whether a player understood a diversion, could hear the correct announcement or could use the touch targets on a real device.
 
 ## Acceptance criteria
 
-- [ ] Record SHAs, commands, actual pass/fail/skip counts, screenshots, differences, final perspectives and remaining risks.
+- [x] Record SHAs, commands, actual pass/fail/skip counts, screenshots, differences, final perspectives and remaining risks.
 - [ ] Include report, alarm, chat, mobile layout and physical input results.
-- [ ] Block promotion on hidden data, lost saves, duplicate effects, unilateral PvP pause, inaccessible critical actions, different scores or an unexplained simulation divergence.
+- [x] Block promotion on hidden data, lost saves, duplicate effects, unilateral PvP pause, inaccessible critical actions, different scores or an unexplained simulation divergence.
 
 ## Handoff
 
